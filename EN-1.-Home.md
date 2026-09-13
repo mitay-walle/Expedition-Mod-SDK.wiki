@@ -5,3 +5,4 @@
 3. [Build and install a mod](EN-4.-CreatingAMod)
 4. [Architecture](EN-5.-Architecture)
 5. [Unity Manual and references](EN-6.-References)
+6. [Hierarchical Tag](EN-7.-HierarchicalTag)

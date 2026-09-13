@@ -2,15 +2,15 @@
 
 # Asset authoring
 
-This guide covers the SDK source project. Install the built folder from Builds/Packages into the game; do not copy source `.asset`, `.cs` or `.meta` files there. Read the Unity version from ProjectSettings/ProjectVersion.txt.
-
-Links below cover official Addressables 2.11, Localization 1.5 and Unity 6 APIs. Exact versions remain defined by ProjectVersion.txt and Packages/manifest.json. `Catalog.*`, gameplay IDs, `mod.json` and Mods are Expedition contracts, not built-in Unity conventions.
+Create assets in the SDK; install the [built mod](EN-4.-CreatingAMod#section-4) into the game.
 
 Create the mod folder and `mod.json`: [New mod](EN-4.-CreatingAMod#new-mod).
 
 <a id="section-1"></a>
 
 ## IDs and labels
+
+Gameplay ID conventions: [Hierarchical Tag](EN-7.-HierarchicalTag).
 
 **Manifest `mod.json`**
 
@@ -31,12 +31,12 @@ Create the mod folder and `mod.json`: [New mod](EN-4.-CreatingAMod#new-mod).
 | Field | Purpose |
 |---|---|
 | Address | Asset load key |
-| [Label](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Selects the game catalog that registers the asset |
+| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Selects the game catalog that registers the asset |
 | [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Selects the build package; does not register content in the game |
 
-Example: Mineral.asset uses Item Id `myteam.survey/item/mineral`, Address/content.address `myteam.survey/mineral.asset`, label `Catalog.Item`, group `Mod_myteam.survey`. content.id may equal Address. Prefix IDs and Addresses with `<modId>/`; case matters. Keep published gameplay IDs and persistent prefab addresses stable.
+Prefix IDs and Addresses with `<modId>/`; case matters. Keep published IDs and prefab addresses stable.
 
-GameObject Tags, Inspector Asset Labels and filenames do not replace **Addressables Labels**. `Item`, `Recipes`, `Weather` and `Mod.Example` do not replace domain `Catalog.*` labels.
+Use Addressable labels `Catalog.*`, not GameObject Tags or Inspector Asset Labels.
 
 <a id="section-2"></a>
 
@@ -55,8 +55,6 @@ Configurations use [ScriptableObject](https://docs.unity3d.com/6000.0/Documentat
 7. In **Expedition > Mod SDK > Mod Workspace**, select the mod, **Validate**, then **Build selected**. Run **Expedition > Mod SDK > Verify Built Bundles** afterwards.
 8. Install and verify registration by the game owner, then actual use. Validate checks manifest/group structure, not every label, domain field or gameplay effect.
 
-`Create Test Mods` generates supplied examples. It does not register every new user asset or repair arbitrary configurations.
-
 <a id="section-3"></a>
 
 ## Asset types
@@ -66,22 +64,22 @@ Create paths below are relative to Project's **Create** menu. ScriptableObject c
 | Category | Type | Purpose |
 |---|---|---|
 | Building | BuildRecipeConfig | Construction resources and resulting object |
-| Items and crafting | Initially known recipe | Recipe available at game start |
-| Items and crafting | ItemConfig | Resource, consumable or equipment parameters |
-| Items and crafting | ItemRecipeConfig | Ingredients, output and crafting time |
-| Research and progression | MilestoneConfig | Progression milestone conditions |
-| Research and progression | MilestoneRecipeUnlockConfig | Recipes unlocked by a milestone |
-| Research and progression | PelengCatalog | Direction-finder catalog data |
-| Research and progression | RecipeFragmentSetConfig | Links fragments to unlockable recipes |
-| Research and progression | ResearchRecipeConfig | Research-process recipe |
-| Research and progression | ResearchSampleConfig | Research of an item sample and its milestone |
-| Research and progression | ResearchSurveyConfig | Research survey parameters |
-| World and environment | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | World object with stable save identity |
-| World and environment | WeatherDefinition | Weather duration, frequency and presentation |
+| Items | Initially known recipe | Recipe available at game start |
+| Items | ItemConfig | Resource, consumable or equipment parameters |
+| Items | ItemRecipeConfig | Ingredients, output and crafting time |
+| Research | MilestoneConfig | Progression milestone conditions |
+| Research | MilestoneRecipeUnlockConfig | Recipes unlocked by a milestone |
+| Research | PelengCatalog | Direction-finder catalog data |
+| Research | RecipeFragmentSetConfig | Links fragments to unlockable recipes |
+| Research | ResearchRecipeConfig | Research-process recipe |
+| Research | ResearchSampleConfig | Research of an item sample and its milestone |
+| Research | ResearchSurveyConfig | Research survey parameters |
+| World | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | World object with stable save identity |
+| World | WeatherDefinition | Weather duration, frequency and presentation |
 
 **Creation and labels**
 
-| Type | Create | Labels |
+| Type | Create | Addressable labels |
 |---|---|---|
 | BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, optionally `Catalog.Recipe.Initial` |
 | Initially known recipe | Same recipe menu | `Catalog.Recipe`, `Catalog.Recipe.Initial` |
@@ -135,9 +133,9 @@ Duplicate Production/Content/Mineral.asset in the same folder. Change Item Id, N
 | Component Configs | Existing game component/use data; no null elements |
 | Pickup Audio / Use Audio | Supported audio data; keep optional references as in the working example |
 
-Restorative contains a polymorphic ValueChangeConfig changing Health. Duplicate it within Production and change ID, localization and existing values. The Inspector cannot yet select all new [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html) types: increasing Size with null does not create behavior. Equipment/tools use ItemConfig and nested configurations; complete new-tool authoring remains unfinished.
+Duplicate Restorative and edit its ValueChangeConfig (Health). New [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html) types and tool authoring remain limited; null entries do not create behavior.
 
-Base pickup/sprite references may look empty in a clean SDK because those assets exist only in the game. Use only documented allowed GUIDs. Do not copy private prefabs/paid images; arbitrary private-project GUIDs are not a supported API.
+Base pickup/sprite references can look empty in the SDK. Use only [allowed references](EN-4.-CreatingAMod); do not copy game assets.
 
 <a id="section-5"></a>
 

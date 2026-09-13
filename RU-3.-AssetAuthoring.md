@@ -2,15 +2,15 @@
 
 # Создание ассетов
 
-Эта инструкция относится к исходному проекту SDK. Готовую папку Builds/Packages устанавливают в игру; исходные `.asset`, `.cs` и `.meta` туда не копируют. Версию Unity берите из ProjectSettings/ProjectVersion.txt.
-
-Ссылки ниже ведут на официальные руководства Unity: Addressables 2.11, Localization 1.5 и общие API Unity 6. Точные версии проекта по-прежнему задаются ProjectVersion.txt и Packages/manifest.json. Имена `Catalog.*`, игровые ID, формат `mod.json` и папка Mods — контракт Expedition SDK, а не встроенные соглашения Unity.
+Создавайте ассеты в SDK; в игру устанавливайте [собранный мод](RU-4.-CreatingAMod#section-4).
 
 Создание папки мода и `mod.json`: [Новый мод](RU-4.-CreatingAMod#new-mod).
 
 <a id="section-1"></a>
 
 ## ID и метки
+
+Принцип игровых ID: [Hierarchical Tag](RU-7.-HierarchicalTag).
 
 **Манифест `mod.json`**
 
@@ -31,12 +31,12 @@
 | Поле | Назначение |
 |---|---|
 | Address | Ключ загрузки конкретного asset из каталога |
-| [Label](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Определяет, какой игровой каталог должен зарегистрировать asset |
+| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Определяет, какой игровой каталог должен зарегистрировать asset |
 | [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Определяет пакет при сборке; сама по себе не регистрирует asset в игре |
 
-Пример: у Mineral.asset игровой Item Id — `myteam.survey/item/mineral`, Address и content.address — `myteam.survey/mineral.asset`, label — `Catalog.Item`, группа — `Mod_myteam.survey`. content.id можно сделать равным Address. Все ID и Address пакета начинайте с `<modId>/`; регистр символов важен. Не меняйте опубликованные игровые ID и адреса persistent prefab.
+ID и Address начинайте с `<modId>/`; регистр важен. Не меняйте опубликованные ID и адреса prefab.
 
-Не используйте GameObject Tag, Asset Label внизу Inspector или имя файла вместо **Addressables Label**. Labels `Item`, `Recipes`, `Weather` и произвольный `Mod.Example` не заменяют доменные `Catalog.*`.
+Используйте Addressable labels `Catalog.*`, а не GameObject Tags или Asset Labels в Inspector.
 
 <a id="section-2"></a>
 
@@ -44,7 +44,7 @@
 
 Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html) · [Inspector](https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html).
 
-Механизм конфигураций описан в [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html); пункты меню Create задаются атрибутом [CreateAssetMenu](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CreateAssetMenuAttribute.html). В SDK уже есть нужные типы, поэтому для создания их экземпляров новый C#-скрипт не требуется.
+Конфигурации: [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html). Меню создания: [CreateAssetMenu](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CreateAssetMenuAttribute.html).
 
 1. В Project откройте `Assets/Mods/<Name>/Content`. Для первого опыта используйте Production.
 2. Создайте конфигурацию через контекстное меню **Create** из таблицы ниже. Либо продублируйте подходящий пример **внутри того же мода** через Duplicate: Unity выдаст новый GUID и сохранит авторские значения.
@@ -55,8 +55,6 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 7. В **Expedition > Mod SDK > Mod Workspace** выберите мод, нажмите **Проверить**, затем **Собрать мод**. После сборки выполните **Expedition > Mod SDK > Verify Built Bundles**.
 8. Установите пакет и проверьте регистрацию у игрового владельца, затем применение в игре. Validate проверяет структуру manifest/группы, но не доказывает правильность каждого label, заполнение всех доменных полей или игровой эффект.
 
-`Create Test Mods` — инструмент создания поставляемых примеров. Он не регистрирует автоматически каждый новый пользовательский asset и не исправляет произвольную авторскую конфигурацию.
-
 <a id="section-3"></a>
 
 ## Типы ассетов
@@ -65,23 +63,23 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 | Категория | Тип | Назначение |
 |---|---|---|
-| Исследование и прогрессия | MilestoneConfig | Условия достижения вехи прогрессии |
-| Исследование и прогрессия | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
-| Исследование и прогрессия | PelengCatalog | Данные каталога пеленгатора |
-| Исследование и прогрессия | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
-| Исследование и прогрессия | ResearchRecipeConfig | Рецепт исследовательского процесса |
-| Исследование и прогрессия | ResearchSampleConfig | Исследование предмета-образца и связанная веха |
-| Исследование и прогрессия | ResearchSurveyConfig | Параметры исследовательского обследования |
-| Мир и окружение | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений |
-| Мир и окружение | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
-| Предметы и производство | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
-| Предметы и производство | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
-| Предметы и производство | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
+| Исследование | MilestoneConfig | Условия достижения вехи прогрессии |
+| Исследование | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
+| Исследование | PelengCatalog | Данные каталога пеленгатора |
+| Исследование | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
+| Исследование | ResearchRecipeConfig | Рецепт исследовательского процесса |
+| Исследование | ResearchSampleConfig | Исследование предмета-образца и связанная веха |
+| Исследование | ResearchSurveyConfig | Параметры исследовательского обследования |
+| Мир | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений |
+| Мир | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
+| Предметы | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
+| Предметы | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
+| Предметы | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
 | Строительство | BuildRecipeConfig | Ресурсы и объект для строительства |
 
 **Создание и метки**
 
-| Тип | Create | Labels |
+| Тип | Create | Addressable labels |
 |---|---|---|
 | MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
 | MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
@@ -97,7 +95,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 | Рецепт, известный с начала игры | То же меню рецепта | `Catalog.Recipe` и `Catalog.Recipe.Initial` |
 | BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |
 
-Для последних строк наличие label означает существующий путь загрузки, а не подтверждение всех механик в Player. Не добавляйте произвольным prefab label Persistence.Prefab: необходим контракт PersistentObject и соответствующих компонентов базовой игры.
+`Persistence.Prefab` требует совместимых компонентов `PersistentObject`. [Проверка в игре](RU-4.-CreatingAMod#section-5).
 
 ### Подключение типов
 
@@ -113,7 +111,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 | DialogueConfig | Реплики и настройки диалога | Дублировать ResearchAndEvents/Content/ResearchDialogue.asset внутри своего пакета |
 | VolumeProfile | Набор настроек визуальных Volume-эффектов | Создать/дублировать профиль Volume в своём Content |
 
-Такие assets можно включить как `Data`/`Mod.Example` для явной загрузки и проверки транспорта. Не выдумывайте `Catalog.Dialogue`, `Catalog.Sky` и другие labels: без игрового потребителя они ничего не подключают. Авторство AI-мобов и весь первоначальный сценарий из 15 единиц пока не завершены.
+Эти типы поддерживают явную загрузку как `Data`/`Mod.Example`, но не автоматическое подключение в игру. Авторство AI и полный сценарий ещё не завершены.
 
 <a id="section-4"></a>
 
@@ -135,9 +133,9 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 | Component Configs | Данные уже существующих игровых компонентов и применения; не добавляйте null-элементы |
 | Pickup Audio / Use Audio | Поддерживаемые аудиоданные; необязательные ссылки оставляйте в состоянии рабочего примера |
 
-У Restorative уже сохранён полиморфный ValueChangeConfig с изменением Health. Чтобы получить другой расходник, дублируйте его внутри Production, измените ID, локализацию и значения существующего элемента. Обычный Inspector SDK пока не обеспечивает полноценный выбор всех новых [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html)-типов: увеличение Size с null-элементом не создаёт поведение. Экипировка и инструменты используют ItemConfig с соответствующими вложенными конфигурациями; создание готового нового инструмента в SDK ещё требует завершения авторских инструментов.
+Для расходника дублируйте Restorative и измените существующий ValueChangeConfig (Health). Выбор новых [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html)-типов и авторство инструментов ограничены; null-элементы не создают поведение.
 
-Ссылки на базовый pickup и sprite могут выглядеть пустыми в чистом SDK, потому что их assets находятся только в игре. Это явно разрешённые внешние GUID из инструкции, а не повод копировать игровые prefab/платные картинки в SDK. Произвольные GUID из приватного проекта не являются поддерживаемым API.
+Базовые pickup/sprite могут выглядеть пустыми в SDK. Используйте только [разрешённые ссылки](RU-4.-CreatingAMod); игровые ассеты не копируйте.
 
 <a id="section-5"></a>
 
@@ -176,9 +174,9 @@ Unity Localization Package Manual: [создание таблицы и запо�
 4. Сохраните автоматически назначенные Localization labels. Не переименовывайте их в Catalog.Item и не удаляйте при переносе таблиц в группу мода. Подготовка перед сборкой возвращает объявленные таблицы из автоматически созданных Unity групп к владельцу-моду.
 5. Проверьте отображение через текущий игровой UI на обоих языках. Загрузка StringTable из bundle сама по себе не доказывает работу всех LocalizedString.
 
-Обычная прямая ссылка на материал, AudioClip или VolumeProfile внутри того же мода включит dependency в bundle; правила включения и дублирования описаны в [Asset dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). Такую зависимость не обязательно объявлять отдельной Addressable-записью. AssetReference, напротив, должен разрешаться через каталог: свой целевой asset добавьте явно, для базового используйте только разрешённую ссылку. Не включайте VolumeProfile примера отдельным Addressable: его sub-assets могут дать несколько Object locations на одном ключе и нарушить проверку «один address — один asset».
+Материал, AudioClip и VolumeProfile внутри мода включаются как [зависимости](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). VolumeProfile примера оставьте неявным. AssetReference требует записи в каталоге или разрешённой базовой ссылки.
 
-Не перетаскивайте ItemConfig из другого мод-пакета в Result/Ingredients. Прямые межпакетные Unity-ссылки запрещены валидатором. Запись dependencies задаёт порядок и минимальную версию пакета, но не превращает Object-поле в ссылку по стабильному ID. Если соответствующая семья не поддерживает внешние ID, держите связанные assets в одном моде.
+Result/Ingredients должны ссылаться на предметы того же мода. `dependencies` задаёт порядок и версии, но не разрешает прямые Unity-ссылки между модами.
 
 <a id="section-9"></a>
 
