@@ -1,4 +1,4 @@
-[English](EN-4.-CreatingAMod)
+[English](EN-5.-CreatingAMod)
 
 # Сборка и установка
 
@@ -44,7 +44,7 @@
 ```
 
 3. Выполните **Expedition > Mod SDK > Configure Project**. Для ассетов из манифеста появится группа `Mod_myteam.survey`.
-4. Для игровых конфигураций назначьте [Addressable labels](RU-3.-AssetAuthoring#section-3). Для этого `TextAsset` label не нужен.
+4. Для игровых конфигураций назначьте [Addressable labels](RU-4.-AssetAuthoring#section-3). Для этого `TextAsset` label не нужен.
 5. Откройте **Mod Workspace**, обновите список и выберите новый мод.
 
 В `content` указывайте `kind`: `Data`, `Prefab`, `Texture`, `Material` или `Audio`. У `Additive` поле `targetId` пустое. Режим `Replacement` требует реализованной в игре замены; существующие примеры пока используют `Additive`.
@@ -53,7 +53,7 @@
 
 ## Ассеты
 
-[Заполните поля ассетов](RU-3.-AssetAuthoring). **Address** должен совпадать с `content.address`; каждой записи группы соответствует одна запись манифеста.
+[Заполните поля ассетов](RU-4.-AssetAuthoring). **Address** должен совпадать с `content.address`; каждой записи группы соответствует одна запись манифеста.
 
 Для нового адреса используйте `<modId>/<путь относительно Content>`. Назначенные адреса можно сохранить при переименовании файлов. Не меняйте опубликованные игровые ID.
 

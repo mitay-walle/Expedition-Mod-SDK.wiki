@@ -29,4 +29,4 @@ In the main game's Editor, [Hierarchical String](https://github.com/mitay-walle/
 2. To reference existing content, copy its complete supported ID, e.g. `Crafting/FieldPrinter`.
 3. Preserve case and separators. Keep published IDs stable: configurations and saves reference them.
 
-A hierarchical name alone does not enable inheritance or prefix matching. Assign Addressable labels `Catalog.*` separately; see [IDs and labels](EN-3.-AssetAuthoring#section-1).
+A hierarchical name alone does not enable inheritance or prefix matching. Assign Addressable labels `Catalog.*` separately; see [IDs and labels](EN-4.-AssetAuthoring#section-1).

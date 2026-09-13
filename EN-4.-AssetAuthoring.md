@@ -1,8 +1,8 @@
-[Русский](RU-3.-AssetAuthoring)
+[Русский](RU-4.-AssetAuthoring)
 
 # Asset authoring
 
-Create content inside [your mod](EN-4.-CreatingAMod#new-mod). Install the [built package](EN-4.-CreatingAMod#section-4) in the game.
+Create content inside [your mod](EN-5.-CreatingAMod#new-mod). Install the [built package](EN-5.-CreatingAMod#section-4) in the game.
 
 <a id="section-1"></a>
 
@@ -36,7 +36,7 @@ For direct loading, **Address** is sufficient.
 2. Create a [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html) through **Create** below, or **Duplicate** an example.
 3. Name the file by type and purpose: `Item Resources Copper.asset`. Set a new **Item Id** and the remaining fields; renaming a file does not change its ID.
 4. In **Window > Asset Management > Addressables > Groups**, move the asset into `Mod_<modId>`. Set its **Address** and required **Addressable labels**.
-5. Add a `mod.json → content` entry with that address. Then [build and install the mod](EN-4.-CreatingAMod#section-3).
+5. Add a `mod.json → content` entry with that address. Then [build and install the mod](EN-5.-CreatingAMod#section-3).
 
 <a id="section-3"></a>
 

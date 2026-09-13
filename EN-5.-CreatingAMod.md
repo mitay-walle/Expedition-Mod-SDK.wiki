@@ -1,4 +1,4 @@
-[Русский](RU-4.-CreatingAMod)
+[Русский](RU-5.-CreatingAMod)
 
 # Build and install
 
@@ -44,7 +44,7 @@ Mods contain data and assets. Addressables does not compile new `.cs` files: pre
 ```
 
 3. Run **Expedition > Mod SDK > Configure Project**. Assets declared in the manifest receive the group `Mod_myteam.survey`.
-4. Assign [Addressable labels](EN-3.-AssetAuthoring#section-3) to game configurations. This `TextAsset` needs no label.
+4. Assign [Addressable labels](EN-4.-AssetAuthoring#section-3) to game configurations. This `TextAsset` needs no label.
 5. Open **Mod Workspace**, refresh the list, and select the new mod.
 
 Use these `content.kind` values: `Data`, `Prefab`, `Texture`, `Material`, or `Audio`. For `Additive`, leave `targetId` empty. `Replacement` requires an implemented game replacement; existing examples currently use `Additive`.
@@ -53,7 +53,7 @@ Use these `content.kind` values: `Data`, `Prefab`, `Texture`, `Material`, or `Au
 
 ## Assets
 
-[Configure the assets](EN-3.-AssetAuthoring). **Address** must match `content.address`; each group entry needs one manifest entry.
+[Configure the assets](EN-4.-AssetAuthoring). **Address** must match `content.address`; each group entry needs one manifest entry.
 
 For new addresses, use `<modId>/<path relative to Content>`. Existing addresses can remain unchanged when files are renamed. Preserve published gameplay IDs.
 

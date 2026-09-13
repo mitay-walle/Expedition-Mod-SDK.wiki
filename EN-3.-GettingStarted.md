@@ -1,4 +1,4 @@
-[Русский](RU-2.-GettingStarted)
+[Русский](RU-3.-GettingStarted)
 
 # Preparation
 
@@ -75,4 +75,4 @@ This is an alternative to the project ZIP. Requires **Unity Hub 3.18 or later**.
 
 ![Mod Workspace: selection, build and installation](images/workspace-overview.png)
 
-Continue with [asset authoring](EN-3.-AssetAuthoring) or [building and installing a sample](EN-4.-CreatingAMod).
+Continue with [asset authoring](EN-4.-AssetAuthoring) or [building and installing a sample](EN-5.-CreatingAMod).

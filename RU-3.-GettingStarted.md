@@ -1,4 +1,4 @@
-[English](EN-2.-GettingStarted)
+[English](EN-3.-GettingStarted)
 
 # Подготовка
 
@@ -75,4 +75,4 @@
 
 ![Mod Workspace: выбор мода, сборка и установка](images/workspace-overview.png)
 
-Дальше: [создать asset](RU-3.-AssetAuthoring) или [собрать и установить пример](RU-4.-CreatingAMod).
+Дальше: [создать asset](RU-4.-AssetAuthoring) или [собрать и установить пример](RU-5.-CreatingAMod).

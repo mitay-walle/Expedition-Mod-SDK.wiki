@@ -1,8 +1,8 @@
-[English](EN-3.-AssetAuthoring)
+[English](EN-4.-AssetAuthoring)
 
 # Создание ассетов
 
-Создавайте контент в папке [своего мода](RU-4.-CreatingAMod#new-mod). В игру устанавливается [собранный пакет](RU-4.-CreatingAMod#section-4).
+Создавайте контент в папке [своего мода](RU-5.-CreatingAMod#new-mod). В игру устанавливается [собранный пакет](RU-5.-CreatingAMod#section-4).
 
 <a id="section-1"></a>
 
@@ -36,7 +36,7 @@
 2. Создайте [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html) через **Create** из таблицы ниже или **Duplicate** примера.
 3. Назовите файл по типу и назначению: `Item Resources Copper.asset`. Задайте новый **Item Id** и остальные поля; переименование файла не меняет ID.
 4. В **Window > Asset Management > Addressables > Groups** перенесите ассет в `Mod_<modId>`. Назначьте **Address** и нужные **Addressable labels**.
-5. Добавьте в `mod.json → content` запись с тем же адресом. Затем [соберите и установите мод](RU-4.-CreatingAMod#section-3).
+5. Добавьте в `mod.json → content` запись с тем же адресом. Затем [соберите и установите мод](RU-5.-CreatingAMod#section-3).
 
 <a id="section-3"></a>
 
