@@ -1,16 +1,6 @@
-1. [← Contents](Home-EN)
-2. [Русский](CreatingAMod)
+[Русский](CreatingAMod)
 
 # Creating, building and installing a mod
-
-**On this page**
-
-1. [Source files](#section-1)
-2. [Authoring](#section-2)
-3. [Building](#section-3)
-4. [Installation](#section-4)
-5. [Verification status](#section-5)
-6. [Verified Survival integration](#section-6)
 
 Step-by-step guide: [creating assets, Inspector fields, Addressables labels and the manifest](AssetAuthoring-EN).
 
@@ -80,9 +70,3 @@ All four catalogs were connected through the normal startup from persistentDataP
 The three test items use allowed references to the base IronMineral presentation: pickup GUID `50657e48d704d3a4eafff44f314eec59`, sprite GUID `2bd969b03cd9b244e8769b0ece3ed32a`, subobject `IronMineral`. These assets are absent from the SDK and mod bundles; the compatible base-game catalog resolves them. Items retain their own stable IDs. External references have no local object in a clean SDK.
 
 Helper MonoScripts/built-in bundles receive a distinct modId prefix so that packages can be loaded together.
-
----
-
-1. [Asset authoring](AssetAuthoring-EN)
-2. [Contents](Home-EN)
-3. [Architecture](Architecture-EN)

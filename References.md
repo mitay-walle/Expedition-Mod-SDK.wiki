@@ -1,11 +1,6 @@
-1. [← Оглавление](Home-RU)
-2. [English](References-EN)
+[English](References-EN)
 
 # Источники
-
-**На этой странице**
-
-1. [Unity Manual](#section-1)
 
 При проектировании SDK использовались:
 
@@ -37,10 +32,3 @@
 | String Tables | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html) |
 | Content catalogs | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html) |
 | Multiple projects | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html) |
-
-
----
-
-1. [Архитектура](Architecture)
-2. [Оглавление](Home-RU)
-3. [Оглавление](Home-RU)

@@ -1,11 +1,6 @@
-1. [← Contents](Home-EN)
-2. [Русский](References)
+[Русский](References)
 
 # References
-
-**On this page**
-
-1. [Unity Manual](#section-1)
 
 The SDK design was informed by:
 
@@ -37,10 +32,3 @@ Project decisions and limitations are recorded in [Architecture](Architecture-EN
 | String Tables | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html) |
 | Content catalogs | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html) |
 | Multiple projects | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html) |
-
-
----
-
-1. [Architecture](Architecture-EN)
-2. [Contents](Home-EN)
-3. [Contents](Home-EN)

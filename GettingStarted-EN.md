@@ -1,16 +1,6 @@
-1. [← Contents](Home-EN)
-2. [Русский](GettingStarted)
+[Русский](GettingStarted)
 
 # Download and open the SDK
-
-**On this page**
-
-1. [Downloads](#section-1)
-2. [Install Unity](#section-2)
-3. [Option A — project ZIP](#section-3)
-4. [Option B — template TGZ](#section-4)
-5. [Match the game](#section-5)
-6. [First mod](#section-6)
 
 > **Choose one route:** the ready-to-open **ZIP** project or the **TGZ** template. These are alternatives; you do not need both archives. Install Unity first, then follow option A **or** B.
 
@@ -85,8 +75,3 @@ The native packer omits ProjectVersion.txt. The ZIP above contains the same proj
 ![Mod Workspace: selection, build and installation](images/workspace.png)
 
 Outlined: **Mod**, **Validate / Build**, **game Mods folder**, **Install selected**. Continue with [asset authoring](AssetAuthoring-EN) or [building and installing a sample](CreatingAMod-EN).
-
----
-
-1. [Contents](Home-EN)
-2. [Asset authoring](AssetAuthoring-EN)

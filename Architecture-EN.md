@@ -1,11 +1,6 @@
-1. [← Contents](Home-EN)
-2. [Русский](Architecture)
+[Русский](Architecture)
 
 # Architecture
-
-**On this page**
-
-
 
 Expedition.ModApi is a source-built assembly shared by the game and the SDK. Public configuration sources and necessary authoring data live in `Assets/Expedition Mod SDK/Runtime`; no game DLLs, Odin, private gameplay assets or paid plugins are distributed. Gameplay services, DI, object management and action execution remain in the game.
 
@@ -20,9 +15,3 @@ The game's startup loader owns discovery under persistentDataPath/Mods, dependen
 The test packages demonstrate real authoring and bundle transport. Their availability is not a claim that every domain has completed runtime registration or that the planned 15-action scenario has passed. Current verification limits are recorded in [Creating and installing a mod](CreatingAMod-EN).
 
 TutorialContainer, Tutorial, TutorialPage, paragraphs and criteria are authored through Unity Editor APIs. The container offers separate Russian and English tutorials, each with six pages and the same action criteria. Both use the existing scene and never restore/reload it. It opens explicitly from the Tutorials menu; there is no custom auto-opening callback.
-
----
-
-1. [Build and install](CreatingAMod-EN)
-2. [Contents](Home-EN)
-3. [Unity Manual and references](References-EN)
