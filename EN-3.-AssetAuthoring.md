@@ -101,7 +101,7 @@ These configurations support authoring and loading by address; automatic registr
 
 ## Item
 
-![Item Inspector fields](images/item-inspector-overview.png)
+![Item Inspector fields](images/item-consumable-inspector.png)
 
 Use `Production/Content/Item Consumable Restorative.asset` for a consumable or `Item Resources Mineral.asset` for a resource.
 
@@ -144,7 +144,7 @@ Define the item’s purpose and behavior.
 | `GatheringToolConfig` | Tool gathering methods |
 | `ScannerToolConfig` | Scan action and power cost |
 
-The consumable example contains `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. A type selector has not yet been added to the standard SDK Inspector; edit the component already stored in the example.
+The consumable example contains `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Click **+** in **Component Configs**, then select a type from the element dropdown. **None** clears the component.
 
 <a id="section-5"></a>
 

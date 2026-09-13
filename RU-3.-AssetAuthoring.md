@@ -101,7 +101,7 @@
 
 ## Предмет
 
-![Предмет: поля Inspector](images/item-inspector-overview.png)
+![Предмет: поля Inspector](images/item-consumable-inspector.png)
 
 Для расходника используйте `Production/Content/Item Consumable Restorative.asset`, для ресурса — `Item Resources Mineral.asset`.
 
@@ -144,7 +144,7 @@
 | `GatheringToolConfig` | Способы добычи инструментом |
 | `ScannerToolConfig` | Действие сканирования и расход питания |
 
-В примере расходника заполнен `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Выбор нового типа в стандартном Inspector SDK пока не добавлен; редактируйте сохранённый компонент примера.
+В примере расходника заполнен `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Нажмите **+** в **Component Configs** и выберите тип в выпадающем списке элемента. **None** очищает компонент.
 
 <a id="section-5"></a>
 
