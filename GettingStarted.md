@@ -26,8 +26,6 @@
 | Проект SDK ZIP | [Скачать проект](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-project-1.0.0.zip) | **Обычный способ:** распаковать и добавить в Hub |
 | Шаблон TGZ | [Скачать Unity template](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz) | Нативный архив шаблона |
 
-Репозиторий приватный: для скачивания войдите в GitHub под аккаунтом с доступом.
-
 <a id="section-2"></a>
 
 ## Установить Unity
