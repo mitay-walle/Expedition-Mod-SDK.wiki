@@ -6,6 +6,8 @@ This guide covers the SDK source project. Install the built folder from Builds/P
 
 Links below cover official Addressables 2.11, Localization 1.5 and Unity 6 APIs. Exact versions remain defined by ProjectVersion.txt and Packages/manifest.json. `Catalog.*`, gameplay IDs, `mod.json` and Mods are Expedition contracts, not built-in Unity conventions.
 
+Create the mod folder and `mod.json`: [New mod](EN-4.-CreatingAMod#new-mod).
+
 <a id="section-1"></a>
 
 ## IDs and labels
@@ -198,43 +200,6 @@ Unity Localization Package Manual: [create a table and enter translations](https
 | AssetReference | Must resolve through a catalog; explicitly register your target or use an allowed base reference |
 | Example VolumeProfile | Keep implicit; separate registration may produce multiple Object locations and fail one-address/one-asset validation |
 | ItemConfig from another mod in Result/Ingredients | Rejected: dependencies define order/minimum versions, not stable-ID semantics for Object fields. Keep linked assets together unless the domain supports external IDs |
-
-<a id="section-8"></a>
-
-## New package
-
-See Unity's [Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html). This manifest and Configure Project are Expedition-specific.
-
-Create `Assets/Mods/Survey/Content`, add your own `readme.txt`, and place this `mod.json` beside Content:
-
-```json
-{
-  "schemaVersion": "2",
-  "modId": "myteam.survey",
-  "version": "0.1.0",
-  "displayName": "Survey",
-  "description": "My content pack",
-  "minimumGameVersion": "0.1.0",
-  "catalog": "",
-  "dependencies": [],
-  "content": [
-    {
-      "id": "myteam.survey/readme.txt",
-      "address": "myteam.survey/readme.txt",
-      "kind": "Data",
-      "mode": "Additive",
-      "targetId": ""
-    }
-  ]
-}
-```
-
-1. Expedition > Mod SDK > Configure Project creates Mod_myteam.survey and the file entry for the existing manifest
-2. Assign domain labels manually; Configure Project does not create user assets or assign all labels. TextAsset needs no domain label for explicit loading
-3. Select the new mod in Mod Workspace and build
-4. Update manifest content and group entries together
-5. Data, Prefab, Texture, Material, Audio
-6. Additive: empty targetId. Replacement: declared slot and implemented game owner required; examples have no such slots
 
 <a id="section-9"></a>
 

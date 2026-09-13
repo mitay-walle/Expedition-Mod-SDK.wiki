@@ -2,7 +2,7 @@
 
 # Creating, building and installing a mod
 
-Step-by-step guide: [creating assets, Inspector fields, Addressables labels and the manifest](EN-3.-AssetAuthoring).
+Step-by-step guide: [creating assets, Inspector fields and Addressables labels](EN-3.-AssetAuthoring).
 
 <a id="section-1"></a>
 
@@ -15,6 +15,43 @@ Each mod has its own `Assets/Mods/<Name>` folder, with `mod.json` at the root an
 Supported kinds: Data, Prefab, Texture, Material, Audio. Additive uses an empty targetId. Replacement requires a declared game slot; a manifest entry alone does not implement a replacement. The test packages use Additive.
 
 Runtime labels are preserved in the catalog. Game domain owners collect membership by labels across all loaded locators; the group name does not determine runtime membership. Domain labels include Catalog.Item, Catalog.Recipe, Catalog.Weather, Catalog.Milestone and Catalog.Research.Sample. The celestial body profile and dialogue currently demonstrate authoring/deserialization, not automatic integration into gameplay.
+
+<a id="new-mod"></a>
+
+## New mod
+
+See Unity's [Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html). This manifest and Configure Project are Expedition-specific.
+
+Create `Assets/Mods/Survey/Content`, add your own `readme.txt`, and place this `mod.json` beside Content:
+
+```json
+{
+  "schemaVersion": "2",
+  "modId": "myteam.survey",
+  "version": "0.1.0",
+  "displayName": "Survey",
+  "description": "My content pack",
+  "minimumGameVersion": "0.1.0",
+  "catalog": "",
+  "dependencies": [],
+  "content": [
+    {
+      "id": "myteam.survey/readme.txt",
+      "address": "myteam.survey/readme.txt",
+      "kind": "Data",
+      "mode": "Additive",
+      "targetId": ""
+    }
+  ]
+}
+```
+
+1. Expedition > Mod SDK > Configure Project creates Mod_myteam.survey and the file entry for the existing manifest
+2. Assign [domain labels](EN-3.-AssetAuthoring#section-3) manually; Configure Project does not create user assets or assign all labels. TextAsset needs no domain label for explicit loading
+3. Select the new mod in Mod Workspace and build
+4. Update manifest content and group entries together
+5. Data, Prefab, Texture, Material, Audio
+6. Additive: empty targetId. Replacement: declared slot and implemented game owner required; examples have no such slots
 
 <a id="section-2"></a>
 

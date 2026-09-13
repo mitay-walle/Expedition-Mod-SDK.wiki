@@ -6,6 +6,8 @@
 
 Ссылки ниже ведут на официальные руководства Unity: Addressables 2.11, Localization 1.5 и общие API Unity 6. Точные версии проекта по-прежнему задаются ProjectVersion.txt и Packages/manifest.json. Имена `Catalog.*`, игровые ID, формат `mod.json` и папка Mods — контракт Expedition SDK, а не встроенные соглашения Unity.
 
+Создание папки мода и `mod.json`: [Новый мод](RU-4.-CreatingAMod#new-mod).
+
 <a id="section-1"></a>
 
 ## ID и метки
@@ -177,40 +179,6 @@ Unity Localization Package Manual: [создание таблицы и запо�
 Обычная прямая ссылка на материал, AudioClip или VolumeProfile внутри того же мода включит dependency в bundle; правила включения и дублирования описаны в [Asset dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). Такую зависимость не обязательно объявлять отдельной Addressable-записью. AssetReference, напротив, должен разрешаться через каталог: свой целевой asset добавьте явно, для базового используйте только разрешённую ссылку. Не включайте VolumeProfile примера отдельным Addressable: его sub-assets могут дать несколько Object locations на одном ключе и нарушить проверку «один address — один asset».
 
 Не перетаскивайте ItemConfig из другого мод-пакета в Result/Ingredients. Прямые межпакетные Unity-ссылки запрещены валидатором. Запись dependencies задаёт порядок и минимальную версию пакета, но не превращает Object-поле в ссылку по стабильному ID. Если соответствующая семья не поддерживает внешние ID, держите связанные assets в одном моде.
-
-<a id="section-8"></a>
-
-## Новый пакет
-
-Unity описывает сборку контента в отдельном проекте в [Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html). Приведённый ниже manifest и команда Configure Project относятся к Expedition SDK.
-
-В Project создайте `Assets/Mods/Survey/Content`. Для минимального первого пакета положите туда собственный `readme.txt`, а рядом с Content создайте текстовый `mod.json`:
-
-```json
-{
-  "schemaVersion": "2",
-  "modId": "myteam.survey",
-  "version": "0.1.0",
-  "displayName": "Survey",
-  "description": "My content pack",
-  "minimumGameVersion": "0.1.0",
-  "catalog": "",
-  "dependencies": [],
-  "content": [
-    {
-      "id": "myteam.survey/readme.txt",
-      "address": "myteam.survey/readme.txt",
-      "kind": "Data",
-      "mode": "Additive",
-      "targetId": ""
-    }
-  ]
-}
-```
-
-Выполните **Expedition > Mod SDK > Configure Project**: для существующего manifest появится группа `Mod_myteam.survey` и запись файла с нужным Address. Команда не создаёт пользовательские assets и не назначает автоматически все доменные labels: назначьте их сами по таблице. Для TextAsset доменный label не требуется; это пример явной загрузки. Затем выберите новый мод в Mod Workspace и соберите его.
-
-При расширении пакета добавляйте записи content и настраивайте группу вместе. Допустимые kind: Data, Prefab, Texture, Material, Audio. Для Additive targetId пуст. Replacement требует объявленного игрового слота и реализованного владельца замены; в текущих примерах таких слотов нет.
 
 <a id="section-9"></a>
 

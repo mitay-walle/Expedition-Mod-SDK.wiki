@@ -2,7 +2,7 @@
 
 # Создание, сборка и установка мода
 
-Пошагово: [создание assets, поля Inspector, Addressables labels и manifest](RU-3.-AssetAuthoring).
+Пошагово: [создание ассетов, поля Inspector и Addressables labels](RU-3.-AssetAuthoring).
 
 <a id="section-1"></a>
 
@@ -15,6 +15,40 @@
 Поддерживаемые kind: Data, Prefab, Texture, Material, Audio. Additive имеет пустой targetId. Replacement требует объявленного игрового слота; сама запись manifest не реализует замену в игре. Тестовые пакеты используют Additive.
 
 Runtime labels сохраняются в каталоге. Доменные владельцы игры собирают membership по labels всех загруженных locators; имя группы не определяет runtime membership. Доменные labels: Catalog.Item, Catalog.Recipe, Catalog.Weather, Catalog.Milestone, Catalog.Research.Sample. Profile небесного тела и диалог пока демонстрируют авторство/десериализацию, а не автоматическое подключение их в игровой сценарий.
+
+<a id="new-mod"></a>
+
+## Новый мод
+
+Unity описывает сборку контента в отдельном проекте в [Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html). Приведённый ниже manifest и команда Configure Project относятся к Expedition SDK.
+
+В Project создайте `Assets/Mods/Survey/Content`. Для минимального первого пакета положите туда собственный `readme.txt`, а рядом с Content создайте текстовый `mod.json`:
+
+```json
+{
+  "schemaVersion": "2",
+  "modId": "myteam.survey",
+  "version": "0.1.0",
+  "displayName": "Survey",
+  "description": "My content pack",
+  "minimumGameVersion": "0.1.0",
+  "catalog": "",
+  "dependencies": [],
+  "content": [
+    {
+      "id": "myteam.survey/readme.txt",
+      "address": "myteam.survey/readme.txt",
+      "kind": "Data",
+      "mode": "Additive",
+      "targetId": ""
+    }
+  ]
+}
+```
+
+Выполните **Expedition > Mod SDK > Configure Project**: для существующего manifest появится группа `Mod_myteam.survey` и запись файла с нужным Address. Команда не создаёт пользовательские assets и не назначает автоматически все доменные labels: назначьте их по [таблице типов ассетов](RU-3.-AssetAuthoring#section-3). Для TextAsset доменный label не требуется; это пример явной загрузки. Затем выберите новый мод в Mod Workspace и соберите его.
+
+При расширении пакета добавляйте записи content и настраивайте группу вместе. Допустимые kind: Data, Prefab, Texture, Material, Audio. Для Additive targetId пуст. Replacement требует объявленного игрового слота и реализованного владельца замены; в текущих примерах таких слотов нет.
 
 <a id="section-2"></a>
 
