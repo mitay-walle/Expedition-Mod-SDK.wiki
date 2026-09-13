@@ -144,7 +144,7 @@ Define the item’s purpose and behavior.
 | `GatheringToolConfig` | Tool gathering methods |
 | `ScannerToolConfig` | Scan action and power cost |
 
-The consumable example contains `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Click **+** in **Component Configs**, then select a type from the element dropdown. **None** clears the component.
+The consumable example contains `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Click **+** in **Component Configs**, then select a type in [TriInspector](https://github.com/codewriter-packages/Tri-Inspector). No additional attributes are needed. **None** clears the component.
 
 <a id="section-5"></a>
 

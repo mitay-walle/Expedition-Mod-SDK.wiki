@@ -144,7 +144,7 @@
 | `GatheringToolConfig` | Способы добычи инструментом |
 | `ScannerToolConfig` | Действие сканирования и расход питания |
 
-В примере расходника заполнен `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Нажмите **+** в **Component Configs** и выберите тип в выпадающем списке элемента. **None** очищает компонент.
+В примере расходника заполнен `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Нажмите **+** в **Component Configs** и выберите тип в списке [TriInspector](https://github.com/codewriter-packages/Tri-Inspector). Дополнительные атрибуты не нужны. **None** очищает компонент.
 
 <a id="section-5"></a>
 
