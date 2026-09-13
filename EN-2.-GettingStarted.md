@@ -1,12 +1,12 @@
 [Русский](RU-2.-GettingStarted)
 
-# Preparation: install Unity and open the project
+# Preparation
 
 Install Unity, then open the SDK project. At each stage, choose **one of the two alternative methods**.
 
 <a id="section-1"></a>
 
-## Setup downloads
+## Downloads
 
 | Download | Link |
 | --- | --- |
@@ -22,12 +22,12 @@ Install Unity, then open the SDK project. At each stage, choose **one of the two
 
 Install Unity Hub and activate an appropriate license. Then choose **A or B**.
 
-### A — install the Editor through Hub
+### A — Unity Hub
 
 1. Click **Install** on the **Unity 6000.7.0a3** release page and allow Hub to open.
 2. Install the Editor with support for the **Windows x64** target.
 
-### B — standalone Editor installer (alternative to A)
+### B — standalone installer
 
 1. Download and run the **official Windows x64 installer** from the table above.
 2. In Hub, choose **Installs > Locate** and select the installed Editor.
@@ -36,11 +36,11 @@ Install Unity Hub and activate an appropriate license. Then choose **A or B**.
 
 <a id="section-3"></a>
 
-## 2. Open the SDK project
+## 2. Open the project
 
 Choose **A or B**: both archives contain the same project.
 
-### A — ready-to-open project ZIP
+### A — project ZIP
 
 1. Extract the entire **SDK project ZIP** into a new folder, e.g. `D:/UnityProjects/MyModSDK`
 2. In Hub: **Projects > Add > Add project from disk** → select that folder
@@ -51,7 +51,7 @@ Choose **A or B**: both archives contain the same project.
 
 <a id="section-4"></a>
 
-### B — template TGZ (alternative to A)
+### B — template TGZ
 
 Follow these steps **instead of option A**. Once the project is open, continue to [First mod](#section-6).
 
@@ -63,7 +63,7 @@ The native packer omits ProjectVersion.txt. The ZIP above contains the same proj
 
 <a id="section-5"></a>
 
-## Match the game
+## Compatibility
 
 | Component | Version source |
 |---|---|
