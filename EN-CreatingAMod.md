@@ -1,8 +1,8 @@
-[Русский](CreatingAMod)
+[Русский](RU-CreatingAMod)
 
 # Creating, building and installing a mod
 
-Step-by-step guide: [creating assets, Inspector fields, Addressables labels and the manifest](AssetAuthoring-EN).
+Step-by-step guide: [creating assets, Inspector fields, Addressables labels and the manifest](EN-AssetAuthoring).
 
 <a id="section-1"></a>
 

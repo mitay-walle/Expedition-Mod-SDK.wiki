@@ -1,4 +1,4 @@
-[Русский](Architecture)
+[Русский](RU-Architecture)
 
 # Architecture
 
@@ -12,6 +12,6 @@ ModPackageValidation validates package contracts and dependency ordering. ModPac
 
 The game's startup loader owns discovery under persistentDataPath/Mods, dependency checks, path remapping and external catalogs. Domain services own registration, stable replacement slots, localization, save compatibility and asset-handle lifetimes. Membership comes from labels across all loaded locators. The mod set is fixed until restart.
 
-The test packages demonstrate real authoring and bundle transport. Their availability is not a claim that every domain has completed runtime registration or that the planned 15-action scenario has passed. Current verification limits are recorded in [Creating and installing a mod](CreatingAMod-EN).
+The test packages demonstrate real authoring and bundle transport. Their availability is not a claim that every domain has completed runtime registration or that the planned 15-action scenario has passed. Current verification limits are recorded in [Creating and installing a mod](EN-CreatingAMod).
 
 TutorialContainer, Tutorial, TutorialPage, paragraphs and criteria are authored through Unity Editor APIs. The container offers separate Russian and English tutorials, each with six pages and the same action criteria. Both use the existing scene and never restore/reload it. It opens explicitly from the Tutorials menu; there is no custom auto-opening callback.

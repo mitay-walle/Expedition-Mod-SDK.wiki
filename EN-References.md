@@ -1,4 +1,4 @@
-[Русский](References)
+[Русский](RU-References)
 
 # References
 
@@ -11,7 +11,7 @@ The SDK design was informed by:
 5. [Unity managed code stripping](https://docs.unity3d.com/Manual/managed-code-stripping.html) — why Player stripping is not used to manufacture SDK reference assemblies.
 6. [Unity Addressables sample repository](https://github.com/Unity-Technologies/Addressables-Sample) — reference examples only; its README explicitly says samples are not guaranteed to be tested or maintained.
 
-Project decisions and limitations are recorded in [Architecture](Architecture-EN).
+Project decisions and limitations are recorded in [Architecture](EN-Architecture).
 
 <a id="section-1"></a>
 

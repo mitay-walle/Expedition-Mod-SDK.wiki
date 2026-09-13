@@ -2,5 +2,5 @@
 
 ## Выберите язык / Choose a language
 
-1. [Русский](Home-RU)
-2. [English](Home-EN)
+1. [Русский](RU-Home)
+2. [English](EN-Home)

@@ -1,4 +1,4 @@
-[English](References-EN)
+[English](EN-References)
 
 # Источники
 
@@ -11,7 +11,7 @@
 5. [Unity managed code stripping](https://docs.unity3d.com/Manual/managed-code-stripping.html) — почему stripping Player не используется для получения reference assemblies SDK.
 6. [Unity Addressables sample repository](https://github.com/Unity-Technologies/Addressables-Sample) — справочные примеры; README предупреждает, что их проверка и поддержка не гарантированы.
 
-Решения проекта и ограничения описаны на странице [Архитектура](Architecture).
+Решения проекта и ограничения описаны на странице [Архитектура](RU-Architecture).
 
 <a id="section-1"></a>
 

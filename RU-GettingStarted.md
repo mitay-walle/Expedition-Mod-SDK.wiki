@@ -1,4 +1,4 @@
-[English](GettingStarted-EN)
+[English](EN-GettingStarted)
 
 # Скачать и открыть SDK
 
@@ -74,4 +74,4 @@
 
 ![Mod Workspace: выбор мода, сборка и установка](images/workspace.png)
 
-В обводке: **Mod**, **Validate / Build**, **папка Mods игры**, **Install selected**. Дальше: [создать asset](AssetAuthoring) или [собрать и установить пример](CreatingAMod).
+В обводке: **Mod**, **Validate / Build**, **папка Mods игры**, **Install selected**. Дальше: [создать asset](RU-AssetAuthoring) или [собрать и установить пример](RU-CreatingAMod).

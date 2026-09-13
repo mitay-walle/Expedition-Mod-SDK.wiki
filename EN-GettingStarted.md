@@ -1,4 +1,4 @@
-[Русский](GettingStarted)
+[Русский](RU-GettingStarted)
 
 # Download and open the SDK
 
@@ -74,4 +74,4 @@ The native packer omits ProjectVersion.txt. The ZIP above contains the same proj
 
 ![Mod Workspace: selection, build and installation](images/workspace.png)
 
-Outlined: **Mod**, **Validate / Build**, **game Mods folder**, **Install selected**. Continue with [asset authoring](AssetAuthoring-EN) or [building and installing a sample](CreatingAMod-EN).
+Outlined: **Mod**, **Validate / Build**, **game Mods folder**, **Install selected**. Continue with [asset authoring](EN-AssetAuthoring) or [building and installing a sample](EN-CreatingAMod).
