@@ -1,8 +1,4 @@
-# Документация SDK
-
 [English](EN-1.-Home)
-
-## Разделы
 
 1. [Подготовка: установка Unity и открытие проекта](RU-2.-GettingStarted)
 2. [Создание ассетов](RU-3.-AssetAuthoring)
