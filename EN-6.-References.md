@@ -26,7 +26,7 @@ Project decisions and limitations are recorded in [Architecture](EN-5.-Architect
 | Sprite Import Settings | [Unity Manual](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html) |
 | Addressables overview | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AddressableAssetsOverview.html) |
 | Addressables Groups | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) |
-| Addressables Labels | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) |
+| Addressable labels | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) |
 | AssetReference | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html) |
 | Asset dependencies | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html) |
 | String Tables | [Unity Manual](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html) |

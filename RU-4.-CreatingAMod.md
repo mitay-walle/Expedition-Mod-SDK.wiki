@@ -1,28 +1,25 @@
 [English](EN-4.-CreatingAMod)
 
-# Создание, сборка и установка мода
-
-Пошагово: [создание ассетов, поля Inspector и Addressables labels](RU-3.-AssetAuthoring).
+# Сборка и установка
 
 <a id="section-1"></a>
 
-## Исходники
+## Файлы мода
 
-Каждый мод находится в своей папке `Assets/Mods/<Name>`. В корне лежит `mod.json`, в `Content` — его собственные assets. Общие авторские типы находятся в `Assets/Expedition Mod SDK/Runtime`, под `Expedition.ModApi.asmdef`; моды не содержат исполняемый код.
+| Путь | Содержимое |
+|---|---|
+| `Assets/Mods/<Name>/mod.json` | ID, версия, зависимости и записи контента |
+| `Assets/Mods/<Name>/Content` | Собственные ассеты мода |
+| `Builds/Packages/<modId>-<version>` | Готовый пакет для установки |
 
-`mod.json` использует schemaVersion `2`, уникальный `modId`, версию `major.minor.patch`, minimumGameVersion, dependencies и content. Исходный `catalog` пуст; сборщик записывает итоговые версии API/Editor/Addressables/URP, target и путь каталога. `id` и `address` каждой записи начинаются с `<modId>/`. После публикации не меняйте стабильные ID контента, который участвует в сохранениях.
-
-Поддерживаемые kind: Data, Prefab, Texture, Material, Audio. Additive имеет пустой targetId. Replacement требует объявленного игрового слота; сама запись manifest не реализует замену в игре. Тестовые пакеты используют Additive.
-
-Runtime labels сохраняются в каталоге. Доменные владельцы игры собирают membership по labels всех загруженных locators; имя группы не определяет runtime membership. Доменные labels: Catalog.Item, Catalog.Recipe, Catalog.Weather, Catalog.Milestone, Catalog.Research.Sample. Profile небесного тела и диалог пока демонстрируют авторство/десериализацию, а не автоматическое подключение их в игровой сценарий.
+Мод содержит данные и ассеты. Addressables не компилирует новые `.cs`: компоненты prefab должны уже существовать в игре и SDK.
 
 <a id="new-mod"></a>
 
 ## Новый мод
 
-Unity описывает сборку контента в отдельном проекте в [Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html). Приведённый ниже manifest и команда Configure Project относятся к Expedition SDK.
-
-В Project создайте `Assets/Mods/Survey/Content`. Для минимального первого пакета положите туда собственный `readme.txt`, а рядом с Content создайте текстовый `mod.json`:
+1. Создайте `Assets/Mods/Survey/Content` и положите туда свой `readme.txt`.
+2. Рядом с **Content** создайте `mod.json`:
 
 ```json
 {
@@ -46,61 +43,63 @@ Unity описывает сборку контента в отдельном п�
 }
 ```
 
-Выполните **Expedition > Mod SDK > Configure Project**: для существующего manifest появится группа `Mod_myteam.survey` и запись файла с нужным Address. Команда не создаёт пользовательские assets и не назначает автоматически все доменные labels: назначьте их по [таблице типов ассетов](RU-3.-AssetAuthoring#section-3). Для TextAsset доменный label не требуется; это пример явной загрузки. Затем выберите новый мод в Mod Workspace и соберите его.
+3. Выполните **Expedition > Mod SDK > Configure Project**. Для ассетов из манифеста появится группа `Mod_myteam.survey`.
+4. Для игровых конфигураций назначьте [Addressable labels](RU-3.-AssetAuthoring#section-3). Для этого `TextAsset` label не нужен.
+5. Откройте **Mod Workspace**, обновите список и выберите новый мод.
 
-При расширении пакета добавляйте записи content и настраивайте группу вместе. Допустимые kind: Data, Prefab, Texture, Material, Audio. Для Additive targetId пуст. Replacement требует объявленного игрового слота и реализованного владельца замены; в текущих примерах таких слотов нет.
+В `content` указывайте `kind`: `Data`, `Prefab`, `Texture`, `Material` или `Audio`. У `Additive` поле `targetId` пустое. Режим `Replacement` требует реализованной в игре замены; существующие примеры пока используют `Additive`.
 
 <a id="section-2"></a>
 
-## Авторство
+## Ассеты
 
-Редактируйте assets обычным Inspector. У расходника уже сохранён ValueChangeConfig, меняющий Health. Рецепт использует подтверждённый базовый ID станции `Crafting/FieldPrinter`. Профили Volume — зависимости погоды, а не отдельные записи Addressables. В мод-пакете не должно быть ссылок на приватные игровые assets или прямых Unity-ссылок в соседний мод: такой asset иначе незаметно попадёт в bundle. Межпакетные связи требуют поддерживаемого доменом стабильного ID и записи dependencies.
+[Заполните поля ассетов](RU-3.-AssetAuthoring). **Address** должен совпадать с `content.address`; каждой записи группы соответствует одна запись манифеста.
 
-Добавьте публичный asset в группу `Mod_<modId>` и назначьте адрес из manifest. Сохраните доменные и локализационные labels. Пример sample.author сохраняет исходный проверочный адрес `sample.author/additive/sample-text`.
+Для нового адреса используйте `<modId>/<путь относительно Content>`. Назначенные адреса можно сохранить при переименовании файлов. Не меняйте опубликованные игровые ID.
 
-Для новой семьи конфигураций одного доступного типа в Inspector недостаточно: отдельно нужны регистрация у игрового владельца, локализация, сохранение, жизненный цикл handle и игровая проверка. В SDK ещё не завершён весь набор инструментов для создания новых полиморфных элементов; имеющиеся элементы можно редактировать.
+Сохраняйте доменные и локализационные **Addressable labels**. Служебный label мода не требуется.
 
 <a id="section-3"></a>
 
 ## Сборка
 
-![Mod Workspace: Mod, Validate, Build, Mods directory, Install](images/workspace-overview.png)
+![Mod Workspace](images/workspace-overview.png)
 
+1. Откройте **Expedition > Mod SDK > Mod Workspace**.
+2. Выберите мод и нажмите **Проверить**, затем **Собрать мод**.
+3. Кнопка **Собрать все моды** выпускает отдельный пакет для каждого мода.
+4. Нажмите **Открыть готовые пакеты**.
 
-**Expedition > Mod SDK > Mod Workspace** → выберите мод → **Проверить** → **Собрать мод**. **Собрать все моды** выпускает четыре отдельных пакета. Build owner один: ModBuildCommand. Он включает только группу выбранного мода, временно делает её основной для служебных bundles, использует `expedition-mod://<modId>/...` и восстанавливает настройки групп после сборки.
-
-Механизм внешних каталогов: [Unity — Load content catalogs](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html). Сборку контента отдельно от основного проекта описывает [Unity — Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html); установку в Mods и совместимость manifest проверяет сам Expedition SDK.
-
-Выход: `Builds/Packages/<modId>-<version>/mod.json` и вложенная папка платформы с catalog, hash и bundles. Перед передачей вызовите **Verify Built Bundles**.
+Сборщик создаёт `mod.json`, [catalog](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html), hash и bundles. Схема SDK `expedition-mod://` связывает их с установленной папкой. Подход Unity: [контент из отдельного проекта](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html).
 
 <a id="section-4"></a>
 
 ## Установка
 
-1. Закройте игру. Моды фиксируются при запуске; горячего переключения нет.
-2. Найдите `Application.persistentDataPath/Mods` игры. Для текущего Survival_2024 на Windows обычно `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Survival_2024/Mods`; это зависит от Company/Product игры.
-3. Выберите эту папку в Mod Workspace и нажмите **Установить пакет**. Либо вручную скопируйте целиком папку `<modId>-<version>` из Builds/Packages.
-4. Установите зависимости до зависящего мода. Не оставляйте одновременно две версии одного modId. Для обновления закройте игру, удалите только папку старой версии и установите новую.
-5. Перезапустите игру. Проверьте загрузку каталога и реальный игровой эффект. Успешная проверка копирования не означает прохождение сценария в игре.
+1. Закройте игру или остановите **Play Mode**.
+2. В **Mod Workspace** укажите папку `Mods` внутри [Application.persistentDataPath](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/Application-persistentDataPath.html) **основной игры**.
+3. Нажмите **Установить пакет**. Альтернатива: скопируйте туда целиком папку `<modId>-<version>`.
+4. Установите зависимости. Для обновления удалите старую версию этого мода; две версии одного `modId` одновременно не допускаются.
+5. Запустите игру заново.
 
-Установщик не перезаписывает другую установленную версию. Идентичная повторная установка ничего не меняет. Он проверяет версии, зависимости, конфликты, catalog/hash/bundles и сверяет содержимое после копирования. Совместимость проверяется с текущим контрактом SDK и версией игры 0.1.0; это не автоматическое определение версии произвольного exe.
+Для текущего Survival на Windows путь обычно `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Survival_2024/Mods`. Нужна папка игры, а не SDK или папка рядом с exe.
 
 <a id="section-5"></a>
 
-## Статус проверки
+## Поддержка
 
-- Все 4 пакета собираются настоящим Addressables BuildPlayerContent для Windows x64.
-- Загрузка каждого из 22 объявленных assets проверена по locations внешнего каталога из готовых bundles. Ожидаемый TextAsset прочитан.
-- Установка всех пакетов и повторная идентичная установка проверены в отдельной временной папке.
-- Tutorial: отдельные версии Русский / English по 6 страниц, выбор языка в едином container, одинаковые критерии действий, корректные sub-assets, сохранение текущей сцены.
-- Игровая проверка всех 15 единиц первоначального сценария в Editor/standalone, pickup/build prefab, стабильные замены и AI остаются отдельной незавершённой интеграцией.
+Проверены сборка и загрузка четырёх пакетов, регистрация трёх предметов, рецепта и погоды. Полный игровой сценарий, собственные pickup/build prefab, AI и адресные замены ещё не завершены.
 
 <a id="section-6"></a>
 
-## Проверенная интеграция с Survival
+## Базовые ссылки
 
-Все четыре каталога подключены штатным startup из persistentDataPath/Mods. В игровых владельцах подтверждены три sample-предмета, рецепт sample.production/recipe/restorative и погода sample.world/weather/amber. Это проверка регистрации, не завершение полного игрового сценария.
+Примеры используют представление базового `IronMineral`. В чистом SDK эти ссылки не имеют локального объекта; в игре их разрешает базовый каталог.
 
-Три тестовых предмета используют разрешённые ссылки на представление базового IronMineral: pickup GUID `50657e48d704d3a4eafff44f314eec59`, sprite GUID `2bd969b03cd9b244e8769b0ece3ed32a`, subobject `IronMineral`. Эти assets не входят в SDK или bundles модов; они разрешаются каталогом совместимой базовой игры. Предметы сохраняют собственные стабильные ID. В чистом SDK внешние ссылки не имеют локального объекта.
+| Ссылка | Значение |
+|---|---|
+| Pickup GUID | `50657e48d704d3a4eafff44f314eec59` |
+| Sprite GUID | `2bd969b03cd9b244e8769b0ece3ed32a` |
+| Sprite subobject | `IronMineral` |
 
-Вспомогательные MonoScripts/built-in bundles получают отдельный префикс modId, чтобы пакеты могли загружаться одновременно.
+Эти игровые ассеты не распространяются с SDK. У самих модовых предметов остаются собственные ID.

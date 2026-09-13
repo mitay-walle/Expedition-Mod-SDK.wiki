@@ -21,6 +21,8 @@
 
 В редакторе основной игры [Hierarchical String](https://github.com/mitay-walle/com.mitay-walle.hierarchical-string) показывает дерево значений из реестра. В данных сохраняется обычная строка. В SDK дерево выбора отсутствует: значение вводится в строковое поле.
 
+[Реестр ID из основной игры](https://github.com/mitay-walle/Expedition-Mod-SDK/blob/main/Docs/HierarchicalStringRegistry.txt) находится в SDK: `Docs/HierarchicalStringRegistry.txt`. Категории записаны в `[скобках]`, под ними перечислены значения для строковых полей.
+
 ## В моде
 
 1. Для нового контента используйте уникальный ID с префиксом мода, например `myteam.survey/item/mineral`.

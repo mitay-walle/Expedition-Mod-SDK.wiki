@@ -28,9 +28,7 @@ Install [Unity Hub](https://unity.com/download) and activate an appropriate lice
 ### B. Standalone installer
 
 1. Download and run the [official Windows x64 installer](https://download.unity3d.com/download_unity/4e1564fc2cca/Windows64EditorInstaller/UnitySetup64-6000.7.0a3.exe).
-2. In Hub, choose **Installs > Locate** and select the installed Editor.
-
-[Unity: manage Editor installations](https://docs.unity.com/en-us/hub/install-editors). Use the project's version, not Latest Alpha.
+2. In Hub, [add the installed Editor](https://docs.unity.com/en-us/hub/install-editors) through **Installs > Locate**.
 
 <a id="section-3"></a>
 
@@ -41,11 +39,8 @@ Choose **A or B**: both archives contain the same project.
 ### A. Project ZIP
 
 1. Download and extract the entire [SDK project ZIP](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-project-1.0.0.zip) into a new folder, e.g. `D:/UnityProjects/MyModSDK`
-2. In Hub: **Projects > Add > Add project from disk** → select that folder
+2. In [Projects](https://docs.unity.com/en-us/hub/projects), choose **Add > Add project from disk** and select that folder.
 3. Select Editor **6000.7.0a3** and open
-4. Wait for package downloads and compilation
-
-[Unity: Projects window and project management](https://docs.unity.com/en-us/hub/projects).
 
 <a id="section-4"></a>
 
@@ -54,13 +49,11 @@ Choose **A or B**: both archives contain the same project.
 This is an alternative to the project ZIP. Requires **Unity Hub 3.18 or later**.
 
 1. Download the [TGZ template](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz) without extracting it.
-2. Open **Unity Hub > Settings > Templates**. Set **Templates location** to a folder of your choice.
+2. Open **Unity Hub > Settings > [Templates](https://discussions.unity.com/t/now-available-unity-hub-3-18-0/1719096)**. Set **Templates location** to a folder of your choice.
 3. Copy the `.tgz` into that directory. **Expedition Mod SDK** will appear in **Templates**.
-4. Open **Projects > New project**, select Editor **6000.7.0a3** and the **Expedition Mod SDK** template.
+4. Open [**Projects > New project**](https://docs.unity.com/en-us/hub/project-create), select Editor **6000.7.0a3** and the **Expedition Mod SDK** template.
 
 ![Unity Hub: Settings > Templates, Templates location folder](images/hub-templates.png)
-
-Unity: [adding templates in Hub 3.18](https://discussions.unity.com/t/now-available-unity-hub-3-18-0/1719096), [creating a project from a template](https://docs.unity.com/en-us/hub/project-create).
 
 <a id="section-5"></a>
 

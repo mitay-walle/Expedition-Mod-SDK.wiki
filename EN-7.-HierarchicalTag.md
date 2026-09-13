@@ -21,6 +21,8 @@ This approach is used throughout the project for gameplay IDs and categories:
 
 In the main game's Editor, [Hierarchical String](https://github.com/mitay-walle/com.mitay-walle.hierarchical-string) displays a tree of registry values. The stored value is a plain string. The SDK has no tree picker: enter the value in the string field.
 
+[Base-game ID registry](https://github.com/mitay-walle/Expedition-Mod-SDK/blob/main/Docs/HierarchicalStringRegistry.txt) is included in the SDK at `Docs/HierarchicalStringRegistry.txt`. Categories appear in `[brackets]`, followed by values for string fields.
+
 ## In a mod
 
 1. Give new content a unique ID prefixed with the mod ID, e.g. `myteam.survey/item/mineral`.

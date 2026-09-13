@@ -28,9 +28,7 @@
 ### Б. Отдельный установщик
 
 1. Скачайте и запустите [официальный установщик Windows x64](https://download.unity3d.com/download_unity/4e1564fc2cca/Windows64EditorInstaller/UnitySetup64-6000.7.0a3.exe).
-2. В Hub выберите **Installs > Locate** и укажите установленный Editor.
-
-[Unity: управление установками Editor](https://docs.unity.com/en-us/hub/install-editors). Выбирайте версию проекта, а не Latest Alpha.
+2. В Hub [добавьте установленный Editor](https://docs.unity.com/en-us/hub/install-editors) через **Installs > Locate**.
 
 <a id="section-3"></a>
 
@@ -41,11 +39,8 @@
 ### А. Проект ZIP
 
 1. Скачайте и распакуйте [проект SDK ZIP](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-project-1.0.0.zip) целиком в новую папку, например `D:/UnityProjects/MyModSDK`
-2. В Hub: **Projects > Add > Add project from disk** → выберите эту папку
+2. В [Projects](https://docs.unity.com/en-us/hub/projects) выберите **Add > Add project from disk** и укажите эту папку.
 3. Выберите Editor **6000.7.0a3** и откройте проект
-4. Дождитесь загрузки пакетов и компиляции
-
-[Unity: окно Projects и управление проектами](https://docs.unity.com/en-us/hub/projects).
 
 <a id="section-4"></a>
 
@@ -54,13 +49,11 @@
 Это альтернатива проекту ZIP. Требуется **Unity Hub 3.18 или новее**.
 
 1. Скачайте [шаблон TGZ](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz), не распаковывая архив.
-2. Откройте **Unity Hub > Settings > Templates**. В поле **Templates location** выберите свою папку для шаблонов.
+2. Откройте **Unity Hub > Settings > [Templates](https://discussions.unity.com/t/now-available-unity-hub-3-18-0/1719096)**. В поле **Templates location** выберите свою папку для шаблонов.
 3. Скопируйте `.tgz` в эту папку. Шаблон **Expedition Mod SDK** появится в **Templates**.
-4. Откройте **Projects > New project**, выберите Editor **6000.7.0a3** и шаблон **Expedition Mod SDK**.
+4. Откройте [**Projects > New project**](https://docs.unity.com/en-us/hub/project-create), выберите Editor **6000.7.0a3** и шаблон **Expedition Mod SDK**.
 
 ![Unity Hub: Settings > Templates, папка Templates location](images/hub-templates.png)
-
-Unity: [подключение шаблонов в Hub 3.18](https://discussions.unity.com/t/now-available-unity-hub-3-18-0/1719096), [создание проекта из шаблона](https://docs.unity.com/en-us/hub/project-create).
 
 <a id="section-5"></a>
 

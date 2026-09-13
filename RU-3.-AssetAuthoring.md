@@ -2,195 +2,197 @@
 
 # Создание ассетов
 
-Создавайте ассеты в SDK; в игру устанавливайте [собранный мод](RU-4.-CreatingAMod#section-4).
-
-Создание папки мода и `mod.json`: [Новый мод](RU-4.-CreatingAMod#new-mod).
+Создавайте контент в папке [своего мода](RU-4.-CreatingAMod#new-mod). В игру устанавливается [собранный пакет](RU-4.-CreatingAMod#section-4).
 
 <a id="section-1"></a>
 
 ## ID и метки
 
-Принцип игровых ID: [Hierarchical Tag](RU-7.-HierarchicalTag).
-
 **Манифест `mod.json`**
 
 | Поле | Назначение |
 |---|---|
-| modId | Уникальное имя пакета, например `myteam.survey` |
-| content.id | Уникальная запись контента пакета; это не автоматическая установка игрового ID в конфигурации |
-| content.address | Должен точно совпадать с Address в группе |
+| `modId` | ID мода, например `myteam.survey` |
+| `content.id` | ID записи контента |
+| `content.address` | Точное значение **Address** ассета |
 
-**Конфигурация в Inspector**
-
-| Поле | Назначение |
-|---|---|
-| `Item Id`, `Recipe Id`, `Milestone Id` или `Id` | Идентичность предмета/рецепта/вехи/погоды для игровых владельцев и сохранений |
+Игровой ID задаётся отдельно в **Item Id**, **Recipe Id**, **Milestone Id** или **Id**. Используйте [иерархические имена](RU-7.-HierarchicalTag) с префиксом `<modId>/`. Сохраняйте регистр и опубликованные ID.
 
 **Addressables Groups**
 
 | Поле | Назначение |
 |---|---|
-| Address | Ключ загрузки конкретного asset из каталога |
-| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Определяет, какой игровой каталог должен зарегистрировать asset |
-| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Определяет пакет при сборке; сама по себе не регистрирует asset в игре |
+| **Address** | Ключ загрузки ассета |
+| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Регистрация в игровых каталогах, например `Catalog.Item` |
+| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Группа сборки мода: `Mod_<modId>` |
 
-ID и Address начинайте с `<modId>/`; регистр важен. Не меняйте опубликованные ID и адреса prefab.
-
-Используйте Addressable labels `Catalog.*`, а не GameObject Tags или Asset Labels в Inspector.
+Для загрузки напрямую достаточно **Address**.
 
 <a id="section-2"></a>
 
 ## Новый ассет
 
-Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html) · [Inspector](https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html).
-
-Конфигурации: [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html). Меню создания: [CreateAssetMenu](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CreateAssetMenuAttribute.html).
-
-1. В Project откройте `Assets/Mods/<Name>/Content`. Для первого опыта используйте Production.
-2. Создайте конфигурацию через контекстное меню **Create** из таблицы ниже. Либо продублируйте подходящий пример **внутри того же мода** через Duplicate: Unity выдаст новый GUID и сохранит авторские значения.
-3. Задайте новый игровой ID и заполните поля конфигурации. Простое переименование файла не меняет Item Id/Recipe Id. У копии обязательно замените этот ID.
-4. Откройте **Window > Asset Management > Addressables > Groups**. Перетащите asset в `Mod_<modId>`. Не делайте Addressable всю папку Content.
-5. Назначьте Address и точные labels из таблицы. Для стандартного Configure Project используйте адрес `<modId>/<путь относительно Content>`, с расширением и `/`: `myteam.survey/mineral.asset`. Такой же формат обязателен для таблиц локализации, которые сборщик возвращает в группу мода.
-6. Добавьте запись в массив `content` своего mod.json. У каждой явно Addressable-записи группы должна быть ровно одна запись manifest, и наоборот.
-7. В **Expedition > Mod SDK > Mod Workspace** выберите мод, нажмите **Проверить**, затем **Собрать мод**. После сборки выполните **Expedition > Mod SDK > Verify Built Bundles**.
-8. Установите пакет и проверьте регистрацию у игрового владельца, затем применение в игре. Validate проверяет структуру manifest/группы, но не доказывает правильность каждого label, заполнение всех доменных полей или игровой эффект.
+1. В [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html) откройте `Assets/Mods/<Name>/Content`.
+2. Создайте [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html) через **Create** из таблицы ниже или **Duplicate** примера.
+3. Назовите файл по типу и назначению: `Item Resources Copper.asset`. Задайте новый **Item Id** и остальные поля; переименование файла не меняет ID.
+4. В **Window > Asset Management > Addressables > Groups** перенесите ассет в `Mod_<modId>`. Назначьте **Address** и нужные **Addressable labels**.
+5. Добавьте в `mod.json → content` запись с тем же адресом. Затем [соберите и установите мод](RU-4.-CreatingAMod#section-3).
 
 <a id="section-3"></a>
 
 ## Типы ассетов
 
-Пути в колонке Create указаны относительно контекстного меню Project **Create**. `Data` — значение content.kind для конфигураций ScriptableObject.
-
 | Категория | Тип | Назначение |
 |---|---|---|
-| Исследование | MilestoneConfig | Условия достижения вехи прогрессии |
-| Исследование | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
-| Исследование | PelengCatalog | Данные каталога пеленгатора |
-| Исследование | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
-| Исследование | ResearchRecipeConfig | Рецепт исследовательского процесса |
-| Исследование | ResearchSampleConfig | Исследование предмета-образца и связанная веха |
-| Исследование | ResearchSurveyConfig | Параметры исследовательского обследования |
+| Исследование | `MilestoneConfig` | Условия достижения вехи прогрессии |
+| Исследование | `MilestoneRecipeUnlockConfig` | Рецепты, открываемые при достижении вехи |
+| Исследование | `PelengCatalog` | Данные каталога пеленгатора |
+| Исследование | `RecipeFragmentSetConfig` | Связь фрагментов с открываемыми рецептами |
+| Исследование | `ResearchRecipeConfig` | Рецепт исследовательского процесса |
+| Исследование | `ResearchSampleConfig` | Исследование предмета-образца и связанная веха |
+| Исследование | `ResearchSurveyConfig` | Параметры исследовательского обследования |
 | Мир | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений |
-| Мир | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
-| Предметы | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
-| Предметы | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
-| Предметы | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
-| Строительство | BuildRecipeConfig | Ресурсы и объект для строительства |
+| Мир | `WeatherDefinition` | Длительность, частота и оформление погодного эпизода |
+| Предметы | `ItemConfig` | Параметры ресурса, расходника или экипируемого предмета |
+| Предметы | `ItemRecipeConfig` | Ингредиенты, результат и время изготовления предмета |
+| Строительство | `BuildRecipeConfig` | Ресурсы и объект для строительства |
 
-**Создание и метки**
+**Создание и Addressable labels**
+
+Меню указаны относительно **Project > Create**. Для конфигураций используйте `content.kind = Data`.
 
 | Тип | Create | Addressable labels |
 |---|---|---|
-| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
-| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
-| PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
-| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
-| ResearchRecipeConfig | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
-| ResearchSampleConfig | Expedition > Research > Sample | `Catalog.Research.Sample` |
-| ResearchSurveyConfig | Expedition > Research > Survey | `Catalog.Research.Sample` |
+| `MilestoneConfig` | Game > Progression ><br>Milestone | `Catalog.Milestone` |
+| `MilestoneRecipeUnlockConfig` | Game > Recipes ><br>Milestone Unlock | `Catalog.Recipe.Unlock` |
+| `PelengCatalog` | Expedition > Peleng ><br>Catalog | `Catalog.Peleng` |
+| `RecipeFragmentSetConfig` | Game > Recipes ><br>Fragment Set | `Catalog.Recipe.FragmentSet` |
+| `ResearchRecipeConfig` | Expedition > Recipes ><br>Research Recipe | `Catalog.Recipe.Research` |
+| `ResearchSampleConfig` | Expedition > Research ><br>Sample | `Catalog.Research.Sample` |
+| `ResearchSurveyConfig` | Expedition > Research ><br>Survey | `Catalog.Research.Sample` |
 | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Создание prefab из поддерживаемых игровых компонентов | `Persistence.Prefab` |
-| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
-| ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
-| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
-| Рецепт, известный с начала игры | То же меню рецепта | `Catalog.Recipe` и `Catalog.Recipe.Initial` |
-| BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |
+| `WeatherDefinition` | Game > Environment ><br>Weather | `Catalog.Weather` |
+| `ItemConfig` | Expedition > Items ><br>Item Config | `Catalog.Item` |
+| `ItemRecipeConfig` | Expedition > Recipes ><br>Item Recipe | `Catalog.Recipe` |
+| `BuildRecipeConfig` | Game > Building ><br>Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |
 
-`Persistence.Prefab` требует совместимых компонентов `PersistentObject`. [Проверка в игре](RU-4.-CreatingAMod#section-5).
+Для собственных persistent prefab в SDK пока не хватает игровых компонентов, включая `PersistentObject` и `InteractableItemPickup`.
 
-### Подключение типов
+### Другие конфигурации
 
 | Asset | Назначение | Create |
 |---|---|---|
-| CelestialBodyDefinition | Внешний вид и параметры небесного тела | Create > Environment > Celestial Body |
-| FootstepAudioProfile | Звуки шагов для поверхности | Create > Audio > Footstep Audio Profile |
-| LayeredAudioClip | Аудиоклип, составленный из нескольких слоёв | Create > Audio > Layered Audio Clip |
-| ADSRClipGenerator | Генератор звука с огибающей ADSR | Create > Audio > Generators > ADSR Clip Generator |
-| InteractActionConfig, InteractGatherSourceConfig, InteractGatherResultConfig, InteractPresentationCatalog | Действие взаимодействия, источник и результат добычи, оформление взаимодействия | Create > Expedition > Interact > Action / Gather Source / Gather Result / Presentation Catalog |
-| AnalyzerZoneConfig | Параметры зоны исследования анализатором | Create > Expedition > Research > Analyzer Zone |
-| InputPromptCatalog | Соответствие действий ввода отображаемым подсказкам | Create > Game > UI > Input Prompt Catalog |
-| DialogueConfig | Реплики и настройки диалога | Дублировать ResearchAndEvents/Content/ResearchDialogue.asset внутри своего пакета |
-| VolumeProfile | Набор настроек визуальных Volume-эффектов | Создать/дублировать профиль Volume в своём Content |
+| `CelestialBodyDefinition` | Внешний вид и параметры небесного тела | Create > Environment > Celestial Body |
+| `FootstepAudioProfile` | Звуки шагов для поверхности | Create > Audio > Footstep Audio Profile |
+| `LayeredAudioClip` | Аудиоклип, составленный из нескольких слоёв | Create > Audio > Layered Audio Clip |
+| `ADSRClipGenerator` | Генератор звука с огибающей ADSR | Create > Audio > Generators > ADSR Clip Generator |
+| `InteractActionConfig`, `InteractGatherSourceConfig`, `InteractGatherResultConfig`, `InteractPresentationCatalog` | Действие взаимодействия, источник и результат добычи, оформление взаимодействия | Create > Expedition > Interact > Action / Gather Source / Gather Result / Presentation Catalog |
+| `AnalyzerZoneConfig` | Параметры зоны исследования анализатором | Create > Expedition > Research > Analyzer Zone |
+| `InputPromptCatalog` | Соответствие действий ввода отображаемым подсказкам | Create > Game > UI > Input Prompt Catalog |
+| `DialogueConfig` | Реплики и настройки диалога | Дублировать ResearchAndEvents/Content/Dialogue Mineral Research.asset внутри своего пакета |
+| `VolumeProfile` | Набор настроек визуальных Volume-эффектов | Создать/дублировать профиль Volume в своём Content |
 
-Эти типы поддерживают явную загрузку как `Data`/`Mod.Example`, но не автоматическое подключение в игру. Авторство AI и полный сценарий ещё не завершены.
+Эти конфигурации доступны для авторства и загрузки по адресу; автоматическая регистрация зависит от игровой системы.
 
 <a id="section-4"></a>
 
 ## Предмет
 
-![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector-overview.png)
+![Предмет: поля Inspector](images/item-inspector-overview.png)
 
+Для расходника используйте `Production/Content/Item Consumable Restorative.asset`, для ресурса — `Item Resources Mineral.asset`.
 
-Для первого нового предмета продублируйте Production/Content/Mineral.asset в той же папке, измените Item Id, Name и Description, затем разметьте копию как новый asset.
-
-| Поле Inspector | Что задавать |
+| Поле | Значение |
 |---|---|
-| Item Id | Новый стабильный ID, например `sample.production/item/copper` |
-| Name / Description | [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring): собственная String Table и ключ с переводами RU/EN |
-| Category | Непустая поддерживаемая категория; в примерах `Resources` |
-| Pickup | Совместимый persistent pickup. Для текущих примеров разрешена внешняя ссылка на базовый IronMineral, указанная в CreatingAMod.md |
-| [Sprite Import Settings](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html) | Игровая иконка через [AssetReferenceSprite / AssetReference](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html); Для собственной PNG выберите Texture Type = Sprite (2D and UI), Sprite Mode = Single, Apply; добавьте её в группу/manifest как Texture |
-| Shape | Размер и занятые клетки инвентаря; проверьте, что предмет помещается в целевой инвентарь |
-| Component Configs | Данные уже существующих игровых компонентов и применения; не добавляйте null-элементы |
-| Pickup Audio / Use Audio | Поддерживаемые аудиоданные; необязательные ссылки оставляйте в состоянии рабочего примера |
+| **Item Id** | Уникальный ID, например `myteam.survey/item/copper` |
+| **Name / Description** | Таблица и ключ [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring) с RU/EN переводами |
+| **Category** | Категория из [реестра](RU-7.-HierarchicalTag), например `Resources` |
+| **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html) на иконку |
+| **Pickup** | [Разрешённый базовый prefab](RU-4.-CreatingAMod#section-6) |
+| **Shape** | Раскройте: размер и занятые клетки инвентаря |
+| **Component Configs** | Раскройте: компоненты из списка ниже; без `null` |
+| **Pickup Audio / Use Audio** | Звук подбора и применения; необязательные поля |
 
-Для расходника дублируйте Restorative и измените существующий ValueChangeConfig (Health). Выбор новых [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html)-типов и авторство инструментов ограничены; null-элементы не создают поведение.
+Для своей PNG задайте [**Texture Type = Sprite**, **Sprite Mode = Single**](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html), нажмите **Apply** и включите иконку в мод как `Texture`.
 
-Базовые pickup/sprite могут выглядеть пустыми в SDK. Используйте только [разрешённые ссылки](RU-4.-CreatingAMod); игровые ассеты не копируйте.
+### Компоненты
+
+**Component Configs** — список [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html) реализаций `ItemFeatureConfig`. Доступны все 17 типов:
+
+| Тип | Назначение |
+|---|---|
+| `BuildingToolConfig` | Инструмент строительства |
+| `DurabilityConfig` | Максимальная прочность |
+| `EquipmentConfig` | Prefab и слот экипировки |
+| `FlashlightConfig` | Фонарь: расход питания и прочности |
+| `FootwearConfig` | Ходьба, бег, прыжок и звуки шагов |
+| `SolarBatteryConfig` | Скорость солнечной зарядки |
+| `SupplySlotConfig` | Слот сменного источника питания |
+| `SupplySourceConfig` | Тип, заряд и ёмкость источника |
+| `ToolbarToolConfig` | Prefab инструмента в правой руке |
+| `ValueChangeConfig` | Изменение параметра при применении |
+| `PelengToolConfig` | Пеленгатор и расход питания |
+| `AnalyzerToolConfig` | Размещение анализатора |
+| `CameraToolConfig` | Дальность и площадь кадра |
+| `RecorderToolConfig` | Дальность и длительность записи |
+| `ResearchSampleItemConfig` | Метка исследовательского образца |
+| `GatheringToolConfig` | Способы добычи инструментом |
+| `ScannerToolConfig` | Действие сканирования и расход питания |
+
+В примере расходника заполнен `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. Выбор нового типа в стандартном Inspector SDK пока не добавлен; редактируйте сохранённый компонент примера.
 
 <a id="section-5"></a>
 
 ## Рецепт
 
-![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector-overview.png)
+![Рецепт: поля Inspector](images/recipe-inspector-overview.png)
 
+1. Создайте **Expedition > Recipes > Item Recipe**.
+2. Заполните **Recipe Id**, **Result** и положительный **Result Count**.
+3. В **Ingredients** укажите предметы и положительные количества.
+4. Задайте **Crafting Station Ids**, например `Crafting/FieldPrinter`, и положительную **Production Duration**.
+5. Назначьте `Catalog.Recipe`. Для доступности с начала игры добавьте `Catalog.Recipe.Initial`.
 
-Создайте **Expedition > Recipes > Item Recipe** в том же моде, где находятся результат и ингредиенты.
-
-- Recipe Id: уникальный стабильный ID.
-- Result: ваш ItemConfig; Result Count больше нуля.
-- Ingredients: минимум один элемент с Item и положительным Count.
-- Crafting Station Ids: хотя бы один поддерживаемый ID, без дублей. В примере используется `Crafting/FieldPrinter`.
-- Production Duration: больше нуля.
-
-Назначьте `Catalog.Recipe`. Для немедленной доступности добавьте `Catalog.Recipe.Initial`. Для открытия по вехе создайте **Game > Recipes > Milestone Unlock**, задайте Milestone и список Recipes, назначьте ему `Catalog.Recipe.Unlock`. Не ставьте Initial рецепту, который должен открываться только исследованием.
+Для открытия по вехе используйте `MilestoneRecipeUnlockConfig`: **Milestone**, **Recipes**, label `Catalog.Recipe.Unlock`. У такого рецепта не должно быть `Catalog.Recipe.Initial`.
 
 <a id="section-6"></a>
 
-## Исследование и погода
+## Исследование
 
-Для исследовательского образца создайте ItemConfig и MilestoneConfig. У ручной вехи оставьте автоматические условия Crafted Or Picked Up Items, Discovered Recipes, Built Recipes и Progression Flags пустыми. Затем создайте Research Sample, укажите Milestone, Source Item, положительную Duration и локализованное Description. Для ограничения доступа можно задать Prerequisite. Пометьте все три конфигурации их labels из таблицы; они не регистрируются за счёт одной ссылки друг на друга.
+1. Создайте предмет `ItemConfig` и веху `MilestoneConfig`.
+2. Для ручной вехи оставьте автоматические условия пустыми.
+3. Создайте **Research Sample**: назначьте **Source Item**, **Milestone**, положительную **Duration** и локализованное **Description**.
+4. При необходимости задайте **Prerequisite**. Назначьте каждому ассету его **Addressable labels** из таблицы.
 
-У WeatherDefinition задайте уникальный Id, неотрицательные Weight и Cooldown, положительные Entry Duration / Exit Duration и диапазон Hold Duration с минимумом больше нуля и максимумом не меньше минимума. Назначьте собственный VolumeProfile. Поле Color меняет цвет эпизода в редакторе таймлайна, а не цвет атмосферы. Для простого эпизода без игровых VFX оставьте Effects и Entry/Hold/Exit Timeline пустыми. Timeline требует совместимого Effects prefab; такой prefab нельзя заменить случайным GameObject.
+## Погода
+
+У `WeatherDefinition` задайте **Id**, положительные **Entry / Exit Duration** и диапазон **Hold Duration**. **Weight** и **Cooldown** не должны быть отрицательными.
+
+Назначьте свой [Volume Profile](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Volumes.html). **Color** обозначает эпизод в редакторе таймлайна. Для простого эпизода оставьте **Effects** и **Timeline** пустыми.
 
 <a id="section-7"></a>
 
 ## Локализация
 
-Unity Localization Package Manual: [создание таблицы и заполнение переводов](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection), [выбор таблицы и ключа в Inspector](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring), [String Tables](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html).
+1. В **Window > Asset Management > Localization Tables** создайте [String Table Collection](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection) с локалями **ru** и **en** в `Content/Localization`.
+2. Добавьте [ключи и переводы](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html). В полях **Localized String** выберите таблицу и ключ.
+3. Включите обе таблицы и **Shared Table Data** в группу мода и `content` как `Data`. Адрес: `<modId>/<путь относительно Content>`.
+4. Сохраните автоматически назначенные **Localization labels**. Редакторскую `StringTableCollection.asset` в bundle не включайте.
 
-1. Откройте **Window > Asset Management > Localization Tables**. Создайте String Table Collection с уникальным именем для своего мода; используйте имеющиеся локали ru и en.
-2. Сохраните коллекцию и таблицы в `Content/Localization` своего пакета. Добавьте ключи и оба перевода. В Localized String выбирайте таблицу и ключ, не вставляйте отображаемый текст вместо ссылки.
-3. В группу мода включите RU-таблицу, EN-таблицу и Shared Table Data. Каждую внесите в content manifest как Data с собственным Address. Сам редакторский StringTableCollection.asset в bundle не включайте.
-4. Сохраните автоматически назначенные Localization labels. Не переименовывайте их в Catalog.Item и не удаляйте при переносе таблиц в группу мода. Подготовка перед сборкой возвращает объявленные таблицы из автоматически созданных Unity групп к владельцу-моду.
-5. Проверьте отображение через текущий игровой UI на обоих языках. Загрузка StringTable из bundle сама по себе не доказывает работу всех LocalizedString.
+## Ссылки на ассеты
 
-Материал, AudioClip и VolumeProfile внутри мода включаются как [зависимости](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). VolumeProfile примера оставьте неявным. AssetReference требует записи в каталоге или разрешённой базовой ссылки.
+Материалы, `AudioClip` и `VolumeProfile` по прямым ссылкам внутри мода включаются как [зависимости bundle](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). Для `AssetReference` нужна запись в каталоге.
 
-Result/Ingredients должны ссылаться на предметы того же мода. `dependencies` задаёт порядок и версии, но не разрешает прямые Unity-ссылки между модами.
+`dependencies` в манифесте задаёт версии и порядок загрузки; прямые ссылки на приватные ассеты или соседние моды запрещены.
 
 <a id="section-9"></a>
 
-## Частые ошибки
+## Ошибки
 
-| Симптом | Что проверить |
+| Ошибка | Исправление |
 |---|---|
-| Asset есть в bundle, но предмет/погода не появились у владельца | Точный Catalog.* label, тип asset и игровую регистрацию; само наличие каталога недостаточно |
-| Group contains N entries, manifest declares M | Добавьте недостающую запись manifest либо уберите лишнюю явную Addressable-запись; обычные dependencies не считаются entries |
-| Address declared but not in group | Сравните content.address и Address, включая регистр/расширение; проверьте группу выбранного modId |
-| Duplicate ItemConfig/recipe ID | Измените ID у новой копии, не только имя файла |
-| Pickup prefab required / missing sprite | Нужна совместимая базовая ссылка либо поддерживаемый собственный prefab/Addressable sprite |
-| No translation found | Таблица, ключ, RU/EN-записи, Shared Data и Localization labels должны быть в каталоге |
-| Another AssetBundle with the same files is already loaded | Пересоберите все пакеты актуальным ModBuildCommand с отдельными MonoScripts/built-in именами по modId |
-| Изменение установленного мода не видно | Остановите игру/Play Mode, замените целиком папку пакета и запустите снова |
-
-Сборка, установка, совместимость сохранений и границы текущей игровой проверки описаны в [CreatingAMod.md](RU-4.-CreatingAMod).
+| Ассет не появился в игре | Проверьте тип и доменный `Catalog.*` |
+| Адрес не найден | Сравните **Address** и `content.address` |
+| Повторяется игровой ID | Измените ID у копии ассета |
+| `No translation found` | Проверьте ключ, RU/EN таблицы, **Shared Data** и Localization labels |
+| Изменения не видны | Переустановите пакет и перезапустите игру |

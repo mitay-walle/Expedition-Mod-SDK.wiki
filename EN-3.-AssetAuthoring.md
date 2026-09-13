@@ -2,216 +2,197 @@
 
 # Asset authoring
 
-Create assets in the SDK; install the [built mod](EN-4.-CreatingAMod#section-4) into the game.
-
-Create the mod folder and `mod.json`: [New mod](EN-4.-CreatingAMod#new-mod).
+Create content inside [your mod](EN-4.-CreatingAMod#new-mod). Install the [built package](EN-4.-CreatingAMod#section-4) in the game.
 
 <a id="section-1"></a>
 
 ## IDs and labels
 
-Gameplay ID conventions: [Hierarchical Tag](EN-7.-HierarchicalTag).
-
 **Manifest `mod.json`**
 
 | Field | Purpose |
 |---|---|
-| modId | Unique package name, e.g. `myteam.survey` |
-| content.id | Unique package entry; does not assign a gameplay ID automatically |
-| content.address | Must exactly match the group's Address |
+| `modId` | Mod ID, for example `myteam.survey` |
+| `content.id` | Content entry ID |
+| `content.address` | Exact asset **Address** |
 
-**Configuration in Inspector**
-
-| Field | Purpose |
-|---|---|
-| `Item Id`, `Recipe Id`, `Milestone Id` or `Id` | Identity used by game owners and saves |
+Set the gameplay ID separately in **Item Id**, **Recipe Id**, **Milestone Id** or **Id**. Use [hierarchical names](EN-7.-HierarchicalTag) prefixed with `<modId>/`. Preserve case and published IDs.
 
 **Addressables Groups**
 
 | Field | Purpose |
 |---|---|
-| Address | Asset load key |
-| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Selects the game catalog that registers the asset |
-| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Selects the build package; does not register content in the game |
+| **Address** | Asset loading key |
+| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Game catalog registration, such as `Catalog.Item` |
+| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Mod build group: `Mod_<modId>` |
 
-Prefix IDs and Addresses with `<modId>/`; case matters. Keep published IDs and prefab addresses stable.
-
-Use Addressable labels `Catalog.*`, not GameObject Tags or Inspector Asset Labels.
+For direct loading, **Address** is sufficient.
 
 <a id="section-2"></a>
 
 ## New asset
 
-Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html) · [Inspector](https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html).
-
-Configurations use [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html); Create entries use [CreateAssetMenu](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CreateAssetMenuAttribute.html). Types already exist in the SDK; no new C# script is needed to create an instance.
-
-1. Open `Assets/Mods/<Name>/Content` in Project. Start with Production.
-2. Use the **Create** menu below, or Duplicate an example **within the same mod**. Unity assigns a new GUID and preserves authored values.
-3. Assign a new gameplay ID and fill in fields. Renaming a copied file does not change Item Id/Recipe Id.
-4. Open **Window > Asset Management > Addressables > Groups**. Drag the asset into `Mod_<modId>`. Do not make the whole Content folder Addressable.
-5. Set Address and exact labels. Configure Project expects `<modId>/<path relative to Content>`, with extension and `/`, e.g. `myteam.survey/mineral.asset`. Localization tables restored by the builder require the same format.
-6. Add one `content` manifest entry per explicit Addressable group entry, and vice versa.
-7. In **Expedition > Mod SDK > Mod Workspace**, select the mod, **Validate**, then **Build selected**. Run **Expedition > Mod SDK > Verify Built Bundles** afterwards.
-8. Install and verify registration by the game owner, then actual use. Validate checks manifest/group structure, not every label, domain field or gameplay effect.
+1. Open `Assets/Mods/<Name>/Content` in [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html).
+2. Create a [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html) through **Create** below, or **Duplicate** an example.
+3. Name the file by type and purpose: `Item Resources Copper.asset`. Set a new **Item Id** and the remaining fields; renaming a file does not change its ID.
+4. In **Window > Asset Management > Addressables > Groups**, move the asset into `Mod_<modId>`. Set its **Address** and required **Addressable labels**.
+5. Add a `mod.json → content` entry with that address. Then [build and install the mod](EN-4.-CreatingAMod#section-3).
 
 <a id="section-3"></a>
 
 ## Asset types
 
-Create paths below are relative to Project's **Create** menu. ScriptableObject configurations use content.kind `Data`.
-
 | Category | Type | Purpose |
 |---|---|---|
-| Building | BuildRecipeConfig | Construction resources and resulting object |
-| Items | Initially known recipe | Recipe available at game start |
-| Items | ItemConfig | Resource, consumable or equipment parameters |
-| Items | ItemRecipeConfig | Ingredients, output and crafting time |
-| Research | MilestoneConfig | Progression milestone conditions |
-| Research | MilestoneRecipeUnlockConfig | Recipes unlocked by a milestone |
-| Research | PelengCatalog | Direction-finder catalog data |
-| Research | RecipeFragmentSetConfig | Links fragments to unlockable recipes |
-| Research | ResearchRecipeConfig | Research-process recipe |
-| Research | ResearchSampleConfig | Research of an item sample and its milestone |
-| Research | ResearchSurveyConfig | Research survey parameters |
+| Building | `BuildRecipeConfig` | Construction resources and resulting object |
+| Items | `ItemConfig` | Resource, consumable or equipment parameters |
+| Items | `ItemRecipeConfig` | Ingredients, output and crafting time |
+| Research | `MilestoneConfig` | Progression milestone conditions |
+| Research | `MilestoneRecipeUnlockConfig` | Recipes unlocked by a milestone |
+| Research | `PelengCatalog` | Direction-finder catalog data |
+| Research | `RecipeFragmentSetConfig` | Links fragments to unlockable recipes |
+| Research | `ResearchRecipeConfig` | Research-process recipe |
+| Research | `ResearchSampleConfig` | Research of an item sample and its milestone |
+| Research | `ResearchSurveyConfig` | Research survey parameters |
 | World | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | World object with stable save identity |
-| World | WeatherDefinition | Weather duration, frequency and presentation |
+| World | `WeatherDefinition` | Weather duration, frequency and presentation |
 
-**Creation and labels**
+**Creation and Addressable labels**
+
+Menu paths start at **Project > Create**. Use `content.kind = Data` for configurations.
 
 | Type | Create | Addressable labels |
 |---|---|---|
-| BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, optionally `Catalog.Recipe.Initial` |
-| Initially known recipe | Same recipe menu | `Catalog.Recipe`, `Catalog.Recipe.Initial` |
-| ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
-| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
-| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
-| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
-| PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
-| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
-| ResearchRecipeConfig | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
-| ResearchSampleConfig | Expedition > Research > Sample | `Catalog.Research.Sample` |
-| ResearchSurveyConfig | Expedition > Research > Survey | `Catalog.Research.Sample` |
+| `BuildRecipeConfig` | Game > Building ><br>Recipe | `Catalog.Recipe`, optionally `Catalog.Recipe.Initial` |
+| `ItemConfig` | Expedition > Items ><br>Item Config | `Catalog.Item` |
+| `ItemRecipeConfig` | Expedition > Recipes ><br>Item Recipe | `Catalog.Recipe` |
+| `MilestoneConfig` | Game > Progression ><br>Milestone | `Catalog.Milestone` |
+| `MilestoneRecipeUnlockConfig` | Game > Recipes ><br>Milestone Unlock | `Catalog.Recipe.Unlock` |
+| `PelengCatalog` | Expedition > Peleng ><br>Catalog | `Catalog.Peleng` |
+| `RecipeFragmentSetConfig` | Game > Recipes ><br>Fragment Set | `Catalog.Recipe.FragmentSet` |
+| `ResearchRecipeConfig` | Expedition > Recipes ><br>Research Recipe | `Catalog.Recipe.Research` |
+| `ResearchSampleConfig` | Expedition > Research ><br>Sample | `Catalog.Research.Sample` |
+| `ResearchSurveyConfig` | Expedition > Research ><br>Survey | `Catalog.Research.Sample` |
 | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Create from supported game components | `Persistence.Prefab` |
-| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
+| `WeatherDefinition` | Game > Environment ><br>Weather | `Catalog.Weather` |
 
-These labels identify existing load paths, not proof of all Player mechanics. Do not label arbitrary prefabs Persistence.Prefab: they must satisfy the base game's PersistentObject and component contracts.
+Custom persistent prefabs still require game components missing from the SDK, including `PersistentObject` and `InteractableItemPickup`.
 
-### Type integration
+### Other configurations
 
 | Asset | Purpose | Create |
 |---|---|---|
-| CelestialBodyDefinition | Celestial body appearance and parameters | Create > Environment > Celestial Body |
-| FootstepAudioProfile | Surface footstep sounds | Create > Audio > Footstep Audio Profile |
-| LayeredAudioClip | Audio clip assembled from layers | Create > Audio > Layered Audio Clip |
-| ADSRClipGenerator | Sound generator with an ADSR envelope | Create > Audio > Generators > ADSR Clip Generator |
-| InteractActionConfig, InteractGatherSourceConfig, InteractGatherResultConfig, InteractPresentationCatalog | Interaction action, gathering source/result and presentation | Create > Expedition > Interact > Action / Gather Source / Gather Result / Presentation Catalog |
-| AnalyzerZoneConfig | Analyzer research-zone parameters | Create > Expedition > Research > Analyzer Zone |
-| InputPromptCatalog | Input actions mapped to displayed prompts | Create > Game > UI > Input Prompt Catalog |
-| DialogueConfig | Dialogue lines and settings | Duplicate ResearchAndEvents/Content/ResearchDialogue.asset within your package |
-| VolumeProfile | Visual Volume effect settings | Create/duplicate in your Content folder |
+| `CelestialBodyDefinition` | Celestial body appearance and parameters | Create > Environment > Celestial Body |
+| `FootstepAudioProfile` | Surface footstep sounds | Create > Audio > Footstep Audio Profile |
+| `LayeredAudioClip` | Audio clip assembled from layers | Create > Audio > Layered Audio Clip |
+| `ADSRClipGenerator` | Sound generator with an ADSR envelope | Create > Audio > Generators > ADSR Clip Generator |
+| `InteractActionConfig`, `InteractGatherSourceConfig`, `InteractGatherResultConfig`, `InteractPresentationCatalog` | Interaction action, gathering source/result and presentation | Create > Expedition > Interact > Action / Gather Source / Gather Result / Presentation Catalog |
+| `AnalyzerZoneConfig` | Analyzer research-zone parameters | Create > Expedition > Research > Analyzer Zone |
+| `InputPromptCatalog` | Input actions mapped to displayed prompts | Create > Game > UI > Input Prompt Catalog |
+| `DialogueConfig` | Dialogue lines and settings | Duplicate ResearchAndEvents/Content/Dialogue Mineral Research.asset within your package |
+| `VolumeProfile` | Visual Volume effect settings | Create/duplicate in your Content folder |
 
-Include such assets as `Data`/`Mod.Example` for explicit loading and bundle verification. Invented `Catalog.Dialogue` or `Catalog.Sky` labels do nothing without a game consumer. AI mob authoring and the original 15-unit scenario remain unfinished.
+These configurations support authoring and loading by address; automatic registration depends on the game system.
 
 <a id="section-4"></a>
 
 ## Item
 
-![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector-overview.png)
+![Item Inspector fields](images/item-inspector-overview.png)
 
+Use `Production/Content/Item Consumable Restorative.asset` for a consumable or `Item Resources Mineral.asset` for a resource.
 
-Duplicate Production/Content/Mineral.asset in the same folder. Change Item Id, Name and Description, then register the copy.
-
-| Inspector field | Value |
+| Field | Value |
 |---|---|
-| Item Id | New stable ID, e.g. `sample.production/item/copper` |
-| Name / Description | [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring): your table and key, with RU/EN translations |
-| Category | Nonempty supported category; examples use `Resources` |
-| Pickup | Compatible persistent pickup; allowed base IronMineral reference in [Creating a mod](EN-4.-CreatingAMod) |
-| [Sprite Import Settings](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html) | [AssetReferenceSprite / AssetReference](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html). Own PNG: Texture Type = Sprite (2D and UI), Sprite Mode = Single, Apply; add to group/manifest as Texture |
-| Shape | Inventory dimensions/occupied cells; check that it fits |
-| Component Configs | Existing game component/use data; no null elements |
-| Pickup Audio / Use Audio | Supported audio data; keep optional references as in the working example |
+| **Item Id** | Unique ID, such as `myteam.survey/item/copper` |
+| **Name / Description** | [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring) table and key with RU/EN translations |
+| **Category** | Category from the [registry](EN-7.-HierarchicalTag), such as `Resources` |
+| **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html) for the icon |
+| **Pickup** | [Allowed base prefab](EN-4.-CreatingAMod#section-6) |
+| **Shape** | Expand: inventory size and occupied cells |
+| **Component Configs** | Expand: components listed below; no `null` entries |
+| **Pickup Audio / Use Audio** | Optional pickup and use sounds |
 
-Duplicate Restorative and edit its ValueChangeConfig (Health). New [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html) types and tool authoring remain limited; null entries do not create behavior.
+For your PNG, set [**Texture Type = Sprite**, **Sprite Mode = Single**](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html), click **Apply**, and include the icon in the mod as `Texture`.
 
-Base pickup/sprite references can look empty in the SDK. Use only [allowed references](EN-4.-CreatingAMod); do not copy game assets.
+### Components
+
+**Component Configs** stores [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html) implementations of `ItemFeatureConfig`. All 17 available types:
+
+| Type | Purpose |
+|---|---|
+| `BuildingToolConfig` | Building tool |
+| `DurabilityConfig` | Maximum durability |
+| `EquipmentConfig` | Equipment prefab and socket |
+| `FlashlightConfig` | Flashlight power and durability cost |
+| `FootwearConfig` | Walking, sprinting, jumping and footsteps |
+| `SolarBatteryConfig` | Solar charging rate |
+| `SupplySlotConfig` | Replaceable power-source slot |
+| `SupplySourceConfig` | Supply type, charge and capacity |
+| `ToolbarToolConfig` | Right-hand toolbar tool prefab |
+| `ValueChangeConfig` | Actor value change on use |
+| `PelengToolConfig` | Direction finder and power use |
+| `AnalyzerToolConfig` | Analyzer placement |
+| `CameraToolConfig` | Camera range and frame area |
+| `RecorderToolConfig` | Recorder range and duration |
+| `ResearchSampleItemConfig` | Research-sample marker |
+| `GatheringToolConfig` | Tool gathering methods |
+| `ScannerToolConfig` | Scan action and power cost |
+
+The consumable example contains `ValueChangeConfig`: **Key** = `Health`, **Value** = `15`, **Supply Cost** = `0`. A type selector has not yet been added to the standard SDK Inspector; edit the component already stored in the example.
 
 <a id="section-5"></a>
 
 ## Recipe
 
-![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector-overview.png)
+![Recipe Inspector fields](images/recipe-inspector-overview.png)
 
+1. Create **Expedition > Recipes > Item Recipe**.
+2. Set **Recipe Id**, **Result**, and a positive **Result Count**.
+3. Add items and positive amounts to **Ingredients**.
+4. Set **Crafting Station Ids**, such as `Crafting/FieldPrinter`, and a positive **Production Duration**.
+5. Assign `Catalog.Recipe`. Add `Catalog.Recipe.Initial` for availability from the start.
 
-Create **Expedition > Recipes > Item Recipe** in the same mod as its result and ingredients.
-
-| Field | Required value |
-|---|---|
-| Recipe Id | Unique stable ID |
-| Result / Result Count | Your ItemConfig / positive count |
-| Ingredients | At least one Item with positive Count |
-| Crafting Station Ids | At least one supported ID; no duplicates; example `Crafting/FieldPrinter` |
-| Production Duration | Positive |
-
-| Unlock behavior | Setup |
-|---|---|
-| Register recipe | `Catalog.Recipe` |
-| Available initially | Also `Catalog.Recipe.Initial` |
-| Unlock by milestone | Create Game > Recipes > Milestone Unlock; assign Milestone and Recipes; label `Catalog.Recipe.Unlock`; omit Initial |
+For a milestone unlock, use `MilestoneRecipeUnlockConfig`: **Milestone**, **Recipes**, and `Catalog.Recipe.Unlock`. Omit `Catalog.Recipe.Initial` on that recipe.
 
 <a id="section-6"></a>
 
-## Research and weather
+## Research
 
-1. Create the source **ItemConfig** and **MilestoneConfig**.
-2. For a manual milestone, leave **Crafted Or Picked Up Items**, **Discovered Recipes**, **Built Recipes** and **Progression Flags** empty.
-3. Create a **Research Sample**. Assign **Milestone**, **Source Item**, a positive **Duration** and a localized **Description**.
-4. If access requires another milestone, assign **Prerequisite**.
-5. Label all three assets separately. References do not register assets.
+1. Create an `ItemConfig` and a `MilestoneConfig`.
+2. Leave automatic conditions empty for a manual milestone.
+3. Create a **Research Sample**: assign **Source Item**, **Milestone**, a positive **Duration**, and localized **Description**.
+4. Set **Prerequisite** if needed. Assign each asset its **Addressable labels** from the table.
 
-| WeatherDefinition field | Setup |
-|---|---|
-| Id | Unique |
-| Weight / Cooldown | Nonnegative |
-| Entry Duration / Exit Duration | Positive |
-| Hold Duration | Minimum positive, maximum at least minimum |
-| Profile | Your own VolumeProfile |
-| Color | Timeline editor color, not atmosphere color |
-| Effects and Entry/Hold/Exit Timeline | Empty for simple weather without game VFX; timelines require a compatible Effects prefab, not an arbitrary GameObject |
+## Weather
+
+Set `WeatherDefinition` **Id**, positive **Entry / Exit Duration**, and a positive **Hold Duration** range. **Weight** and **Cooldown** must be nonnegative.
+
+Assign your own [Volume Profile](https://docs.unity3d.com/Packages/com.unity.render-pipelines.universal@17.0/manual/Volumes.html). **Color** identifies the episode in the timeline editor. Leave **Effects** and **Timeline** empty for a simple episode.
 
 <a id="section-7"></a>
 
 ## Localization
 
-Unity Localization Package Manual: [create a table and enter translations](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection), [select a table and key in the Inspector](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring), [String Tables](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html).
+1. In **Window > Asset Management > Localization Tables**, create a [String Table Collection](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection) with **ru** and **en** locales under `Content/Localization`.
+2. Add [keys and translations](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html). Select the table and key in **Localized String** fields.
+3. Include both tables and **Shared Table Data** in the mod group and `content` as `Data`. Address: `<modId>/<path relative to Content>`.
+4. Preserve automatically assigned **Localization labels**. Exclude the editor-only `StringTableCollection.asset` from the bundle.
 
-1. Window > Asset Management > Localization Tables: create a uniquely named String Table Collection using existing ru/en locales
-2. Save under Content/Localization; add keys and both translations; select table/key in Localized String, not display text
-3. Add RU table, EN table and Shared Table Data to the mod group and manifest as Data, each with its own Address; do not bundle editor-only StringTableCollection.asset
-4. Preserve Localization labels. Do not replace them with Catalog.Item. Build preparation returns declared tables from generated Unity groups to the owning mod
-5. Verify both languages in the game UI; loading a table alone does not prove all LocalizedString references work
+## Asset references
 
-| Reference | Rule |
-|---|---|
-| Direct material/AudioClip/VolumeProfile in the same mod | Included as a dependency; no separate Addressable entry required. See [Asset dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html) |
-| AssetReference | Must resolve through a catalog; explicitly register your target or use an allowed base reference |
-| Example VolumeProfile | Keep implicit; separate registration may produce multiple Object locations and fail one-address/one-asset validation |
-| ItemConfig from another mod in Result/Ingredients | Rejected: dependencies define order/minimum versions, not stable-ID semantics for Object fields. Keep linked assets together unless the domain supports external IDs |
+Direct references to materials, `AudioClip`, and `VolumeProfile` within the mod are included as [bundle dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). An `AssetReference` needs a catalog entry.
+
+Manifest `dependencies` specifies versions and load order; direct references to private assets or neighboring mods are prohibited.
 
 <a id="section-9"></a>
 
-## Common errors
+## Errors
 
-| Symptom | Check |
+| Error | Fix |
 |---|---|
-| Asset bundled but absent from item/weather owner | Exact Catalog.* label, type and game registration |
-| Group contains N entries, manifest declares M | Add missing manifest entry or remove extra explicit group entry; implicit dependencies are not entries |
-| Address declared but not in group | content.address vs Address, case/extension and selected modId group |
-| Duplicate ItemConfig/recipe ID | Change copied ID, not only filename |
-| Pickup prefab required / missing sprite | Compatible base reference or supported custom prefab/Addressable sprite |
-| No translation found | Table, key, RU/EN rows, Shared Data and Localization labels in catalog |
-| Another AssetBundle with the same files is already loaded | Rebuild all packages with current ModBuildCommand and per-mod MonoScripts/built-in names |
-| Installed changes invisible | Stop game/Play Mode, replace entire package folder, restart |
-
-See [Creating and installing a mod](EN-4.-CreatingAMod) for build/install, save compatibility and verification limits.
+| Asset absent in game | Check its type and domain `Catalog.*` |
+| Address not found | Compare **Address** and `content.address` |
+| Duplicate gameplay ID | Change the copied asset's ID |
+| `No translation found` | Check the key, RU/EN tables, **Shared Data**, and Localization labels |
+| Changes not visible | Reinstall the package and restart the game |
