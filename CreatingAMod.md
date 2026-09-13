@@ -1,10 +1,16 @@
-[← Оглавление](Home-RU) · [English](CreatingAMod-EN)
+- [← Оглавление](Home-RU)
+- [English](CreatingAMod-EN)
 
 # Создание, сборка и установка мода
 
 **На этой странице**
 
-[Исходники](#section-1) · [Авторство](#section-2) · [Сборка](#section-3) · [Установка](#section-4) · [Статус проверки](#section-5) · [Проверенная интеграция с Survival](#section-6)
+- [Исходники](#section-1)
+- [Авторство](#section-2)
+- [Сборка](#section-3)
+- [Установка](#section-4)
+- [Статус проверки](#section-5)
+- [Проверенная интеграция с Survival](#section-6)
 
 Пошагово: [создание assets, поля Inspector, Addressables labels и manifest](AssetAuthoring).
 
@@ -79,6 +85,6 @@ Runtime labels сохраняются в каталоге. Доменные вл
 
 ---
 
-| ← Назад | Оглавление | Далее → |
-|---|---|---|
-| [Создание ассетов](AssetAuthoring) | [Оглавление](Home-RU) | [Архитектура](Architecture) |
+- [Создание ассетов](AssetAuthoring)
+- [Оглавление](Home-RU)
+- [Архитектура](Architecture)

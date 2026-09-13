@@ -1,10 +1,16 @@
-[← Contents](Home-EN) · [Русский](CreatingAMod)
+- [← Contents](Home-EN)
+- [Русский](CreatingAMod)
 
 # Creating, building and installing a mod
 
 **On this page**
 
-[Source files](#section-1) · [Authoring](#section-2) · [Building](#section-3) · [Installation](#section-4) · [Verification status](#section-5) · [Verified Survival integration](#section-6)
+- [Source files](#section-1)
+- [Authoring](#section-2)
+- [Building](#section-3)
+- [Installation](#section-4)
+- [Verification status](#section-5)
+- [Verified Survival integration](#section-6)
 
 Step-by-step guide: [creating assets, Inspector fields, Addressables labels and the manifest](AssetAuthoring-EN).
 
@@ -79,6 +85,6 @@ Helper MonoScripts/built-in bundles receive a distinct modId prefix so that pack
 
 ---
 
-| ← Previous | Contents | Next → |
-|---|---|---|
-| [Asset authoring](AssetAuthoring-EN) | [Contents](Home-EN) | [Architecture](Architecture-EN) |
+- [Asset authoring](AssetAuthoring-EN)
+- [Contents](Home-EN)
+- [Architecture](Architecture-EN)

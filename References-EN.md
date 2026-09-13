@@ -1,10 +1,11 @@
-[← Contents](Home-EN) · [Русский](References)
+- [← Contents](Home-EN)
+- [Русский](References)
 
 # References
 
 **On this page**
 
-[Unity Manual](#section-1)
+- [Unity Manual](#section-1)
 
 The SDK design was informed by:
 
@@ -40,6 +41,6 @@ Project decisions and limitations are recorded in [Architecture](Architecture-EN
 
 ---
 
-| ← Previous | Contents | Next → |
-|---|---|---|
-| [Architecture](Architecture-EN) | [Contents](Home-EN) | [Contents](Home-EN) |
+- [Architecture](Architecture-EN)
+- [Contents](Home-EN)
+- [Contents](Home-EN)

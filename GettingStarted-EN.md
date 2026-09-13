@@ -1,10 +1,16 @@
-[← Contents](Home-EN) · [Русский](GettingStarted)
+- [← Contents](Home-EN)
+- [Русский](GettingStarted)
 
 # Download and open the SDK
 
 **On this page**
 
-[Downloads](#section-1) · [Install Unity](#section-2) · [Open the project ZIP](#section-3) · [Using the TGZ](#section-4) · [Match the game](#section-5) · [First mod](#section-6)
+- [Downloads](#section-1)
+- [Install Unity](#section-2)
+- [Open the project ZIP](#section-3)
+- [Using the TGZ](#section-4)
+- [Match the game](#section-5)
+- [First mod](#section-6)
 
 > **Start here:** Unity → project archive → Unity Hub → tutorial.
 
@@ -88,6 +94,6 @@ Outlined: **Mod**, **Validate / Build**, **game Mods folder**, **Install selecte
 
 ---
 
-| ← Previous | Contents | Next → |
-|---|---|---|
-| [Contents](Home-EN) | [Contents](Home-EN) | [Asset authoring](AssetAuthoring-EN) |
+- [Contents](Home-EN)
+- [Contents](Home-EN)
+- [Asset authoring](AssetAuthoring-EN)

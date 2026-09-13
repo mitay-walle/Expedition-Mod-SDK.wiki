@@ -2,6 +2,5 @@
 
 ## Выберите язык / Choose a language
 
-| Русский | English |
-|---|---|
-| [Открыть документацию →](Home-RU) | [Open documentation →](Home-EN) |
+- [Русский](Home-RU)
+- [English](Home-EN)

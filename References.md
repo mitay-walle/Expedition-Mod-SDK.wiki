@@ -1,10 +1,11 @@
-[← Оглавление](Home-RU) · [English](References-EN)
+- [← Оглавление](Home-RU)
+- [English](References-EN)
 
 # Источники
 
 **На этой странице**
 
-[Unity Manual](#section-1)
+- [Unity Manual](#section-1)
 
 При проектировании SDK использовались:
 
@@ -40,6 +41,6 @@
 
 ---
 
-| ← Назад | Оглавление | Далее → |
-|---|---|---|
-| [Архитектура](Architecture) | [Оглавление](Home-RU) | [Оглавление](Home-RU) |
+- [Архитектура](Architecture)
+- [Оглавление](Home-RU)
+- [Оглавление](Home-RU)

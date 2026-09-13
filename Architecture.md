@@ -1,4 +1,5 @@
-[← Оглавление](Home-RU) · [English](Architecture-EN)
+- [← Оглавление](Home-RU)
+- [English](Architecture-EN)
 
 # Архитектура
 
@@ -22,6 +23,6 @@ TutorialContainer, Tutorial, TutorialPage, paragraphs и criteria создают
 
 ---
 
-| ← Назад | Оглавление | Далее → |
-|---|---|---|
-| [Сборка и установка](CreatingAMod) | [Оглавление](Home-RU) | [Unity Manual и источники](References) |
+- [Сборка и установка](CreatingAMod)
+- [Оглавление](Home-RU)
+- [Unity Manual и источники](References)
