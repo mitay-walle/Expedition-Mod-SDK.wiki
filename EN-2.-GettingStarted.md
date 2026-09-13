@@ -49,15 +49,18 @@ Choose **A or B**: both archives contain the same project.
 
 <a id="section-4"></a>
 
-### B. Template TGZ
+### B. Template through Hub
 
-Follow these steps **instead of option A**. Once the project is open, continue to [First mod](#section-6).
+This is an alternative to the project ZIP. Requires **Unity Hub 3.18 or later**.
 
-1. Download and extract the [TGZ template](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz), then the nested `.tar` if your archive application shows it separately.
-2. Copy the contents of `package/ProjectData~` into a new project folder.
-3. Add it to Hub and explicitly select the Editor version from `unity` in `package/package.json`.
+1. Download the [TGZ template](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz) without extracting it.
+2. In Hub, open **Settings > Templates** and locate the custom templates directory.
+3. Copy the `.tgz` into that directory. **Expedition Mod SDK** will appear in **Templates**.
+4. Open **Projects > New project**, select Editor **6000.7.0a3** and the **Expedition Mod SDK** template.
+5. Set **Project name** and **Location**, then select **Create project**.
+6. Wait for the Editor to open, packages to download and compilation to finish.
 
-The native packer omits ProjectVersion.txt. The ZIP above contains the same project plus the original ProjectVersion.txt for version detection in Hub.
+Unity: [adding templates in Hub 3.18](https://discussions.unity.com/t/now-available-unity-hub-3-18-0/1719096), [creating a project from a template](https://docs.unity.com/en-us/hub/project-create).
 
 <a id="section-5"></a>
 

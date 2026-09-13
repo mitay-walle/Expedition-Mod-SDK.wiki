@@ -49,15 +49,18 @@
 
 <a id="section-4"></a>
 
-### Б. Шаблон TGZ
+### Б. Шаблон через Hub
 
-Выполните эти шаги **вместо варианта А**. После открытия проекта переходите к разделу [Первый мод](#section-6).
+Это альтернатива проекту ZIP. Требуется **Unity Hub 3.18 или новее**.
 
-1. Скачайте и распакуйте [шаблон TGZ](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz), затем вложенный `.tar`, если архиватор показывает его отдельно.
-2. Скопируйте содержимое `package/ProjectData~` в новую папку проекта.
-3. Добавьте папку в Hub и явно выберите Editor из поля `unity` в `package/package.json`.
+1. Скачайте [шаблон TGZ](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz), не распаковывая архив.
+2. В Hub откройте **Settings > Templates** и найдите папку пользовательских шаблонов.
+3. Скопируйте `.tgz` в эту папку. Шаблон **Expedition Mod SDK** появится в **Templates**.
+4. Откройте **Projects > New project**, выберите Editor **6000.7.0a3** и шаблон **Expedition Mod SDK**.
+5. Укажите **Project name** и **Location**, затем нажмите **Create project**.
+6. Дождитесь открытия Editor, загрузки пакетов и компиляции.
 
-Нативный упаковщик не включает ProjectVersion.txt. ZIP выше содержит тот же проект и исходный ProjectVersion.txt для распознавания версии в Hub.
+Unity: [подключение шаблонов в Hub 3.18](https://discussions.unity.com/t/now-available-unity-hub-3-18-0/1719096), [создание проекта из шаблона](https://docs.unity.com/en-us/hub/project-create).
 
 <a id="section-5"></a>
 
