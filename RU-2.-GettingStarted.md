@@ -20,10 +20,10 @@
 
 ## Установить Unity
 
-1. Установите Hub, войдите в Unity ID и активируйте подходящую лицензию — **Проверка:** Hub готов открывать проекты
-2. На странице нужной версии нажмите **Install**, разрешите открыть Hub — **Проверка:** В Installs появилась **6000.7.0a3**
-3. Установите поддержку целевой платформы **Windows x64** — **Проверка:** Доступна сборка модов для Windows
-4. Если Editor установлен отдельно: **Installs > Locate** — **Проверка:** Hub видит установленный Editor
+1. Установите Hub, войдите в Unity ID и активируйте подходящую лицензию
+2. На странице нужной версии нажмите **Install**, разрешите открыть Hub
+3. Установите поддержку целевой платформы **Windows x64**
+4. Если Editor установлен отдельно: **Installs > Locate**
 
 [Unity: управление установками Editor](https://docs.unity.com/en-us/hub/install-editors). Выбирайте версию проекта, а не Latest Alpha.
 
@@ -31,12 +31,12 @@
 
 ## Вариант А — проект ZIP
 
-1. Распакуйте **проект SDK ZIP** целиком в новую папку, например `D:/UnityProjects/MyModSDK` — **Проверка:** В корне находятся Assets, Packages, ProjectSettings
-2. В Hub: **Projects > Add > Add project from disk** → выберите эту папку — **Проверка:** Проект появился в списке
-3. Выберите Editor **6000.7.0a3** и откройте проект — **Проверка:** Начался импорт
-4. Дождитесь загрузки пакетов и компиляции — **Проверка:** В Console нет ошибок компиляции
-5. **Tutorials > Show Tutorials Window > Expedition Mod SDK** — **Проверка:** Выбор **Русский / English**
-6. **Expedition > Mod SDK > Mod Workspace** — **Проверка:** Доступны четыре примера модов
+1. Распакуйте **проект SDK ZIP** целиком в новую папку, например `D:/UnityProjects/MyModSDK`
+2. В Hub: **Projects > Add > Add project from disk** → выберите эту папку
+3. Выберите Editor **6000.7.0a3** и откройте проект
+4. Дождитесь загрузки пакетов и компиляции
+5. **Tutorials > Show Tutorials Window > Expedition Mod SDK**
+6. **Expedition > Mod SDK > Mod Workspace**
 
 [Unity: окно Projects и управление проектами](https://docs.unity.com/en-us/hub/projects).
 

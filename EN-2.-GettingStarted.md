@@ -20,10 +20,10 @@
 
 ## Install Unity
 
-1. Install Hub, sign in with Unity ID and activate an appropriate license — **Check:** Hub can open projects
-2. Click **Install** on the required version's page and allow Hub to open — **Check:** **6000.7.0a3** appears in Installs
-3. Install support for the **Windows x64** target — **Check:** Windows mod builds are available
-4. For a separately installed Editor: **Installs > Locate** — **Check:** Hub recognizes the installation
+1. Install Hub, sign in with Unity ID and activate an appropriate license
+2. Click **Install** on the required version's page and allow Hub to open
+3. Install support for the **Windows x64** target
+4. For a separately installed Editor: **Installs > Locate**
 
 [Unity: manage Editor installations](https://docs.unity.com/en-us/hub/install-editors). Use the project's version, not Latest Alpha.
 
@@ -31,12 +31,12 @@
 
 ## Option A — project ZIP
 
-1. Extract the entire **SDK project ZIP** into a new folder, e.g. `D:/UnityProjects/MyModSDK` — **Check:** Assets, Packages and ProjectSettings are at the root
-2. In Hub: **Projects > Add > Add project from disk** → select that folder — **Check:** Project appears in the list
-3. Select Editor **6000.7.0a3** and open — **Check:** Import starts
-4. Wait for package downloads and compilation — **Check:** Console has no compilation errors
-5. **Tutorials > Show Tutorials Window > Expedition Mod SDK** — **Check:** Choose **Русский / English**
-6. **Expedition > Mod SDK > Mod Workspace** — **Check:** Four sample mods are available
+1. Extract the entire **SDK project ZIP** into a new folder, e.g. `D:/UnityProjects/MyModSDK`
+2. In Hub: **Projects > Add > Add project from disk** → select that folder
+3. Select Editor **6000.7.0a3** and open
+4. Wait for package downloads and compilation
+5. **Tutorials > Show Tutorials Window > Expedition Mod SDK**
+6. **Expedition > Mod SDK > Mod Workspace**
 
 [Unity: Projects window and project management](https://docs.unity.com/en-us/hub/projects).
 
