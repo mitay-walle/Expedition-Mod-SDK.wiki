@@ -65,34 +65,34 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 | Категория | Тип | Назначение |
 |---|---|---|
-| Исследование | PelengCatalog | Данные каталога пеленгатора |
-| Исследование | ResearchRecipeConfig | Рецепт исследовательского процесса |
-| Исследование | ResearchSampleConfig | Исследование предмета-образца и связанная веха |
-| Исследование | ResearchSurveyConfig | Параметры исследовательского обследования |
-| Мир | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений |
-| Окружение | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
-| Предметы | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
-| Прогрессия | MilestoneConfig | Условия достижения вехи прогрессии |
-| Прогрессия | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
-| Прогрессия | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
-| Производство | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
-| Производство | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
+| Исследование и прогрессия | MilestoneConfig | Условия достижения вехи прогрессии |
+| Исследование и прогрессия | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
+| Исследование и прогрессия | PelengCatalog | Данные каталога пеленгатора |
+| Исследование и прогрессия | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
+| Исследование и прогрессия | ResearchRecipeConfig | Рецепт исследовательского процесса |
+| Исследование и прогрессия | ResearchSampleConfig | Исследование предмета-образца и связанная веха |
+| Исследование и прогрессия | ResearchSurveyConfig | Параметры исследовательского обследования |
+| Мир и окружение | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений |
+| Мир и окружение | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
+| Предметы и производство | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
+| Предметы и производство | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
+| Предметы и производство | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
 | Строительство | BuildRecipeConfig | Ресурсы и объект для строительства |
 
 **Создание и метки**
 
 | Тип | Create | Labels |
 |---|---|---|
+| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
+| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
 | PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
+| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
 | ResearchRecipeConfig | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
 | ResearchSampleConfig | Expedition > Research > Sample | `Catalog.Research.Sample` |
 | ResearchSurveyConfig | Expedition > Research > Survey | `Catalog.Research.Sample` |
 | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Создание prefab из поддерживаемых игровых компонентов | `Persistence.Prefab` |
 | WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
 | ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
-| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
-| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
-| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
 | ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
 | Рецепт, известный с начала игры | То же меню рецепта | `Catalog.Recipe` и `Catalog.Recipe.Initial` |
 | BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |

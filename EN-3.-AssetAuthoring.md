@@ -66,18 +66,18 @@ Create paths below are relative to Project's **Create** menu. ScriptableObject c
 | Category | Type | Purpose |
 |---|---|---|
 | Building | BuildRecipeConfig | Construction resources and resulting object |
-| Crafting | Initially known recipe | Recipe available at game start |
-| Crafting | ItemRecipeConfig | Ingredients, output and crafting time |
-| Environment | WeatherDefinition | Weather duration, frequency and presentation |
-| Items | ItemConfig | Resource, consumable or equipment parameters |
-| Progression | MilestoneConfig | Progression milestone conditions |
-| Progression | MilestoneRecipeUnlockConfig | Recipes unlocked by a milestone |
-| Progression | RecipeFragmentSetConfig | Links fragments to unlockable recipes |
-| Research | PelengCatalog | Direction-finder catalog data |
-| Research | ResearchRecipeConfig | Research-process recipe |
-| Research | ResearchSampleConfig | Research of an item sample and its milestone |
-| Research | ResearchSurveyConfig | Research survey parameters |
-| World | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | World object with stable save identity |
+| Items and crafting | Initially known recipe | Recipe available at game start |
+| Items and crafting | ItemConfig | Resource, consumable or equipment parameters |
+| Items and crafting | ItemRecipeConfig | Ingredients, output and crafting time |
+| Research and progression | MilestoneConfig | Progression milestone conditions |
+| Research and progression | MilestoneRecipeUnlockConfig | Recipes unlocked by a milestone |
+| Research and progression | PelengCatalog | Direction-finder catalog data |
+| Research and progression | RecipeFragmentSetConfig | Links fragments to unlockable recipes |
+| Research and progression | ResearchRecipeConfig | Research-process recipe |
+| Research and progression | ResearchSampleConfig | Research of an item sample and its milestone |
+| Research and progression | ResearchSurveyConfig | Research survey parameters |
+| World and environment | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | World object with stable save identity |
+| World and environment | WeatherDefinition | Weather duration, frequency and presentation |
 
 **Creation and labels**
 
@@ -85,17 +85,17 @@ Create paths below are relative to Project's **Create** menu. ScriptableObject c
 |---|---|---|
 | BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, optionally `Catalog.Recipe.Initial` |
 | Initially known recipe | Same recipe menu | `Catalog.Recipe`, `Catalog.Recipe.Initial` |
-| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
-| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
 | ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
+| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
 | MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
 | MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
-| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
 | PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
+| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
 | ResearchRecipeConfig | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
 | ResearchSampleConfig | Expedition > Research > Sample | `Catalog.Research.Sample` |
 | ResearchSurveyConfig | Expedition > Research > Survey | `Catalog.Research.Sample` |
 | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Create from supported game components | `Persistence.Prefab` |
+| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
 
 These labels identify existing load paths, not proof of all Player mechanics. Do not label arbitrary prefabs Persistence.Prefab: they must satisfy the base game's PersistentObject and component contracts.
 
