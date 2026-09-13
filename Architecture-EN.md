@@ -1,5 +1,5 @@
-- [← Contents](Home-EN)
-- [Русский](Architecture)
+1. [← Contents](Home-EN)
+2. [Русский](Architecture)
 
 # Architecture
 
@@ -23,6 +23,6 @@ TutorialContainer, Tutorial, TutorialPage, paragraphs and criteria are authored 
 
 ---
 
-- [Build and install](CreatingAMod-EN)
-- [Contents](Home-EN)
-- [Unity Manual and references](References-EN)
+1. [Build and install](CreatingAMod-EN)
+2. [Contents](Home-EN)
+3. [Unity Manual and references](References-EN)

@@ -1,19 +1,19 @@
-- [← Contents](Home-EN)
-- [Русский](AssetAuthoring)
+1. [← Contents](Home-EN)
+2. [Русский](AssetAuthoring)
 
 # Creating and labeling assets
 
 **On this page**
 
-- [Identifiers and labels](#section-1)
-- [Create an asset in an existing mod](#section-2)
-- [Types and labels](#section-3)
-- [Configure an item](#section-4)
-- [Configure a recipe](#section-5)
-- [Research and weather](#section-6)
-- [Localization and dependencies](#section-7)
-- [Create your own package](#section-8)
-- [Common errors](#section-9)
+1. [Identifiers and labels](#section-1)
+2. [Create an asset in an existing mod](#section-2)
+3. [Types and labels](#section-3)
+4. [Configure an item](#section-4)
+5. [Configure a recipe](#section-5)
+6. [Research and weather](#section-6)
+7. [Localization and dependencies](#section-7)
+8. [Create your own package](#section-8)
+9. [Common errors](#section-9)
 
 This guide covers the SDK source project. Install the built folder from Builds/Packages into the game; do not copy source `.asset`, `.cs` or `.meta` files there. Read the Unity version from ProjectSettings/ProjectVersion.txt.
 
@@ -247,6 +247,6 @@ See [Creating and installing a mod](CreatingAMod-EN) for build/install, save com
 
 ---
 
-- [Download and open SDK](GettingStarted-EN)
-- [Contents](Home-EN)
-- [Build and install](CreatingAMod-EN)
+1. [Download and open SDK](GettingStarted-EN)
+2. [Contents](Home-EN)
+3. [Build and install](CreatingAMod-EN)

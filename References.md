@@ -1,20 +1,20 @@
-- [← Оглавление](Home-RU)
-- [English](References-EN)
+1. [← Оглавление](Home-RU)
+2. [English](References-EN)
 
 # Источники
 
 **На этой странице**
 
-- [Unity Manual](#section-1)
+1. [Unity Manual](#section-1)
 
 При проектировании SDK использовались:
 
-- [Introduction to Modding Unity Games With Addressables](https://www.kodeco.com/14494028-introduction-to-modding-unity-games-with-addressables) — отдельный Unity-проект и подключение дополнительного каталога.
-- [Unity Addressables: Build content in a separate project](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html) — официальные требования к нескольким проектам и совместимости версий.
-- [Unity Addressables: Load additional catalogs](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html) — загрузка дополнительных каталогов в runtime и время их жизни.
-- [Unity Addressables: Asset dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html) — почему типы, используемые assets, уже должны присутствовать в игре.
-- [Unity managed code stripping](https://docs.unity3d.com/Manual/managed-code-stripping.html) — почему stripping Player не используется для получения reference assemblies SDK.
-- [Unity Addressables sample repository](https://github.com/Unity-Technologies/Addressables-Sample) — справочные примеры; README предупреждает, что их проверка и поддержка не гарантированы.
+1. [Introduction to Modding Unity Games With Addressables](https://www.kodeco.com/14494028-introduction-to-modding-unity-games-with-addressables) — отдельный Unity-проект и подключение дополнительного каталога.
+2. [Unity Addressables: Build content in a separate project](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html) — официальные требования к нескольким проектам и совместимости версий.
+3. [Unity Addressables: Load additional catalogs](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html) — загрузка дополнительных каталогов в runtime и время их жизни.
+4. [Unity Addressables: Asset dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html) — почему типы, используемые assets, уже должны присутствовать в игре.
+5. [Unity managed code stripping](https://docs.unity3d.com/Manual/managed-code-stripping.html) — почему stripping Player не используется для получения reference assemblies SDK.
+6. [Unity Addressables sample repository](https://github.com/Unity-Technologies/Addressables-Sample) — справочные примеры; README предупреждает, что их проверка и поддержка не гарантированы.
 
 Решения проекта и ограничения описаны на странице [Архитектура](Architecture).
 
@@ -41,6 +41,6 @@
 
 ---
 
-- [Архитектура](Architecture)
-- [Оглавление](Home-RU)
-- [Оглавление](Home-RU)
+1. [Архитектура](Architecture)
+2. [Оглавление](Home-RU)
+3. [Оглавление](Home-RU)

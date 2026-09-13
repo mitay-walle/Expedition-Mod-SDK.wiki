@@ -1,4 +1,4 @@
 ### Documentation
 
-- [Русский](Home-RU)
-- [English](Home-EN)
+1. [Русский](Home-RU)
+2. [English](Home-EN)

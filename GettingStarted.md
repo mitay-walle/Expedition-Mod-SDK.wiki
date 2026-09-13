@@ -1,16 +1,16 @@
-- [← Оглавление](Home-RU)
-- [English](GettingStarted-EN)
+1. [← Оглавление](Home-RU)
+2. [English](GettingStarted-EN)
 
 # Скачать и открыть SDK
 
 **На этой странице**
 
-- [Скачать](#section-1)
-- [Установить Unity](#section-2)
-- [Открыть проект из ZIP](#section-3)
-- [Если скачан TGZ](#section-4)
-- [Совместимость с игрой](#section-5)
-- [Первый мод](#section-6)
+1. [Скачать](#section-1)
+2. [Установить Unity](#section-2)
+3. [Открыть проект из ZIP](#section-3)
+4. [Если скачан TGZ](#section-4)
+5. [Совместимость с игрой](#section-5)
+6. [Первый мод](#section-6)
 
 > **Начните здесь:** Unity → проект из архива → Unity Hub → туториал.
 
@@ -92,6 +92,6 @@
 
 ---
 
-- [Оглавление](Home-RU)
-- [Оглавление](Home-RU)
-- [Создание ассетов](AssetAuthoring)
+1. [Оглавление](Home-RU)
+2. [Оглавление](Home-RU)
+3. [Создание ассетов](AssetAuthoring)
