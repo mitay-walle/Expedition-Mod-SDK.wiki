@@ -1,4 +1,4 @@
-[English](EN-AssetAuthoring)
+[English](EN-3.-AssetAuthoring)
 
 # Создание и разметка assets
 
@@ -197,4 +197,4 @@ Unity описывает сборку контента в отдельном п�
 | Another AssetBundle with the same files is already loaded | Пересоберите все пакеты актуальным ModBuildCommand с отдельными MonoScripts/built-in именами по modId |
 | Изменение установленного мода не видно | Остановите игру/Play Mode, замените целиком папку пакета и запустите снова |
 
-Сборка, установка, совместимость сохранений и границы текущей игровой проверки описаны в [CreatingAMod.md](RU-CreatingAMod).
+Сборка, установка, совместимость сохранений и границы текущей игровой проверки описаны в [CreatingAMod.md](RU-4.-CreatingAMod).

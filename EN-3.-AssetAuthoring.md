@@ -1,4 +1,4 @@
-[Русский](RU-AssetAuthoring)
+[Русский](RU-3.-AssetAuthoring)
 
 # Creating and labeling assets
 
@@ -97,7 +97,7 @@ Duplicate Production/Content/Mineral.asset in the same folder. Change Item Id, N
 | Item Id | New stable ID, e.g. `sample.production/item/copper` |
 | Name / Description | Localized String: your table and key, with RU/EN translations |
 | Category | Nonempty supported category; examples use `Resources` |
-| Pickup | Compatible persistent pickup; allowed base IronMineral reference in [Creating a mod](EN-CreatingAMod) |
+| Pickup | Compatible persistent pickup; allowed base IronMineral reference in [Creating a mod](EN-4.-CreatingAMod) |
 | [Sprite Import Settings](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html) | [AssetReferenceSprite / AssetReference](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html). Own PNG: Texture Type = Sprite (2D and UI), Sprite Mode = Single, Apply; add to group/manifest as Texture |
 | Shape | Inventory dimensions/occupied cells; check that it fits |
 | Component Configs | Existing game component/use data; no null elements |
@@ -221,4 +221,4 @@ Create `Assets/Mods/Survey/Content`, add your own `readme.txt`, and place this `
 | Another AssetBundle with the same files is already loaded | Rebuild all packages with current ModBuildCommand and per-mod MonoScripts/built-in names |
 | Installed changes invisible | Stop game/Play Mode, replace entire package folder, restart |
 
-See [Creating and installing a mod](EN-CreatingAMod) for build/install, save compatibility and verification limits.
+See [Creating and installing a mod](EN-4.-CreatingAMod) for build/install, save compatibility and verification limits.

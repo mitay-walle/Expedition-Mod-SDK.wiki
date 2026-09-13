@@ -1,8 +1,8 @@
-[English](EN-CreatingAMod)
+[English](EN-4.-CreatingAMod)
 
 # Создание, сборка и установка мода
 
-Пошагово: [создание assets, поля Inspector, Addressables labels и manifest](RU-AssetAuthoring).
+Пошагово: [создание assets, поля Inspector, Addressables labels и manifest](RU-3.-AssetAuthoring).
 
 <a id="section-1"></a>
 
