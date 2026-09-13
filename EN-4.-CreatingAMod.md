@@ -89,17 +89,3 @@ The current Survival Windows path is usually `%USERPROFILE%/AppData/LocalLow/Def
 ## Support
 
 Building and loading all four packages, plus registration of three items, a recipe and weather, have been verified. The full gameplay scenario, custom pickup/build prefabs, AI and address replacements remain unfinished.
-
-<a id="section-6"></a>
-
-## Base references
-
-Examples use the base `IronMineral` presentation. These references have no local object in a clean SDK; the game's base catalog resolves them.
-
-| Reference | Value |
-|---|---|
-| Pickup GUID | `50657e48d704d3a4eafff44f314eec59` |
-| Sprite GUID | `2bd969b03cd9b244e8769b0ece3ed32a` |
-| Sprite subobject | `IronMineral` |
-
-These game assets are not distributed with the SDK. Mod items retain their own IDs.

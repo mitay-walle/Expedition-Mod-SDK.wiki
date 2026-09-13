@@ -108,14 +108,16 @@
 | **Name / Description** | Таблица и ключ [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring) с RU/EN переводами |
 | **Category** | Категория из [реестра](RU-7.-HierarchicalTag), например `Resources` |
 | **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html) на иконку |
-| **Pickup** | [Разрешённый базовый prefab](RU-4.-CreatingAMod#section-6) |
+| **Pickup** | Собственный префаб из мода. Если не указан, используется дефолтный |
 | **Shape** | Раскройте: размер и занятые клетки инвентаря |
 | **Component Configs** | Раскройте: компоненты из списка ниже; без `null` |
 | **Pickup Audio / Use Audio** | Звук подбора и применения; необязательные поля |
 
 Для своей PNG задайте [**Texture Type = Sprite**, **Sprite Mode = Single**](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html), нажмите **Apply** и включите иконку в мод как `Texture`.
 
-### Компоненты
+### Компоненты предмета
+
+Формируют назначение и поведение предмета.
 
 **Component Configs** — список [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html) реализаций `ItemFeatureConfig`. Доступны все 17 типов:
 
@@ -191,8 +193,9 @@
 
 | Ошибка | Исправление |
 |---|---|
-| Ассет не появился в игре | Проверьте тип и доменный `Catalog.*` |
-| Адрес не найден | Сравните **Address** и `content.address` |
+| Ассет не загружается | Проверьте отметку **Addressable**, **Addressable labels**, группу `Mod_<modId>` и совпадение **Address** с `content.address` |
 | Повторяется игровой ID | Измените ID у копии ассета |
 | `No translation found` | Проверьте ключ, RU/EN таблицы, **Shared Data** и Localization labels |
 | Изменения не видны | Переустановите пакет и перезапустите игру |
+
+Если настройки верны, посмотрите ошибки в **Console** редактора или **Player.log** игры.

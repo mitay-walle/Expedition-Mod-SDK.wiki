@@ -108,14 +108,16 @@ Use `Production/Content/Item Consumable Restorative.asset` for a consumable or `
 | **Name / Description** | [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring) table and key with RU/EN translations |
 | **Category** | Category from the [registry](EN-7.-HierarchicalTag), such as `Resources` |
 | **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html) for the icon |
-| **Pickup** | [Allowed base prefab](EN-4.-CreatingAMod#section-6) |
+| **Pickup** | Your mod’s prefab. If left empty, the default prefab is used |
 | **Shape** | Expand: inventory size and occupied cells |
 | **Component Configs** | Expand: components listed below; no `null` entries |
 | **Pickup Audio / Use Audio** | Optional pickup and use sounds |
 
 For your PNG, set [**Texture Type = Sprite**, **Sprite Mode = Single**](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html), click **Apply**, and include the icon in the mod as `Texture`.
 
-### Components
+### Item components
+
+Define the item’s purpose and behavior.
 
 **Component Configs** stores [SerializeReference](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/SerializeReference.html) implementations of `ItemFeatureConfig`. All 17 available types:
 
@@ -191,8 +193,9 @@ Manifest `dependencies` specifies versions and load order; direct references to 
 
 | Error | Fix |
 |---|---|
-| Asset absent in game | Check its type and domain `Catalog.*` |
-| Address not found | Compare **Address** and `content.address` |
+| Asset fails to load | Check the **Addressable** checkbox, **Addressable labels**, the `Mod_<modId>` group, and that **Address** matches `content.address` |
 | Duplicate gameplay ID | Change the copied asset's ID |
 | `No translation found` | Check the key, RU/EN tables, **Shared Data**, and Localization labels |
 | Changes not visible | Reinstall the package and restart the game |
+
+If the settings are correct, check errors in the Editor **Console** or the game’s **Player.log**.
