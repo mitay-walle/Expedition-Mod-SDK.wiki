@@ -22,12 +22,12 @@ Install Unity, then open the SDK project. At each stage, choose **one of the two
 
 Install Unity Hub and activate an appropriate license. Then choose **A or B**.
 
-### A — Unity Hub
+### A. Unity Hub
 
 1. Click **Install** on the **Unity 6000.7.0a3** release page and allow Hub to open.
 2. Install the Editor with support for the **Windows x64** target.
 
-### B — standalone installer
+### B. Standalone installer
 
 1. Download and run the **official Windows x64 installer** from the table above.
 2. In Hub, choose **Installs > Locate** and select the installed Editor.
@@ -40,7 +40,7 @@ Install Unity Hub and activate an appropriate license. Then choose **A or B**.
 
 Choose **A or B**: both archives contain the same project.
 
-### A — project ZIP
+### A. Project ZIP
 
 1. Extract the entire **SDK project ZIP** into a new folder, e.g. `D:/UnityProjects/MyModSDK`
 2. In Hub: **Projects > Add > Add project from disk** → select that folder
@@ -51,7 +51,7 @@ Choose **A or B**: both archives contain the same project.
 
 <a id="section-4"></a>
 
-### B — template TGZ
+### B. Template TGZ
 
 Follow these steps **instead of option A**. Once the project is open, continue to [First mod](#section-6).
 
