@@ -64,7 +64,7 @@ Unity: [adding templates in Hub 3.18](https://discussions.unity.com/t/now-availa
 
 <a id="section-5"></a>
 
-## Compatibility
+## Versions
 
 | Component | Version source |
 |---|---|
