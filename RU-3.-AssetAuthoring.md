@@ -65,37 +65,37 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 | Категория | Тип | Назначение |
 |---|---|---|
-| Предметы | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
-| Производство | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
-| Производство | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
-| Прогрессия | MilestoneConfig | Условия достижения вехи прогрессии |
-| Прогрессия | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
-| Прогрессия | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
+| Исследование | PelengCatalog | Данные каталога пеленгатора |
 | Исследование | ResearchRecipeConfig | Рецепт исследовательского процесса |
 | Исследование | ResearchSampleConfig | Исследование предмета-образца и связанная веха |
 | Исследование | ResearchSurveyConfig | Параметры исследовательского обследования |
-| Окружение | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
-| Исследование | PelengCatalog | Данные каталога пеленгатора |
-| Строительство | BuildRecipeConfig | Ресурсы и объект для строительства |
 | Мир | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений |
+| Окружение | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
+| Предметы | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
+| Прогрессия | MilestoneConfig | Условия достижения вехи прогрессии |
+| Прогрессия | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
+| Прогрессия | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
+| Производство | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
+| Производство | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
+| Строительство | BuildRecipeConfig | Ресурсы и объект для строительства |
 
 **Создание и метки**
 
 | Тип | Create | Labels |
 |---|---|---|
-| ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
-| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
-| Рецепт, известный с начала игры | То же меню рецепта | `Catalog.Recipe` и `Catalog.Recipe.Initial` |
-| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
-| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
-| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
+| PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
 | ResearchRecipeConfig | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
 | ResearchSampleConfig | Expedition > Research > Sample | `Catalog.Research.Sample` |
 | ResearchSurveyConfig | Expedition > Research > Survey | `Catalog.Research.Sample` |
-| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
-| PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
-| BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |
 | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Создание prefab из поддерживаемых игровых компонентов | `Persistence.Prefab` |
+| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
+| ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
+| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
+| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
+| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
+| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
+| Рецепт, известный с начала игры | То же меню рецепта | `Catalog.Recipe` и `Catalog.Recipe.Initial` |
+| BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |
 
 Для последних строк наличие label означает существующий путь загрузки, а не подтверждение всех механик в Player. Не добавляйте произвольным prefab label Persistence.Prefab: необходим контракт PersistentObject и соответствующих компонентов базовой игры.
 
