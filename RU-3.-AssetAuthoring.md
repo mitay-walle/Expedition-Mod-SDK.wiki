@@ -23,8 +23,8 @@
 | Поле | Назначение |
 |---|---|
 | **Address** | Ключ загрузки ассета |
-| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Регистрация в игровых каталогах, например `Catalog.Item` |
-| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Группа сборки мода: `Mod_<modId>` |
+| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/Labels.html) | Регистрация в игровых каталогах, например `Catalog.Item` |
+| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/Groups.html) | Группа сборки мода: `Mod_<modId>` |
 
 Для загрузки напрямую достаточно **Address**.
 
@@ -110,7 +110,7 @@
 | **Item Id** | Уникальный ID, например `myteam.survey/item/copper` |
 | **Name / Description** | Таблица и ключ [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring) с RU/EN переводами |
 | **Category** | Категория из [реестра](RU-7.-HierarchicalTag), например `Resources` |
-| **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html) на иконку |
+| **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/AssetReferences.html) на иконку |
 | **Pickup** | Собственный префаб из мода. Если не указан, используется дефолтный |
 | **Shape** | Раскройте: размер и занятые клетки инвентаря |
 | **Component Configs** | Раскройте: компоненты из списка ниже; без `null` |
@@ -182,11 +182,11 @@
 1. В **Window > Asset Management > Localization Tables** создайте [String Table Collection](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection) с локалями **ru** и **en** в `Content/Localization`.
 2. Добавьте [ключи и переводы](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html). В полях **Localized String** выберите таблицу и ключ.
 3. Включите обе таблицы и **Shared Table Data** в группу мода и `content` как `Data`. Адрес: `<modId>/<путь относительно Content>`.
-4. Сохраните автоматически назначенные **Localization labels**. Редакторскую `StringTableCollection.asset` в bundle не включайте.
+4. Сохраните автоматически назначенные **Localization labels**. Редакторскую `StringTableCollection.asset` в сборку не включайте.
 
 ## Ссылки на ассеты
 
-Материалы, `AudioClip` и `VolumeProfile` по прямым ссылкам внутри мода включаются как [зависимости bundle](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). Для `AssetReference` нужна запись в каталоге.
+Материалы, `AudioClip` и `VolumeProfile` по прямым ссылкам внутри мода включаются как [зависимости контента](https://docs.unity3d.com/6000.6/Documentation/Manual/content-directories-introduction.html). Для `AssetReference` нужна запись в каталоге.
 
 `dependencies` в манифесте задаёт версии и порядок загрузки; прямые ссылки на приватные ассеты или соседние моды запрещены.
 

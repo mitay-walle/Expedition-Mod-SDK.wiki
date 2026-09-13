@@ -4,6 +4,8 @@
 
 Install Unity, then open the SDK project. At each stage, choose **one of the two alternative methods**.
 
+The `sdk-v1.0.0` archives still use the previous build format. Migration to Content Directories is in progress; updated archives have not been published yet.
+
 <a id="section-1"></a>
 
 | Resource | Link |
@@ -64,7 +66,7 @@ This is an alternative to the project ZIP. Requires **Unity Hub 3.18 or later**.
 | Editor | ProjectSettings/ProjectVersion.txt; **6000.7.0a3** for this release |
 | URP / Addressables | Included Packages/manifest.json and packages-lock.json; do not upgrade independently of the game |
 | Mod API | Expedition.ModApi sources in the SDK |
-| Bundle platform | Windows x64 |
+| Platform | Windows x64 |
 
 <a id="section-6"></a>
 

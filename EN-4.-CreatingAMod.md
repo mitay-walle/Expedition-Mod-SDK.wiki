@@ -70,7 +70,7 @@ Keep domain and localization **Addressable labels**. The mod itself needs no lab
 3. **Build all mods** produces a separate package for each mod.
 4. Click **Open packages**.
 
-The builder creates `mod.json`, a [catalog](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html), a hash and bundles. The SDK's `expedition-mod://` scheme resolves them within the installed folder. See Unity's [content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html).
+The builder creates `mod.json`, a [catalog](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/LoadContentCatalogAsync.html), a hash and a [Content Directory](https://docs.unity3d.com/6000.6/Documentation/Manual/content-directories-introduction.html). The SDK's `expedition-mod://` scheme resolves them within the installed folder. See Unity's [content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/MultiProject.html).
 
 <a id="section-4"></a>
 
@@ -88,4 +88,4 @@ The current Survival Windows path is usually `%USERPROFILE%/AppData/LocalLow/Def
 
 ## Support
 
-Building and loading all four packages, plus registration of three items, a recipe and weather, have been verified. The full gameplay scenario, custom pickup/build prefabs, AI and address replacements remain unfinished.
+All four packages build as Content Directories; SDK Play Mode loads 25 assets. Verification of this format in Survival is not complete. The full gameplay scenario, custom pickup/build prefabs, AI and address replacements remain unfinished.
