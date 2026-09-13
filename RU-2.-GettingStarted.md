@@ -57,8 +57,6 @@
 2. Откройте **Unity Hub > Settings > Templates**. В поле **Templates location** выберите свою папку для шаблонов.
 3. Скопируйте `.tgz` в эту папку. Шаблон **Expedition Mod SDK** появится в **Templates**.
 4. Откройте **Projects > New project**, выберите Editor **6000.7.0a3** и шаблон **Expedition Mod SDK**.
-5. Укажите **Project name** и **Location**, затем нажмите **Create project**.
-6. Дождитесь открытия Editor, загрузки пакетов и компиляции.
 
 ![Unity Hub: Settings > Templates, папка Templates location](images/hub-templates.png)
 

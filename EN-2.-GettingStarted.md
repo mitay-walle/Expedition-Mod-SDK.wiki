@@ -57,8 +57,6 @@ This is an alternative to the project ZIP. Requires **Unity Hub 3.18 or later**.
 2. Open **Unity Hub > Settings > Templates**. Set **Templates location** to a folder of your choice.
 3. Copy the `.tgz` into that directory. **Expedition Mod SDK** will appear in **Templates**.
 4. Open **Projects > New project**, select Editor **6000.7.0a3** and the **Expedition Mod SDK** template.
-5. Set **Project name** and **Location**, then select **Create project**.
-6. Wait for the Editor to open, packages to download and compilation to finish.
 
 ![Unity Hub: Settings > Templates, Templates location folder](images/hub-templates.png)
 
