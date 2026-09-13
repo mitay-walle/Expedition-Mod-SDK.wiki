@@ -86,7 +86,10 @@ Custom persistent prefabs still require game components missing from the SDK, in
 | `FootstepAudioProfile` | Surface footstep sounds | Create > Audio > Footstep Audio Profile |
 | `LayeredAudioClip` | Audio clip assembled from layers | Create > Audio > Layered Audio Clip |
 | `ADSRClipGenerator` | Sound generator with an ADSR envelope | Create > Audio > Generators > ADSR Clip Generator |
-| `InteractActionConfig`, `InteractGatherSourceConfig`, `InteractGatherResultConfig`, `InteractPresentationCatalog` | Interaction action, gathering source/result and presentation | Create > Expedition > Interact > Action / Gather Source / Gather Result / Presentation Catalog |
+| `InteractActionConfig` | Interaction action | Expedition > Interact ><br>Action |
+| `InteractGatherSourceConfig` | Gathering source | Expedition > Interact ><br>Gather Source |
+| `InteractGatherResultConfig` | Gathering result | Expedition > Interact ><br>Gather Result |
+| `InteractPresentationCatalog` | Interaction presentation | Expedition > Interact ><br>Presentation Catalog |
 | `AnalyzerZoneConfig` | Analyzer research-zone parameters | Create > Expedition > Research > Analyzer Zone |
 | `InputPromptCatalog` | Input actions mapped to displayed prompts | Create > Game > UI > Input Prompt Catalog |
 | `DialogueConfig` | Dialogue lines and settings | Duplicate ResearchAndEvents/Content/Dialogue Mineral Research.asset within your package |

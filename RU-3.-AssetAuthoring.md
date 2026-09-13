@@ -86,7 +86,10 @@
 | `FootstepAudioProfile` | Звуки шагов для поверхности | Create > Audio > Footstep Audio Profile |
 | `LayeredAudioClip` | Аудиоклип, составленный из нескольких слоёв | Create > Audio > Layered Audio Clip |
 | `ADSRClipGenerator` | Генератор звука с огибающей ADSR | Create > Audio > Generators > ADSR Clip Generator |
-| `InteractActionConfig`, `InteractGatherSourceConfig`, `InteractGatherResultConfig`, `InteractPresentationCatalog` | Действие взаимодействия, источник и результат добычи, оформление взаимодействия | Create > Expedition > Interact > Action / Gather Source / Gather Result / Presentation Catalog |
+| `InteractActionConfig` | Действие взаимодействия | Expedition > Interact ><br>Action |
+| `InteractGatherSourceConfig` | Источник добычи | Expedition > Interact ><br>Gather Source |
+| `InteractGatherResultConfig` | Результат добычи | Expedition > Interact ><br>Gather Result |
+| `InteractPresentationCatalog` | Оформление взаимодействия | Expedition > Interact ><br>Presentation Catalog |
 | `AnalyzerZoneConfig` | Параметры зоны исследования анализатором | Create > Expedition > Research > Analyzer Zone |
 | `InputPromptCatalog` | Соответствие действий ввода отображаемым подсказкам | Create > Game > UI > Input Prompt Catalog |
 | `DialogueConfig` | Реплики и настройки диалога | Дублировать ResearchAndEvents/Content/Dialogue Mineral Research.asset внутри своего пакета |
