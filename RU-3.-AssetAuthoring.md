@@ -1,6 +1,6 @@
 [English](EN-3.-AssetAuthoring)
 
-# Создание и разметка assets
+# Создание ассетов
 
 Эта инструкция относится к исходному проекту SDK. Готовую папку Builds/Packages устанавливают в игру; исходные `.asset`, `.cs` и `.meta` туда не копируют. Версию Unity берите из ProjectSettings/ProjectVersion.txt.
 
@@ -8,7 +8,7 @@
 
 <a id="section-1"></a>
 
-## Что означает каждая метка
+## ID и метки
 
 | Значение | Где задаётся | Для чего нужно |
 |---|---|---|
@@ -26,7 +26,7 @@
 
 <a id="section-2"></a>
 
-## Создать asset в существующем моде
+## Новый ассет
 
 Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html) · [Inspector](https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html).
 
@@ -45,7 +45,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 <a id="section-3"></a>
 
-## Какие конфигурации создавать и как помечать
+## Типы ассетов
 
 Пути в колонке Create указаны относительно контекстного меню Project **Create**. `Data` — значение content.kind для конфигураций ScriptableObject.
 
@@ -67,7 +67,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 Для последних строк наличие label означает существующий путь загрузки, а не подтверждение всех механик в Player. Не добавляйте произвольным prefab label Persistence.Prefab: необходим контракт PersistentObject и соответствующих компонентов базовой игры.
 
-### Типы без автоматического подключения в текущей интеграции
+### Подключение типов
 
 | Asset | Назначение | Create |
 |---|---|---|
@@ -85,7 +85,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 <a id="section-4"></a>
 
-## Заполнить предмет
+## Предмет
 
 ![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector.png)
 
@@ -109,7 +109,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 <a id="section-5"></a>
 
-## Заполнить рецепт
+## Рецепт
 
 ![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector.png)
 
@@ -134,7 +134,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 <a id="section-7"></a>
 
-## Локализация и зависимости
+## Локализация
 
 Официальные руководства: [String Tables — коллекции, ключи и таблицы локалей](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html), [LocalizedString — ссылка на таблицу и запись](https://docs.unity3d.com/Packages/com.unity.localization@1.5/api/UnityEngine.Localization.LocalizedString.html).
 
@@ -150,7 +150,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 <a id="section-8"></a>
 
-## Создать собственный пакет
+## Новый пакет
 
 Unity описывает сборку контента в отдельном проекте в [Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html). Приведённый ниже manifest и команда Configure Project относятся к Expedition SDK.
 

@@ -1,6 +1,6 @@
 [Русский](RU-3.-AssetAuthoring)
 
-# Creating and labeling assets
+# Asset authoring
 
 This guide covers the SDK source project. Install the built folder from Builds/Packages into the game; do not copy source `.asset`, `.cs` or `.meta` files there. Read the Unity version from ProjectSettings/ProjectVersion.txt.
 
@@ -8,7 +8,7 @@ Links below cover official Addressables 2.11, Localization 1.5 and Unity 6 APIs.
 
 <a id="section-1"></a>
 
-## Identifiers and labels
+## IDs and labels
 
 | Value | Where | Purpose |
 |---|---|---|
@@ -26,7 +26,7 @@ GameObject Tags, Inspector Asset Labels and filenames do not replace **Addressab
 
 <a id="section-2"></a>
 
-## Create an asset in an existing mod
+## New asset
 
 Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html) · [Inspector](https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html).
 
@@ -45,7 +45,7 @@ Configurations use [ScriptableObject](https://docs.unity3d.com/6000.0/Documentat
 
 <a id="section-3"></a>
 
-## Types and labels
+## Asset types
 
 Create paths below are relative to Project's **Create** menu. ScriptableObject configurations use content.kind `Data`.
 
@@ -67,7 +67,7 @@ Create paths below are relative to Project's **Create** menu. ScriptableObject c
 
 These labels identify existing load paths, not proof of all Player mechanics. Do not label arbitrary prefabs Persistence.Prefab: they must satisfy the base game's PersistentObject and component contracts.
 
-### Types without automatic integration
+### Type integration
 
 | Asset | Purpose | Create |
 |---|---|---|
@@ -85,7 +85,7 @@ Include such assets as `Data`/`Mod.Example` for explicit loading and bundle veri
 
 <a id="section-4"></a>
 
-## Configure an item
+## Item
 
 ![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector.png)
 
@@ -109,7 +109,7 @@ Base pickup/sprite references may look empty in a clean SDK because those assets
 
 <a id="section-5"></a>
 
-## Configure a recipe
+## Recipe
 
 ![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector.png)
 
@@ -152,7 +152,7 @@ Create **Expedition > Recipes > Item Recipe** in the same mod as its result and 
 
 <a id="section-7"></a>
 
-## Localization and dependencies
+## Localization
 
 Official guides: [String Tables](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html), [LocalizedString](https://docs.unity3d.com/Packages/com.unity.localization@1.5/api/UnityEngine.Localization.LocalizedString.html).
 
@@ -171,7 +171,7 @@ Official guides: [String Tables](https://docs.unity3d.com/Packages/com.unity.loc
 
 <a id="section-8"></a>
 
-## Create your own package
+## New package
 
 See Unity's [Load content from multiple projects](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html). This manifest and Configure Project are Expedition-specific.
 
