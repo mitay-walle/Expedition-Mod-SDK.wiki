@@ -53,13 +53,11 @@ Output: `Builds/Packages/<modId>-<version>/mod.json` and a platform subfolder co
 
 ## Installation
 
-| Step | Action |
-|---|---|
-| 1 | Close the game. The mod set is fixed at startup; hot switching is unsupported. |
-| 2 | Locate the game's `Application.persistentDataPath/Mods`. For the current Survival_2024 Windows project, this is usually `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Survival_2024/Mods`, depending on Company/Product settings. |
-| 3 | Select this folder in Mod Workspace and click **Install selected**, or manually copy the entire `<modId>-<version>` folder from Builds/Packages. |
-| 4 | Install dependencies first. Do not keep two versions of one modId installed together. To update, close the game, remove only the old package folder and install the new one. |
-| 5 | Restart the game. Verify catalog loading and actual gameplay use. Successful copying does not prove the gameplay scenario. |
+1. Close the game. The mod set is fixed at startup; hot switching is unsupported.
+2. Locate the game's `Application.persistentDataPath/Mods`. For the current Survival_2024 Windows project, this is usually `%USERPROFILE%/AppData/LocalLow/DefaultCompany/Survival_2024/Mods`, depending on Company/Product settings.
+3. Select this folder in Mod Workspace and click **Install selected**, or manually copy the entire `<modId>-<version>` folder from Builds/Packages.
+4. Install dependencies first. Do not keep two versions of one modId installed together. To update, close the game, remove only the old package folder and install the new one.
+5. Restart the game. Verify catalog loading and actual gameplay use. Successful copying does not prove the gameplay scenario.
 
 The installer does not overwrite a different installed version. Reinstalling identical content changes nothing. It checks versions, dependencies, conflicts, catalog/hash/bundles and verifies the copied bytes. Compatibility is checked against the current SDK contract and game version 0.1.0; it does not automatically detect the version of an arbitrary executable.
 

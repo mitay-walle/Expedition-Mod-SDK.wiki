@@ -45,16 +45,14 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 Configurations use [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html); Create entries use [CreateAssetMenu](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CreateAssetMenuAttribute.html). Types already exist in the SDK; no new C# script is needed to create an instance.
 
-| Step | Action |
-|---|---|
-| 1 | Open `Assets/Mods/<Name>/Content` in Project. Start with Production. |
-| 2 | Use the **Create** menu below, or Duplicate an example **within the same mod**. Unity assigns a new GUID and preserves authored values. |
-| 3 | Assign a new gameplay ID and fill in fields. Renaming a copied file does not change Item Id/Recipe Id. |
-| 4 | Open **Window > Asset Management > Addressables > Groups**. Drag the asset into `Mod_<modId>`. Do not make the whole Content folder Addressable. |
-| 5 | Set Address and exact labels. Configure Project expects `<modId>/<path relative to Content>`, with extension and `/`, e.g. `myteam.survey/mineral.asset`. Localization tables restored by the builder require the same format. |
-| 6 | Add one `content` manifest entry per explicit Addressable group entry, and vice versa. |
-| 7 | In **Expedition > Mod SDK > Mod Workspace**, select the mod, **Validate**, then **Build selected**. Run **Expedition > Mod SDK > Verify Built Bundles** afterwards. |
-| 8 | Install and verify registration by the game owner, then actual use. Validate checks manifest/group structure, not every label, domain field or gameplay effect. |
+1. Open `Assets/Mods/<Name>/Content` in Project. Start with Production.
+2. Use the **Create** menu below, or Duplicate an example **within the same mod**. Unity assigns a new GUID and preserves authored values.
+3. Assign a new gameplay ID and fill in fields. Renaming a copied file does not change Item Id/Recipe Id.
+4. Open **Window > Asset Management > Addressables > Groups**. Drag the asset into `Mod_<modId>`. Do not make the whole Content folder Addressable.
+5. Set Address and exact labels. Configure Project expects `<modId>/<path relative to Content>`, with extension and `/`, e.g. `myteam.survey/mineral.asset`. Localization tables restored by the builder require the same format.
+6. Add one `content` manifest entry per explicit Addressable group entry, and vice versa.
+7. In **Expedition > Mod SDK > Mod Workspace**, select the mod, **Validate**, then **Build selected**. Run **Expedition > Mod SDK > Verify Built Bundles** afterwards.
+8. Install and verify registration by the game owner, then actual use. Validate checks manifest/group structure, not every label, domain field or gameplay effect.
 
 `Create Test Mods` generates supplied examples. It does not register every new user asset or repair arbitrary configurations.
 
@@ -173,13 +171,11 @@ Create **Expedition > Recipes > Item Recipe** in the same mod as its result and 
 
 Official guides: [String Tables](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html), [LocalizedString](https://docs.unity3d.com/Packages/com.unity.localization@1.5/api/UnityEngine.Localization.LocalizedString.html).
 
-| Step | Action |
-|---|---|
-| 1 | Window > Asset Management > Localization Tables: create a uniquely named String Table Collection using existing ru/en locales |
-| 2 | Save under Content/Localization; add keys and both translations; select table/key in Localized String, not display text |
-| 3 | Add RU table, EN table and Shared Table Data to the mod group and manifest as Data, each with its own Address; do not bundle editor-only StringTableCollection.asset |
-| 4 | Preserve Localization labels. Do not replace them with Catalog.Item. Build preparation returns declared tables from generated Unity groups to the owning mod |
-| 5 | Verify both languages in the game UI; loading a table alone does not prove all LocalizedString references work |
+1. Window > Asset Management > Localization Tables: create a uniquely named String Table Collection using existing ru/en locales
+2. Save under Content/Localization; add keys and both translations; select table/key in Localized String, not display text
+3. Add RU table, EN table and Shared Table Data to the mod group and manifest as Data, each with its own Address; do not bundle editor-only StringTableCollection.asset
+4. Preserve Localization labels. Do not replace them with Catalog.Item. Build preparation returns declared tables from generated Unity groups to the owning mod
+5. Verify both languages in the game UI; loading a table alone does not prove all LocalizedString references work
 
 | Reference | Rule |
 |---|---|
@@ -218,14 +214,12 @@ Create `Assets/Mods/Survey/Content`, add your own `readme.txt`, and place this `
 }
 ```
 
-| Step | Action |
-|---|---|
-| Configure | Expedition > Mod SDK > Configure Project creates Mod_myteam.survey and the file entry for the existing manifest |
-| Label | Assign domain labels manually; Configure Project does not create user assets or assign all labels. TextAsset needs no domain label for explicit loading |
-| Build | Select the new mod in Mod Workspace and build |
-| Extend | Update manifest content and group entries together |
-| kind | Data, Prefab, Texture, Material, Audio |
-| mode | Additive: empty targetId. Replacement: declared slot and implemented game owner required; examples have no such slots |
+1. Expedition > Mod SDK > Configure Project creates Mod_myteam.survey and the file entry for the existing manifest
+2. Assign domain labels manually; Configure Project does not create user assets or assign all labels. TextAsset needs no domain label for explicit loading
+3. Select the new mod in Mod Workspace and build
+4. Update manifest content and group entries together
+5. Data, Prefab, Texture, Material, Audio
+6. Additive: empty targetId. Replacement: declared slot and implemented game owner required; examples have no such slots
 
 <a id="section-9"></a>
 

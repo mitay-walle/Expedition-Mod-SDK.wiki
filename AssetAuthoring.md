@@ -45,16 +45,14 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 Механизм конфигураций описан в [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html); пункты меню Create задаются атрибутом [CreateAssetMenu](https://docs.unity3d.com/6000.0/Documentation/ScriptReference/CreateAssetMenuAttribute.html). В SDK уже есть нужные типы, поэтому для создания их экземпляров новый C#-скрипт не требуется.
 
-| Шаг | Действие |
-|---|---|
-| 1 | В Project откройте `Assets/Mods/<Name>/Content`. Для первого опыта используйте Production. |
-| 2 | Создайте конфигурацию через контекстное меню **Create** из таблицы ниже. Либо продублируйте подходящий пример **внутри того же мода** через Duplicate: Unity выдаст новый GUID и сохранит авторские значения. |
-| 3 | Задайте новый игровой ID и заполните поля конфигурации. Простое переименование файла не меняет Item Id/Recipe Id. У копии обязательно замените этот ID. |
-| 4 | Откройте **Window > Asset Management > Addressables > Groups**. Перетащите asset в `Mod_<modId>`. Не делайте Addressable всю папку Content. |
-| 5 | Назначьте Address и точные labels из таблицы. Для стандартного Configure Project используйте адрес `<modId>/<путь относительно Content>`, с расширением и `/`: `myteam.survey/mineral.asset`. Такой же формат обязателен для таблиц локализации, которые сборщик возвращает в группу мода. |
-| 6 | Добавьте запись в массив `content` своего mod.json. У каждой явно Addressable-записи группы должна быть ровно одна запись manifest, и наоборот. |
-| 7 | В **Expedition > Mod SDK > Mod Workspace** выберите мод, нажмите **Проверить**, затем **Собрать мод**. После сборки выполните **Expedition > Mod SDK > Verify Built Bundles**. |
-| 8 | Установите пакет и проверьте регистрацию у игрового владельца, затем применение в игре. Validate проверяет структуру manifest/группы, но не доказывает правильность каждого label, заполнение всех доменных полей или игровой эффект. |
+1. В Project откройте `Assets/Mods/<Name>/Content`. Для первого опыта используйте Production.
+2. Создайте конфигурацию через контекстное меню **Create** из таблицы ниже. Либо продублируйте подходящий пример **внутри того же мода** через Duplicate: Unity выдаст новый GUID и сохранит авторские значения.
+3. Задайте новый игровой ID и заполните поля конфигурации. Простое переименование файла не меняет Item Id/Recipe Id. У копии обязательно замените этот ID.
+4. Откройте **Window > Asset Management > Addressables > Groups**. Перетащите asset в `Mod_<modId>`. Не делайте Addressable всю папку Content.
+5. Назначьте Address и точные labels из таблицы. Для стандартного Configure Project используйте адрес `<modId>/<путь относительно Content>`, с расширением и `/`: `myteam.survey/mineral.asset`. Такой же формат обязателен для таблиц локализации, которые сборщик возвращает в группу мода.
+6. Добавьте запись в массив `content` своего mod.json. У каждой явно Addressable-записи группы должна быть ровно одна запись manifest, и наоборот.
+7. В **Expedition > Mod SDK > Mod Workspace** выберите мод, нажмите **Проверить**, затем **Собрать мод**. После сборки выполните **Expedition > Mod SDK > Verify Built Bundles**.
+8. Установите пакет и проверьте регистрацию у игрового владельца, затем применение в игре. Validate проверяет структуру manifest/группы, но не доказывает правильность каждого label, заполнение всех доменных полей или игровой эффект.
 
 `Create Test Mods` — инструмент создания поставляемых примеров. Он не регистрирует автоматически каждый новый пользовательский asset и не исправляет произвольную авторскую конфигурацию.
 
@@ -153,13 +151,11 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 Официальные руководства: [String Tables — коллекции, ключи и таблицы локалей](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html), [LocalizedString — ссылка на таблицу и запись](https://docs.unity3d.com/Packages/com.unity.localization@1.5/api/UnityEngine.Localization.LocalizedString.html).
 
-| Шаг | Действие |
-|---|---|
-| 1 | Откройте **Window > Asset Management > Localization Tables**. Создайте String Table Collection с уникальным именем для своего мода; используйте имеющиеся локали ru и en. |
-| 2 | Сохраните коллекцию и таблицы в `Content/Localization` своего пакета. Добавьте ключи и оба перевода. В Localized String выбирайте таблицу и ключ, не вставляйте отображаемый текст вместо ссылки. |
-| 3 | В группу мода включите RU-таблицу, EN-таблицу и Shared Table Data. Каждую внесите в content manifest как Data с собственным Address. Сам редакторский StringTableCollection.asset в bundle не включайте. |
-| 4 | Сохраните автоматически назначенные Localization labels. Не переименовывайте их в Catalog.Item и не удаляйте при переносе таблиц в группу мода. Подготовка перед сборкой возвращает объявленные таблицы из автоматически созданных Unity групп к владельцу-моду. |
-| 5 | Проверьте отображение через текущий игровой UI на обоих языках. Загрузка StringTable из bundle сама по себе не доказывает работу всех LocalizedString. |
+1. Откройте **Window > Asset Management > Localization Tables**. Создайте String Table Collection с уникальным именем для своего мода; используйте имеющиеся локали ru и en.
+2. Сохраните коллекцию и таблицы в `Content/Localization` своего пакета. Добавьте ключи и оба перевода. В Localized String выбирайте таблицу и ключ, не вставляйте отображаемый текст вместо ссылки.
+3. В группу мода включите RU-таблицу, EN-таблицу и Shared Table Data. Каждую внесите в content manifest как Data с собственным Address. Сам редакторский StringTableCollection.asset в bundle не включайте.
+4. Сохраните автоматически назначенные Localization labels. Не переименовывайте их в Catalog.Item и не удаляйте при переносе таблиц в группу мода. Подготовка перед сборкой возвращает объявленные таблицы из автоматически созданных Unity групп к владельцу-моду.
+5. Проверьте отображение через текущий игровой UI на обоих языках. Загрузка StringTable из bundle сама по себе не доказывает работу всех LocalizedString.
 
 Обычная прямая ссылка на материал, AudioClip или VolumeProfile внутри того же мода включит dependency в bundle; правила включения и дублирования описаны в [Asset dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). Такую зависимость не обязательно объявлять отдельной Addressable-записью. AssetReference, напротив, должен разрешаться через каталог: свой целевой asset добавьте явно, для базового используйте только разрешённую ссылку. Не включайте VolumeProfile примера отдельным Addressable: его sub-assets могут дать несколько Object locations на одном ключе и нарушить проверку «один address — один asset».
 

@@ -30,12 +30,10 @@
 
 ## Install Unity
 
-| Step | Action | Check |
-|---|---|---|
-| 1 | Install Hub, sign in with Unity ID and activate an appropriate license | Hub can open projects |
-| 2 | Click **Install** on the required version's page and allow Hub to open | **6000.7.0a3** appears in Installs |
-| 3 | Install support for the **Windows x64** target | Windows mod builds are available |
-| 4 | For a separately installed Editor: **Installs > Locate** | Hub recognizes the installation |
+1. Install Hub, sign in with Unity ID and activate an appropriate license — **Check:** Hub can open projects
+2. Click **Install** on the required version's page and allow Hub to open — **Check:** **6000.7.0a3** appears in Installs
+3. Install support for the **Windows x64** target — **Check:** Windows mod builds are available
+4. For a separately installed Editor: **Installs > Locate** — **Check:** Hub recognizes the installation
 
 [Unity: manage Editor installations](https://docs.unity.com/en-us/hub/install-editors). Use the project's version, not Latest Alpha.
 
@@ -43,14 +41,12 @@
 
 ## Open the project ZIP
 
-| Step | Action | Check |
-|---|---|---|
-| 1 | Extract the entire **SDK project ZIP** into a new folder, e.g. `D:/UnityProjects/MyModSDK` | Assets, Packages and ProjectSettings are at the root |
-| 2 | In Hub: **Projects > Add > Add project from disk** → select that folder | Project appears in the list |
-| 3 | Select Editor **6000.7.0a3** and open | Import starts |
-| 4 | Wait for package downloads and compilation | Console has no compilation errors |
-| 5 | **Tutorials > Show Tutorials Window > Expedition Mod SDK** | Choose **Русский / English** |
-| 6 | **Expedition > Mod SDK > Mod Workspace** | Four sample mods are available |
+1. Extract the entire **SDK project ZIP** into a new folder, e.g. `D:/UnityProjects/MyModSDK` — **Check:** Assets, Packages and ProjectSettings are at the root
+2. In Hub: **Projects > Add > Add project from disk** → select that folder — **Check:** Project appears in the list
+3. Select Editor **6000.7.0a3** and open — **Check:** Import starts
+4. Wait for package downloads and compilation — **Check:** Console has no compilation errors
+5. **Tutorials > Show Tutorials Window > Expedition Mod SDK** — **Check:** Choose **Русский / English**
+6. **Expedition > Mod SDK > Mod Workspace** — **Check:** Four sample mods are available
 
 [Unity: Projects window and project management](https://docs.unity.com/en-us/hub/projects).
 
@@ -61,11 +57,9 @@
 <details>
 <summary><strong>Extract the native template</strong></summary>
 
-| Step | Action |
-|---|---|
-| 1 | Extract `.tgz`, then the nested `.tar` if your archive application shows it separately. |
-| 2 | Copy the contents of `package/ProjectData~` into a new project folder. |
-| 3 | Add it to Hub and explicitly select the Editor version from `unity` in `package/package.json`. |
+1. Extract `.tgz`, then the nested `.tar` if your archive application shows it separately.
+2. Copy the contents of `package/ProjectData~` into a new project folder.
+3. Add it to Hub and explicitly select the Editor version from `unity` in `package/package.json`.
 
 The native packer omits ProjectVersion.txt. The ZIP above contains the same project plus the original ProjectVersion.txt for version detection in Hub.
 
