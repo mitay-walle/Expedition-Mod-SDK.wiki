@@ -10,15 +10,27 @@ Links below cover official Addressables 2.11, Localization 1.5 and Unity 6 APIs.
 
 ## IDs and labels
 
-| Value | Where | Purpose |
-|---|---|---|
-| modId | mod.json | Unique package name, e.g. `myteam.survey` |
-| Gameplay ID | Inspector: Item Id, Recipe Id, Milestone Id or Id | Identity used by game owners and saves |
-| Address | Addressables Groups | Asset load key |
-| content.id | Manifest content entry | Unique package entry; does not assign a gameplay ID automatically |
-| content.address | Same entry | Must exactly match the group's Address |
-| [Label](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Addressables Groups | Selects the game catalog that registers the asset |
-| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Addressables Groups | Selects the build package; does not register content in the game |
+**Manifest `mod.json`**
+
+| Field | Purpose |
+|---|---|
+| modId | Unique package name, e.g. `myteam.survey` |
+| content.id | Unique package entry; does not assign a gameplay ID automatically |
+| content.address | Must exactly match the group's Address |
+
+**Configuration in Inspector**
+
+| Field | Purpose |
+|---|---|
+| `Item Id`, `Recipe Id`, `Milestone Id` or `Id` | Identity used by game owners and saves |
+
+**Addressables Groups**
+
+| Field | Purpose |
+|---|---|
+| Address | Asset load key |
+| [Label](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Selects the game catalog that registers the asset |
+| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Selects the build package; does not register content in the game |
 
 Example: Mineral.asset uses Item Id `myteam.survey/item/mineral`, Address/content.address `myteam.survey/mineral.asset`, label `Catalog.Item`, group `Mod_myteam.survey`. content.id may equal Address. Prefix IDs and Addresses with `<modId>/`; case matters. Keep published gameplay IDs and persistent prefab addresses stable.
 

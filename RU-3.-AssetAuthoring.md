@@ -10,15 +10,27 @@
 
 ## ID и метки
 
-| Значение | Где задаётся | Для чего нужно |
-|---|---|---|
-| modId | mod.json | Уникальное имя пакета, например `myteam.survey` |
-| Игровой ID | Inspector конфигурации: Item Id, Recipe Id, Milestone Id или Id | Идентичность предмета/рецепта/вехи/погоды для игровых владельцев и сохранений |
-| Address | Addressables Groups | Ключ загрузки конкретного asset из каталога |
-| content.id | Запись content в mod.json | Уникальная запись контента пакета; это не автоматическая установка игрового ID в конфигурации |
-| content.address | Та же запись manifest | Должен точно совпадать с Address в группе |
-| [Label](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Addressables Groups | Определяет, какой игровой каталог должен зарегистрировать asset |
-| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Addressables Groups | Определяет пакет при сборке; сама по себе не регистрирует asset в игре |
+**Манифест `mod.json`**
+
+| Поле | Назначение |
+|---|---|
+| modId | Уникальное имя пакета, например `myteam.survey` |
+| content.id | Уникальная запись контента пакета; это не автоматическая установка игрового ID в конфигурации |
+| content.address | Должен точно совпадать с Address в группе |
+
+**Конфигурация в Inspector**
+
+| Поле | Назначение |
+|---|---|
+| `Item Id`, `Recipe Id`, `Milestone Id` или `Id` | Идентичность предмета/рецепта/вехи/погоды для игровых владельцев и сохранений |
+
+**Addressables Groups**
+
+| Поле | Назначение |
+|---|---|
+| Address | Ключ загрузки конкретного asset из каталога |
+| [Label](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Определяет, какой игровой каталог должен зарегистрировать asset |
+| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Определяет пакет при сборке; сама по себе не регистрирует asset в игре |
 
 Пример: у Mineral.asset игровой Item Id — `myteam.survey/item/mineral`, Address и content.address — `myteam.survey/mineral.asset`, label — `Catalog.Item`, группа — `Mod_myteam.survey`. content.id можно сделать равным Address. Все ID и Address пакета начинайте с `<modId>/`; регистр символов важен. Не меняйте опубликованные игровые ID и адреса persistent prefab.
 
