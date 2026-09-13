@@ -125,7 +125,7 @@ Duplicate Production/Content/Mineral.asset in the same folder. Change Item Id, N
 | Inspector field | Value |
 |---|---|
 | Item Id | New stable ID, e.g. `sample.production/item/copper` |
-| Name / Description | Localized String: your table and key, with RU/EN translations |
+| Name / Description | [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring): your table and key, with RU/EN translations |
 | Category | Nonempty supported category; examples use `Resources` |
 | Pickup | Compatible persistent pickup; allowed base IronMineral reference in [Creating a mod](EN-4.-CreatingAMod) |
 | [Sprite Import Settings](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html) | [AssetReferenceSprite / AssetReference](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html). Own PNG: Texture Type = Sprite (2D and UI), Sprite Mode = Single, Apply; add to group/manifest as Texture |
@@ -184,7 +184,7 @@ Create **Expedition > Recipes > Item Recipe** in the same mod as its result and 
 
 ## Localization
 
-Official guides: [String Tables](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html), [LocalizedString](https://docs.unity3d.com/Packages/com.unity.localization@1.5/api/UnityEngine.Localization.LocalizedString.html).
+Unity Localization Package Manual: [create a table and enter translations](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection), [select a table and key in the Inspector](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring), [String Tables](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html).
 
 1. Window > Asset Management > Localization Tables: create a uniquely named String Table Collection using existing ru/en locales
 2. Save under Content/Localization; add keys and both translations; select table/key in Localized String, not display text

@@ -125,7 +125,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 | Поле Inspector | Что задавать |
 |---|---|
 | Item Id | Новый стабильный ID, например `sample.production/item/copper` |
-| Name / Description | Localized String: собственная String Table и ключ с переводами RU/EN |
+| Name / Description | [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring): собственная String Table и ключ с переводами RU/EN |
 | Category | Непустая поддерживаемая категория; в примерах `Resources` |
 | Pickup | Совместимый persistent pickup. Для текущих примеров разрешена внешняя ссылка на базовый IronMineral, указанная в CreatingAMod.md |
 | [Sprite Import Settings](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html) | Игровая иконка через [AssetReferenceSprite / AssetReference](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html); Для собственной PNG выберите Texture Type = Sprite (2D and UI), Sprite Mode = Single, Apply; добавьте её в группу/manifest как Texture |
@@ -166,7 +166,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 ## Локализация
 
-Официальные руководства: [String Tables — коллекции, ключи и таблицы локалей](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html), [LocalizedString — ссылка на таблицу и запись](https://docs.unity3d.com/Packages/com.unity.localization@1.5/api/UnityEngine.Localization.LocalizedString.html).
+Unity Localization Package Manual: [создание таблицы и заполнение переводов](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection), [выбор таблицы и ключа в Inspector](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring), [String Tables](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html).
 
 1. Откройте **Window > Asset Management > Localization Tables**. Создайте String Table Collection с уникальным именем для своего мода; используйте имеющиеся локали ru и en.
 2. Сохраните коллекцию и таблицы в `Content/Localization` своего пакета. Добавьте ключи и оба перевода. В Localized String выбирайте таблицу и ключ, не вставляйте отображаемый текст вместо ссылки.
