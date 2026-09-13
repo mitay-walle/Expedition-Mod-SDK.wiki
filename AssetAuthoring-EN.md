@@ -1,8 +1,4 @@
-[Русский](AssetAuthoring) · [English](AssetAuthoring-EN)
-
-[Download and open SDK](GettingStarted-EN) | [Asset authoring](AssetAuthoring-EN) | [Build and install](CreatingAMod-EN) | [Architecture](Architecture-EN) | [Unity Manual and references](References-EN)
-
----
+[← Contents](Home-EN) · [Русский](AssetAuthoring)
 
 # Creating and labeling assets
 
@@ -244,4 +240,4 @@ See [Creating and installing a mod](CreatingAMod-EN) for build/install, save com
 
 | ← Previous | Contents | Next → |
 |---|---|---|
-| [Download and open SDK](GettingStarted-EN) | [Home](Home) | [Build and install](CreatingAMod-EN) |
+| [Download and open SDK](GettingStarted-EN) | [Contents](Home-EN) | [Build and install](CreatingAMod-EN) |

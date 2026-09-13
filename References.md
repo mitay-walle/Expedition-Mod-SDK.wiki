@@ -1,8 +1,4 @@
-[Русский](References) · [English](References-EN)
-
-[Скачать и открыть SDK](GettingStarted) | [Создание ассетов](AssetAuthoring) | [Сборка и установка](CreatingAMod) | [Архитектура](Architecture) | [Unity Manual и источники](References)
-
----
+[← Оглавление](Home-RU) · [English](References-EN)
 
 # Источники
 
@@ -46,4 +42,4 @@
 
 | ← Назад | Оглавление | Далее → |
 |---|---|---|
-| [Архитектура](Architecture) | [Home](Home) | [Home](Home) |
+| [Архитектура](Architecture) | [Оглавление](Home-RU) | [Оглавление](Home-RU) |

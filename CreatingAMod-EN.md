@@ -1,8 +1,4 @@
-[Русский](CreatingAMod) · [English](CreatingAMod-EN)
-
-[Download and open SDK](GettingStarted-EN) | [Asset authoring](AssetAuthoring-EN) | [Build and install](CreatingAMod-EN) | [Architecture](Architecture-EN) | [Unity Manual and references](References-EN)
-
----
+[← Contents](Home-EN) · [Русский](CreatingAMod)
 
 # Creating, building and installing a mod
 
@@ -85,4 +81,4 @@ Helper MonoScripts/built-in bundles receive a distinct modId prefix so that pack
 
 | ← Previous | Contents | Next → |
 |---|---|---|
-| [Asset authoring](AssetAuthoring-EN) | [Home](Home) | [Architecture](Architecture-EN) |
+| [Asset authoring](AssetAuthoring-EN) | [Contents](Home-EN) | [Architecture](Architecture-EN) |

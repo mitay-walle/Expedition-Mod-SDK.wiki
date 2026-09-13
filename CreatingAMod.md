@@ -1,8 +1,4 @@
-[Русский](CreatingAMod) · [English](CreatingAMod-EN)
-
-[Скачать и открыть SDK](GettingStarted) | [Создание ассетов](AssetAuthoring) | [Сборка и установка](CreatingAMod) | [Архитектура](Architecture) | [Unity Manual и источники](References)
-
----
+[← Оглавление](Home-RU) · [English](CreatingAMod-EN)
 
 # Создание, сборка и установка мода
 
@@ -85,4 +81,4 @@ Runtime labels сохраняются в каталоге. Доменные вл
 
 | ← Назад | Оглавление | Далее → |
 |---|---|---|
-| [Создание ассетов](AssetAuthoring) | [Home](Home) | [Архитектура](Architecture) |
+| [Создание ассетов](AssetAuthoring) | [Оглавление](Home-RU) | [Архитектура](Architecture) |

@@ -1,8 +1,4 @@
-[Русский](Architecture) · [English](Architecture-EN)
-
-[Скачать и открыть SDK](GettingStarted) | [Создание ассетов](AssetAuthoring) | [Сборка и установка](CreatingAMod) | [Архитектура](Architecture) | [Unity Manual и источники](References)
-
----
+[← Оглавление](Home-RU) · [English](Architecture-EN)
 
 # Архитектура
 
@@ -28,4 +24,4 @@ TutorialContainer, Tutorial, TutorialPage, paragraphs и criteria создают
 
 | ← Назад | Оглавление | Далее → |
 |---|---|---|
-| [Сборка и установка](CreatingAMod) | [Home](Home) | [Unity Manual и источники](References) |
+| [Сборка и установка](CreatingAMod) | [Оглавление](Home-RU) | [Unity Manual и источники](References) |

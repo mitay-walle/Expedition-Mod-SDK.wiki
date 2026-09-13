@@ -1,8 +1,4 @@
-[Русский](GettingStarted) · [English](GettingStarted-EN)
-
-[Download and open SDK](GettingStarted-EN) | [Asset authoring](AssetAuthoring-EN) | [Build and install](CreatingAMod-EN) | [Architecture](Architecture-EN) | [Unity Manual and references](References-EN)
-
----
+[← Contents](Home-EN) · [Русский](GettingStarted)
 
 # Download and open the SDK
 
@@ -94,4 +90,4 @@ Outlined: **Mod**, **Validate / Build**, **game Mods folder**, **Install selecte
 
 | ← Previous | Contents | Next → |
 |---|---|---|
-| [Home](Home) | [Home](Home) | [Asset authoring](AssetAuthoring-EN) |
+| [Contents](Home-EN) | [Contents](Home-EN) | [Asset authoring](AssetAuthoring-EN) |

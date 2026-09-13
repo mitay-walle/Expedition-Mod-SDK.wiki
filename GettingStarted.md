@@ -1,8 +1,4 @@
-[Русский](GettingStarted) · [English](GettingStarted-EN)
-
-[Скачать и открыть SDK](GettingStarted) | [Создание ассетов](AssetAuthoring) | [Сборка и установка](CreatingAMod) | [Архитектура](Architecture) | [Unity Manual и источники](References)
-
----
+[← Оглавление](Home-RU) · [English](GettingStarted-EN)
 
 # Скачать и открыть SDK
 
@@ -94,4 +90,4 @@
 
 | ← Назад | Оглавление | Далее → |
 |---|---|---|
-| [Home](Home) | [Home](Home) | [Создание ассетов](AssetAuthoring) |
+| [Оглавление](Home-RU) | [Оглавление](Home-RU) | [Создание ассетов](AssetAuthoring) |

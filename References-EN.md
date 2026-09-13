@@ -1,8 +1,4 @@
-[Русский](References) · [English](References-EN)
-
-[Download and open SDK](GettingStarted-EN) | [Asset authoring](AssetAuthoring-EN) | [Build and install](CreatingAMod-EN) | [Architecture](Architecture-EN) | [Unity Manual and references](References-EN)
-
----
+[← Contents](Home-EN) · [Русский](References)
 
 # References
 
@@ -46,4 +42,4 @@ Project decisions and limitations are recorded in [Architecture](Architecture-EN
 
 | ← Previous | Contents | Next → |
 |---|---|---|
-| [Architecture](Architecture-EN) | [Home](Home) | [Home](Home) |
+| [Architecture](Architecture-EN) | [Contents](Home-EN) | [Contents](Home-EN) |

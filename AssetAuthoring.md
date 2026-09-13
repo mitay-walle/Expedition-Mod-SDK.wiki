@@ -1,8 +1,4 @@
-[Русский](AssetAuthoring) · [English](AssetAuthoring-EN)
-
-[Скачать и открыть SDK](GettingStarted) | [Создание ассетов](AssetAuthoring) | [Сборка и установка](CreatingAMod) | [Архитектура](Architecture) | [Unity Manual и источники](References)
-
----
+[← Оглавление](Home-RU) · [English](AssetAuthoring-EN)
 
 # Создание и разметка assets
 
@@ -216,4 +212,4 @@ Unity описывает сборку контента в отдельном п�
 
 | ← Назад | Оглавление | Далее → |
 |---|---|---|
-| [Скачать и открыть SDK](GettingStarted) | [Home](Home) | [Сборка и установка](CreatingAMod) |
+| [Скачать и открыть SDK](GettingStarted) | [Оглавление](Home-RU) | [Сборка и установка](CreatingAMod) |

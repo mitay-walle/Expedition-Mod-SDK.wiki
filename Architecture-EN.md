@@ -1,8 +1,4 @@
-[Русский](Architecture) · [English](Architecture-EN)
-
-[Download and open SDK](GettingStarted-EN) | [Asset authoring](AssetAuthoring-EN) | [Build and install](CreatingAMod-EN) | [Architecture](Architecture-EN) | [Unity Manual and references](References-EN)
-
----
+[← Contents](Home-EN) · [Русский](Architecture)
 
 # Architecture
 
@@ -28,4 +24,4 @@ TutorialContainer, Tutorial, TutorialPage, paragraphs and criteria are authored 
 
 | ← Previous | Contents | Next → |
 |---|---|---|
-| [Build and install](CreatingAMod-EN) | [Home](Home) | [Unity Manual and references](References-EN) |
+| [Build and install](CreatingAMod-EN) | [Contents](Home-EN) | [Unity Manual and references](References-EN) |
