@@ -2,4 +2,10 @@
 
 [Русский](RU-1.-Home)
 
-Start with [Download and open SDK](EN-2.-GettingStarted). Use **Pages** on the right to navigate between pages and their sections.
+## Guides
+
+1. [Download and open the SDK](EN-2.-GettingStarted)
+2. [Creating and labeling assets](EN-3.-AssetAuthoring)
+3. [Build and install a mod](EN-4.-CreatingAMod)
+4. [Architecture](EN-5.-Architecture)
+5. [Unity Manual and references](EN-6.-References)

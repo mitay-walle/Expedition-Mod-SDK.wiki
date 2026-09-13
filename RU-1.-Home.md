@@ -2,4 +2,10 @@
 
 [English](EN-1.-Home)
 
-Начните со страницы [Скачать и открыть SDK](RU-2.-GettingStarted). Остальные страницы и их разделы доступны в меню **Pages** справа.
+## Разделы
+
+1. [Скачать и открыть SDK](RU-2.-GettingStarted)
+2. [Создание ассетов](RU-3.-AssetAuthoring)
+3. [Сборка и установка мода](RU-4.-CreatingAMod)
+4. [Архитектура](RU-5.-Architecture)
+5. [Unity Manual и источники](RU-6.-References)
