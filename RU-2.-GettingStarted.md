@@ -6,8 +6,6 @@
 
 <a id="section-1"></a>
 
-## Скачать
-
 | Что | Ссылка |
 | --- | --- |
 | Unity Hub | [Скачать с сайта Unity](https://unity.com/download) |

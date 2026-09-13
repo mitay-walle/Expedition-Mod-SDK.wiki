@@ -6,8 +6,6 @@ Install Unity, then open the SDK project. At each stage, choose **one of the two
 
 <a id="section-1"></a>
 
-## Downloads
-
 | Download | Link |
 | --- | --- |
 | Unity Hub | [Download from Unity](https://unity.com/download) |
