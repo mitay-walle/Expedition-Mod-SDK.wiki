@@ -61,21 +61,39 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 Пути в колонке Create указаны относительно контекстного меню Project **Create**. `Data` — значение content.kind для конфигураций ScriptableObject.
 
-| Asset | Назначение | Create | Addressables labels |
-|---|---|---|---|
-| ItemConfig: ресурс/расходник/предмет | Параметры ресурса, расходника или экипируемого предмета | Expedition > Items > Item Config | `Catalog.Item` |
-| ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
-| Рецепт, известный с начала игры | Рецепт, открытый с начала игры | То же меню рецепта | `Catalog.Recipe` и `Catalog.Recipe.Initial` |
-| MilestoneConfig | Условия достижения вехи прогрессии | Game > Progression > Milestone | `Catalog.Milestone` |
-| MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
-| RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
-| ResearchRecipeConfig | Рецепт исследовательского процесса | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
-| ResearchSampleConfig | Исследование предмета-образца и связанная веха | Expedition > Research > Sample | `Catalog.Research.Sample` |
-| ResearchSurveyConfig | Параметры исследовательского обследования | Expedition > Research > Survey | `Catalog.Research.Sample` |
-| WeatherDefinition | Длительность, частота и оформление погодного эпизода | Game > Environment > Weather | `Catalog.Weather` |
-| PelengCatalog | Данные каталога пеленгатора | Expedition > Peleng > Catalog | `Catalog.Peleng` |
-| BuildRecipeConfig | Ресурсы и объект для строительства | Game > Building > Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |
-| [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений | Создание prefab из поддерживаемых игровых компонентов | `Persistence.Prefab` |
+| Категория | Тип | Назначение |
+|---|---|---|
+| Предметы | ItemConfig | Параметры ресурса, расходника или экипируемого предмета |
+| Производство | ItemRecipeConfig | Ингредиенты, результат и время изготовления предмета |
+| Производство | Рецепт, известный с начала игры | Рецепт, открытый с начала игры |
+| Прогрессия | MilestoneConfig | Условия достижения вехи прогрессии |
+| Прогрессия | MilestoneRecipeUnlockConfig | Рецепты, открываемые при достижении вехи |
+| Прогрессия | RecipeFragmentSetConfig | Связь фрагментов с открываемыми рецептами |
+| Исследование | ResearchRecipeConfig | Рецепт исследовательского процесса |
+| Исследование | ResearchSampleConfig | Исследование предмета-образца и связанная веха |
+| Исследование | ResearchSurveyConfig | Параметры исследовательского обследования |
+| Окружение | WeatherDefinition | Длительность, частота и оформление погодного эпизода |
+| Исследование | PelengCatalog | Данные каталога пеленгатора |
+| Строительство | BuildRecipeConfig | Ресурсы и объект для строительства |
+| Мир | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Объект мира со стабильной идентичностью для сохранений |
+
+**Создание и метки**
+
+| Тип | Create | Labels |
+|---|---|---|
+| ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
+| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
+| Рецепт, известный с начала игры | То же меню рецепта | `Catalog.Recipe` и `Catalog.Recipe.Initial` |
+| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
+| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
+| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
+| ResearchRecipeConfig | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
+| ResearchSampleConfig | Expedition > Research > Sample | `Catalog.Research.Sample` |
+| ResearchSurveyConfig | Expedition > Research > Survey | `Catalog.Research.Sample` |
+| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
+| PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
+| BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, при необходимости `Catalog.Recipe.Initial` |
+| [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Создание prefab из поддерживаемых игровых компонентов | `Persistence.Prefab` |
 
 Для последних строк наличие label означает существующий путь загрузки, а не подтверждение всех механик в Player. Не добавляйте произвольным prefab label Persistence.Prefab: необходим контракт PersistentObject и соответствующих компонентов базовой игры.
 

@@ -61,21 +61,39 @@ Configurations use [ScriptableObject](https://docs.unity3d.com/6000.0/Documentat
 
 Create paths below are relative to Project's **Create** menu. ScriptableObject configurations use content.kind `Data`.
 
-| Asset | Purpose | Create | Addressables labels |
-|---|---|---|---|
-| ItemConfig: resource/consumable/item | Resource, consumable or equipment parameters | Expedition > Items > Item Config | `Catalog.Item` |
-| ItemRecipeConfig | Ingredients, output and crafting time | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
-| Initially known recipe | Recipe available at game start | Same recipe menu | `Catalog.Recipe`, `Catalog.Recipe.Initial` |
-| MilestoneConfig | Progression milestone conditions | Game > Progression > Milestone | `Catalog.Milestone` |
-| MilestoneRecipeUnlockConfig | Recipes unlocked by a milestone | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
-| RecipeFragmentSetConfig | Links fragments to unlockable recipes | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
-| ResearchRecipeConfig | Research-process recipe | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
-| ResearchSampleConfig | Research of an item sample and its milestone | Expedition > Research > Sample | `Catalog.Research.Sample` |
-| ResearchSurveyConfig | Research survey parameters | Expedition > Research > Survey | `Catalog.Research.Sample` |
-| WeatherDefinition | Weather duration, frequency and presentation | Game > Environment > Weather | `Catalog.Weather` |
-| PelengCatalog | Direction-finder catalog data | Expedition > Peleng > Catalog | `Catalog.Peleng` |
-| BuildRecipeConfig | Construction resources and resulting object | Game > Building > Recipe | `Catalog.Recipe`, optionally `Catalog.Recipe.Initial` |
-| [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | World object with stable save identity | Create from supported game components | `Persistence.Prefab` |
+| Category | Type | Purpose |
+|---|---|---|
+| Items | ItemConfig | Resource, consumable or equipment parameters |
+| Crafting | ItemRecipeConfig | Ingredients, output and crafting time |
+| Crafting | Initially known recipe | Recipe available at game start |
+| Progression | MilestoneConfig | Progression milestone conditions |
+| Progression | MilestoneRecipeUnlockConfig | Recipes unlocked by a milestone |
+| Progression | RecipeFragmentSetConfig | Links fragments to unlockable recipes |
+| Research | ResearchRecipeConfig | Research-process recipe |
+| Research | ResearchSampleConfig | Research of an item sample and its milestone |
+| Research | ResearchSurveyConfig | Research survey parameters |
+| Environment | WeatherDefinition | Weather duration, frequency and presentation |
+| Research | PelengCatalog | Direction-finder catalog data |
+| Building | BuildRecipeConfig | Construction resources and resulting object |
+| World | [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | World object with stable save identity |
+
+**Creation and labels**
+
+| Type | Create | Labels |
+|---|---|---|
+| ItemConfig | Expedition > Items > Item Config | `Catalog.Item` |
+| ItemRecipeConfig | Expedition > Recipes > Item Recipe | `Catalog.Recipe` |
+| Initially known recipe | Same recipe menu | `Catalog.Recipe`, `Catalog.Recipe.Initial` |
+| MilestoneConfig | Game > Progression > Milestone | `Catalog.Milestone` |
+| MilestoneRecipeUnlockConfig | Game > Recipes > Milestone Unlock | `Catalog.Recipe.Unlock` |
+| RecipeFragmentSetConfig | Game > Recipes > Fragment Set | `Catalog.Recipe.FragmentSet` |
+| ResearchRecipeConfig | Expedition > Recipes > Research Recipe | `Catalog.Recipe.Research` |
+| ResearchSampleConfig | Expedition > Research > Sample | `Catalog.Research.Sample` |
+| ResearchSurveyConfig | Expedition > Research > Survey | `Catalog.Research.Sample` |
+| WeatherDefinition | Game > Environment > Weather | `Catalog.Weather` |
+| PelengCatalog | Expedition > Peleng > Catalog | `Catalog.Peleng` |
+| BuildRecipeConfig | Game > Building > Recipe | `Catalog.Recipe`, optionally `Catalog.Recipe.Initial` |
+| [Persistent prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html) | Create from supported game components | `Persistence.Prefab` |
 
 These labels identify existing load paths, not proof of all Player mechanics. Do not label arbitrary prefabs Persistence.Prefab: they must satisfy the base game's PersistentObject and component contracts.
 
