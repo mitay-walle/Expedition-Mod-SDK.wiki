@@ -46,16 +46,11 @@
 
 Follow these steps **instead of option A**. Once the project is open, continue to [First mod](#section-6).
 
-<details>
-<summary><strong>Extract the native template</strong></summary>
-
 1. Extract `.tgz`, then the nested `.tar` if your archive application shows it separately.
 2. Copy the contents of `package/ProjectData~` into a new project folder.
 3. Add it to Hub and explicitly select the Editor version from `unity` in `package/package.json`.
 
 The native packer omits ProjectVersion.txt. The ZIP above contains the same project plus the original ProjectVersion.txt for version detection in Hub.
-
-</details>
 
 <a id="section-5"></a>
 
