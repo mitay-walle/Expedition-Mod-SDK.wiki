@@ -1,15 +1,31 @@
-# Architecture
+[Русский](Architecture) · [English](Architecture-EN)
 
-Expedition.ModApi is a source-built assembly shared by the game and the SDK. Public configuration sources and necessary authoring data live in `Assets/Expedition Mod SDK/Runtime`; no game DLLs, Odin, private gameplay assets or paid plugins are distributed. Gameplay services, DI, object management and action execution remain in the game.
+[Скачать и открыть SDK](GettingStarted) | [Создание ассетов](AssetAuthoring) | [Сборка и установка](CreatingAMod) | [Архитектура](Architecture) | [Unity Manual и источники](References)
 
-Each source mod lives under `Assets/Mods/<Name>` with its own manifest and Content folder. Each output package has its own schema-2 manifest, catalog, hash and bundles. Unity, Addressables, URP, public API and Windows x64 must match the game. ProjectVersion.txt owns the Editor version; package manifests pin dependencies, and builds check resolved Addressables/URP versions against ModContract.
+---
 
-ModProjectValidator validates authoring inputs, IDs, versions, entry membership and references between source mod folders. ModBuildCommand alone owns compilation and packaging. Before validation/build it restores explicitly declared localization tables to the selected mod group and manifest addresses, because Unity Localization reassigns them on a fresh collection import; localization labels remain intact. During each build it includes only the selected content group, makes it the default for shared script/shader bundles, then restores the authoring settings. Paths remain `expedition-mod://<mod-id>/...`; no SDK-local Library paths should be required by the distributed package.
+# Архитектура
 
-ModPackageValidation validates package contracts and dependency ordering. ModPackageInstaller copies a validated package into an explicitly selected game Mods folder and verifies identical bytes; it refuses conflicting installations. ModPackageVerifier tests actual external catalog locations and releases its assets/catalog handles.
+**На этой странице**
 
-The game's startup loader owns discovery under persistentDataPath/Mods, dependency checks, path remapping and external catalogs. Domain services own registration, stable replacement slots, localization, save compatibility and asset-handle lifetimes. Membership comes from labels across all loaded locators. The mod set is fixed until restart.
 
-The test packages demonstrate real authoring and bundle transport. Their availability is not a claim that every domain has completed runtime registration or that the planned 15-action scenario has passed. Current verification limits are recorded in CreatingAMod.md.
 
-TutorialContainer, Tutorial, TutorialPage, paragraphs and criteria are authored through Unity Editor APIs. The container offers separate Russian and English tutorials, each with six pages and the same action criteria. Both use the existing scene and never restore/reload it. It opens explicitly from the Tutorials menu; there is no custom auto-opening callback.
+Expedition.ModApi — общая для игры и SDK сборка из исходников. Публичные конфигурации и необходимые авторские данные находятся в `Assets/Expedition Mod SDK/Runtime`. Игровые DLL, Odin, приватные игровые assets и платные плагины не распространяются. Игровые сервисы, DI, управление объектами и исполнение действий остаются в игре.
+
+Каждый исходный мод находится в `Assets/Mods/<Name>` и содержит собственные manifest и папку Content. Каждый собранный пакет имеет manifest схемы 2, catalog, hash и bundles. Версии Unity, Addressables, URP и публичного API, а также платформа Windows x64 должны соответствовать игре. Версию Editor задаёт ProjectVersion.txt; зависимости закреплены в package manifests. Сборщик сверяет фактически разрешённые версии Addressables/URP с ModContract.
+
+ModProjectValidator проверяет авторские данные, ID, версии, состав записей и ссылки между папками исходных модов. ModBuildCommand — единственный владелец сборки и упаковки. Перед проверкой и сборкой он возвращает явно объявленные таблицы локализации в группу выбранного мода и восстанавливает адреса manifest: Unity Localization переназначает их при первом импорте коллекции. Локализационные labels сохраняются. В сборку включается только выбранная группа; она временно становится основной для общих script/shader bundles, затем авторские настройки восстанавливаются. Пути сохраняют схему `expedition-mod://<mod-id>/...`; распространяемый пакет не должен требовать локальных путей SDK Library.
+
+ModPackageValidation проверяет контракты пакетов и порядок зависимостей. ModPackageInstaller копирует проверенный пакет в явно выбранную папку Mods игры, сверяет байты и отклоняет конфликтующие установки. ModPackageVerifier проверяет реальные locations внешнего каталога и освобождает свои handles assets и каталогов.
+
+Загрузчик startup игры отвечает за обнаружение пакетов в persistentDataPath/Mods, проверку зависимостей, переназначение путей и внешние каталоги. Доменные сервисы отвечают за регистрацию, стабильные слоты замен, локализацию, совместимость сохранений и время жизни handles. Состав каталогов определяется по labels среди всех подключённых locators. Набор модов фиксируется до перезапуска.
+
+Тестовые пакеты демонстрируют реальное авторство и доставку через bundles. Их наличие не означает завершённую runtime-регистрацию всех семей или прохождение запланированного сценария из 15 действий. Границы проверки указаны в [инструкции сборки и установки](CreatingAMod).
+
+TutorialContainer, Tutorial, TutorialPage, paragraphs и criteria создаются через Unity Editor API. В контейнере доступны отдельные русский и английский туториалы: по шесть страниц с одинаковыми проверками действий. Оба используют текущую сцену без восстановления или перезагрузки. Окно открывается явно из меню Tutorials; собственного callback автоматического открытия нет.
+
+---
+
+| ← Назад | Оглавление | Далее → |
+|---|---|---|
+| [Сборка и установка](CreatingAMod) | [Home](Home) | [Unity Manual и источники](References) |
