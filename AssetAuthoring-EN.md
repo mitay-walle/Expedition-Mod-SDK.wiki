@@ -147,13 +147,11 @@ Create **Expedition > Recipes > Item Recipe** in the same mod as its result and 
 
 ## Research and weather
 
-| Research step | Setup |
-|---|---|
-| Create source item and milestone | ItemConfig and MilestoneConfig |
-| Manual milestone | Leave Crafted Or Picked Up Items, Discovered Recipes, Built Recipes and Progression Flags empty |
-| Research Sample | Assign Milestone, Source Item, positive Duration and localized Description |
-| Access restriction | Optional Prerequisite |
-| Registration | Label all three separately; references do not register them |
+1. Create the source **ItemConfig** and **MilestoneConfig**.
+2. For a manual milestone, leave **Crafted Or Picked Up Items**, **Discovered Recipes**, **Built Recipes** and **Progression Flags** empty.
+3. Create a **Research Sample**. Assign **Milestone**, **Source Item**, a positive **Duration** and a localized **Description**.
+4. If access requires another milestone, assign **Prerequisite**.
+5. Label all three assets separately. References do not register assets.
 
 | WeatherDefinition field | Setup |
 |---|---|

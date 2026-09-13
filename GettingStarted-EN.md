@@ -7,12 +7,12 @@
 
 1. [Downloads](#section-1)
 2. [Install Unity](#section-2)
-3. [Open the project ZIP](#section-3)
-4. [Using the TGZ](#section-4)
+3. [Option A — project ZIP](#section-3)
+4. [Option B — template TGZ](#section-4)
 5. [Match the game](#section-5)
 6. [First mod](#section-6)
 
-> **Start here:** Unity → project archive → Unity Hub → tutorial.
+> **Choose one route:** the ready-to-open **ZIP** project or the **TGZ** template. These are alternatives; you do not need both archives. Install Unity first, then follow option A **or** B.
 
 <a id="section-1"></a>
 
@@ -39,7 +39,7 @@
 
 <a id="section-3"></a>
 
-## Open the project ZIP
+## Option A — project ZIP
 
 1. Extract the entire **SDK project ZIP** into a new folder, e.g. `D:/UnityProjects/MyModSDK` — **Check:** Assets, Packages and ProjectSettings are at the root
 2. In Hub: **Projects > Add > Add project from disk** → select that folder — **Check:** Project appears in the list
@@ -52,7 +52,9 @@
 
 <a id="section-4"></a>
 
-## Using the TGZ
+## Option B — template TGZ
+
+Follow these steps **instead of option A**. Once the project is open, continue to [First mod](#section-6).
 
 <details>
 <summary><strong>Extract the native template</strong></summary>
@@ -87,5 +89,4 @@ Outlined: **Mod**, **Validate / Build**, **game Mods folder**, **Install selecte
 ---
 
 1. [Contents](Home-EN)
-2. [Contents](Home-EN)
-3. [Asset authoring](AssetAuthoring-EN)
+2. [Asset authoring](AssetAuthoring-EN)
