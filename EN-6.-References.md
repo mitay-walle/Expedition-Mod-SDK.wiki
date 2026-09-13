@@ -9,15 +9,15 @@
 
 <a id="section-1"></a>
 
-## Unity Manual
+## Glossary
 
-1. [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html)
-2. [Inspector](https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html)
+1. [Project Window](https://docs.unity3d.com/6000.0/Documentation/Manual/ProjectView.html)
+2. [Inspector Window](https://docs.unity3d.com/6000.0/Documentation/Manual/UsingTheInspector.html)
 3. [ScriptableObject](https://docs.unity3d.com/6000.0/Documentation/Manual/class-ScriptableObject.html)
 4. [Prefab](https://docs.unity3d.com/6000.0/Documentation/Manual/CreatingPrefabs.html)
 5. [Sprite Import Settings](https://docs.unity3d.com/6000.0/Documentation/Manual/texture-type-sprite.html)
 6. [Addressables overview](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AddressableAssetsOverview.html)
-7. [Addressables Groups](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html)
+7. [Addressables Groups Window](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html)
 8. [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html)
 9. [AssetReference](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html)
 10. [Asset dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html)
