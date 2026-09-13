@@ -6,7 +6,7 @@
 
 <a id="section-1"></a>
 
-| Что | Ссылка |
+| Ресурс | Ссылка |
 | --- | --- |
 | Unity Hub | [Скачать с сайта Unity](https://unity.com/download) |
 | Нужный Editor | [Unity 6000.7.0a3](https://unity.com/releases/editor/alpha/6000.7.0a3) |
@@ -18,16 +18,16 @@
 
 ## 1. Установка Unity
 
-Установите Unity Hub и активируйте подходящую лицензию. Затем выберите **А или Б**.
+Установите [Unity Hub](https://unity.com/download) и активируйте подходящую лицензию. Затем выберите **А или Б**.
 
 ### А. Через Hub
 
-1. На странице **Unity 6000.7.0a3** нажмите **Install** и разрешите открыть Hub.
+1. На странице [Unity 6000.7.0a3](https://unity.com/releases/editor/alpha/6000.7.0a3) нажмите **Install** и разрешите открыть Hub.
 2. Установите Editor с поддержкой целевой платформы **Windows x64**.
 
 ### Б. Отдельный установщик
 
-1. Скачайте и запустите **официальный установщик Windows x64** из таблицы выше.
+1. Скачайте и запустите [официальный установщик Windows x64](https://download.unity3d.com/download_unity/4e1564fc2cca/Windows64EditorInstaller/UnitySetup64-6000.7.0a3.exe).
 2. В Hub выберите **Installs > Locate** и укажите установленный Editor.
 
 [Unity: управление установками Editor](https://docs.unity.com/en-us/hub/install-editors). Выбирайте версию проекта, а не Latest Alpha.
@@ -40,7 +40,7 @@
 
 ### А. Проект ZIP
 
-1. Распакуйте **проект SDK ZIP** целиком в новую папку, например `D:/UnityProjects/MyModSDK`
+1. Скачайте и распакуйте [проект SDK ZIP](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-project-1.0.0.zip) целиком в новую папку, например `D:/UnityProjects/MyModSDK`
 2. В Hub: **Projects > Add > Add project from disk** → выберите эту папку
 3. Выберите Editor **6000.7.0a3** и откройте проект
 4. Дождитесь загрузки пакетов и компиляции
@@ -53,7 +53,7 @@
 
 Выполните эти шаги **вместо варианта А**. После открытия проекта переходите к разделу [Первый мод](#section-6).
 
-1. Распакуйте `.tgz`, затем вложенный `.tar`, если архиватор показывает его отдельно.
+1. Скачайте и распакуйте [шаблон TGZ](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz), затем вложенный `.tar`, если архиватор показывает его отдельно.
 2. Скопируйте содержимое `package/ProjectData~` в новую папку проекта.
 3. Добавьте папку в Hub и явно выберите Editor из поля `unity` в `package/package.json`.
 
