@@ -67,7 +67,7 @@ Making a configuration type available in the Inspector is insufficient for a new
 
 ## Building
 
-![Mod Workspace: Mod, Validate, Build, Mods directory, Install](images/workspace.png)
+![Mod Workspace: Mod, Validate, Build, Mods directory, Install](images/workspace-overview.png)
 
 
 Open **Expedition > Mod SDK > Mod Workspace** → select a mod → **Validate** → **Build selected**. **Build all mods** produces four separate packages. ModBuildCommand is the only build owner. It includes only the selected mod group, temporarily makes it the default for helper bundles, uses `expedition-mod://<modId>/...`, then restores the group settings.

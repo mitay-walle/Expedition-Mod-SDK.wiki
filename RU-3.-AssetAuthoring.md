@@ -119,7 +119,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 ## Предмет
 
-![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector.png)
+![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector-overview.png)
 
 
 Для первого нового предмета продублируйте Production/Content/Mineral.asset в той же папке, измените Item Id, Name и Description, затем разметьте копию как новый asset.
@@ -143,7 +143,7 @@ Unity Manual: [Project](https://docs.unity3d.com/6000.0/Documentation/Manual/Pro
 
 ## Рецепт
 
-![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector.png)
+![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector-overview.png)
 
 
 Создайте **Expedition > Recipes > Item Recipe** в том же моде, где находятся результат и ингредиенты.

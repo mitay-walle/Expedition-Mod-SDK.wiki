@@ -119,7 +119,7 @@ Include such assets as `Data`/`Mod.Example` for explicit loading and bundle veri
 
 ## Item
 
-![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector.png)
+![Inspector: Address, Group, Catalog.Item, Item Id, Name, Description](images/item-inspector-overview.png)
 
 
 Duplicate Production/Content/Mineral.asset in the same folder. Change Item Id, Name and Description, then register the copy.
@@ -143,7 +143,7 @@ Base pickup/sprite references may look empty in a clean SDK because those assets
 
 ## Recipe
 
-![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector.png)
+![Recipe: Catalog.Recipe, Recipe Id, Result, Ingredients, Crafting Station Ids](images/recipe-inspector-overview.png)
 
 
 Create **Expedition > Recipes > Item Recipe** in the same mod as its result and ingredients.

@@ -64,7 +64,7 @@ Unity описывает сборку контента в отдельном п�
 
 ## Сборка
 
-![Mod Workspace: Mod, Validate, Build, Mods directory, Install](images/workspace.png)
+![Mod Workspace: Mod, Validate, Build, Mods directory, Install](images/workspace-overview.png)
 
 
 **Expedition > Mod SDK > Mod Workspace** → выберите мод → **Проверить** → **Собрать мод**. **Собрать все моды** выпускает четыре отдельных пакета. Build owner один: ModBuildCommand. Он включает только группу выбранного мода, временно делает её основной для служебных bundles, использует `expedition-mod://<modId>/...` и восстанавливает настройки групп после сборки.

@@ -80,6 +80,6 @@ Unity: [подключение шаблонов в Hub 3.18](https://discussions
 1. Откройте **Tutorials > Show Tutorials Window > Expedition Mod SDK** и выберите язык.
 2. Откройте **Expedition > Mod SDK > Mod Workspace**.
 
-![Mod Workspace: выбор мода, сборка и установка](images/workspace.png)
+![Mod Workspace: выбор мода, сборка и установка](images/workspace-overview.png)
 
 Дальше: [создать asset](RU-3.-AssetAuthoring) или [собрать и установить пример](RU-4.-CreatingAMod).

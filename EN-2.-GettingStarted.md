@@ -80,6 +80,6 @@ Unity: [adding templates in Hub 3.18](https://discussions.unity.com/t/now-availa
 1. Open **Tutorials > Show Tutorials Window > Expedition Mod SDK** and select a language.
 2. Open **Expedition > Mod SDK > Mod Workspace**.
 
-![Mod Workspace: selection, build and installation](images/workspace.png)
+![Mod Workspace: selection, build and installation](images/workspace-overview.png)
 
 Continue with [asset authoring](EN-3.-AssetAuthoring) or [building and installing a sample](EN-4.-CreatingAMod).
