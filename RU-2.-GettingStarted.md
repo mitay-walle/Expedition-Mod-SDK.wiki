@@ -54,11 +54,13 @@
 Это альтернатива проекту ZIP. Требуется **Unity Hub 3.18 или новее**.
 
 1. Скачайте [шаблон TGZ](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz), не распаковывая архив.
-2. В Hub откройте **Settings > Templates** и найдите папку пользовательских шаблонов.
+2. Откройте **Unity Hub > Settings > Templates**. В поле **Templates location** выберите свою папку для шаблонов.
 3. Скопируйте `.tgz` в эту папку. Шаблон **Expedition Mod SDK** появится в **Templates**.
 4. Откройте **Projects > New project**, выберите Editor **6000.7.0a3** и шаблон **Expedition Mod SDK**.
 5. Укажите **Project name** и **Location**, затем нажмите **Create project**.
 6. Дождитесь открытия Editor, загрузки пакетов и компиляции.
+
+![Unity Hub: Settings > Templates, папка Templates location](images/hub-templates.png)
 
 Unity: [подключение шаблонов в Hub 3.18](https://discussions.unity.com/t/now-available-unity-hub-3-18-0/1719096), [создание проекта из шаблона](https://docs.unity.com/en-us/hub/project-create).
 
