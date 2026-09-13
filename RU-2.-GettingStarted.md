@@ -4,8 +4,6 @@
 
 Сначала установите Unity, затем откройте проект SDK. На каждом этапе выберите **один из двух альтернативных способов**.
 
-Архивы `sdk-v1.0.0` пока используют прежний формат сборки. Миграция на Content Directories находится в работе; обновлённые архивы ещё не опубликованы.
-
 <a id="section-1"></a>
 
 | Ресурс | Ссылка |
@@ -66,7 +64,7 @@
 | Editor | ProjectSettings/ProjectVersion.txt; для этого релиза **6000.7.0a3** |
 | URP / Addressables | Packages/manifest.json и packages-lock.json из архива; не обновляйте отдельно от игры |
 | Mod API | Исходники Expedition.ModApi в SDK |
-| Платформа | Windows x64 |
+| Платформа bundles | Windows x64 |
 
 <a id="section-6"></a>
 

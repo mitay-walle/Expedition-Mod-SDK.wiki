@@ -23,8 +23,8 @@ Set the gameplay ID separately in **Item Id**, **Recipe Id**, **Milestone Id** o
 | Field | Purpose |
 |---|---|
 | **Address** | Asset loading key |
-| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/Labels.html) | Game catalog registration, such as `Catalog.Item` |
-| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/Groups.html) | Mod build group: `Mod_<modId>` |
+| [Addressable labels](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Labels.html) | Game catalog registration, such as `Catalog.Item` |
+| [Group](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/Groups.html) | Mod build group: `Mod_<modId>` |
 
 For direct loading, **Address** is sufficient.
 
@@ -110,7 +110,7 @@ Use `Production/Content/Item Consumable Restorative.asset` for a consumable or `
 | **Item Id** | Unique ID, such as `myteam.survey/item/copper` |
 | **Name / Description** | [Localized String](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/Scripting.html#localizedstring) table and key with RU/EN translations |
 | **Category** | Category from the [registry](EN-7.-HierarchicalTag), such as `Resources` |
-| **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/AssetReferences.html) for the icon |
+| **Sprite** | [AssetReferenceSprite](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetReferences.html) for the icon |
 | **Pickup** | Your mod’s prefab. If left empty, the default prefab is used |
 | **Shape** | Expand: inventory size and occupied cells |
 | **Component Configs** | Expand: components listed below; no `null` entries |
@@ -182,11 +182,11 @@ Assign your own [Volume Profile](https://docs.unity3d.com/Packages/com.unity.ren
 1. In **Window > Asset Management > Localization Tables**, create a [String Table Collection](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/QuickStartGuide.html#7-string-localization-create-a-string-table-collection) with **ru** and **en** locales under `Content/Localization`.
 2. Add [keys and translations](https://docs.unity3d.com/Packages/com.unity.localization@1.5/manual/StringTables.html). Select the table and key in **Localized String** fields.
 3. Include both tables and **Shared Table Data** in the mod group and `content` as `Data`. Address: `<modId>/<path relative to Content>`.
-4. Preserve automatically assigned **Localization labels**. Exclude the editor-only `StringTableCollection.asset` from the content build.
+4. Preserve automatically assigned **Localization labels**. Exclude the editor-only `StringTableCollection.asset` from the bundle.
 
 ## Asset references
 
-Direct references to materials, `AudioClip`, and `VolumeProfile` within the mod are included as [content dependencies](https://docs.unity3d.com/6000.6/Documentation/Manual/content-directories-introduction.html). An `AssetReference` needs a catalog entry.
+Direct references to materials, `AudioClip`, and `VolumeProfile` within the mod are included as [bundle dependencies](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/AssetDependencies.html). An `AssetReference` needs a catalog entry.
 
 Manifest `dependencies` specifies versions and load order; direct references to private assets or neighboring mods are prohibited.
 

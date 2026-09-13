@@ -70,7 +70,7 @@
 3. Кнопка **Собрать все моды** выпускает отдельный пакет для каждого мода.
 4. Нажмите **Открыть готовые пакеты**.
 
-Сборщик создаёт `mod.json`, [catalog](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/LoadContentCatalogAsync.html), hash и [Content Directory](https://docs.unity3d.com/6000.6/Documentation/Manual/content-directories-introduction.html). Схема SDK `expedition-mod://` связывает их с установленной папкой. Подход Unity: [контент из отдельного проекта](https://docs.unity3d.com/Packages/com.unity.addressables@4.0/manual/MultiProject.html).
+Сборщик создаёт `mod.json`, [catalog](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/LoadContentCatalogAsync.html), hash и bundles. Схема SDK `expedition-mod://` связывает их с установленной папкой. Подход Unity: [контент из отдельного проекта](https://docs.unity3d.com/Packages/com.unity.addressables@2.11/manual/MultiProject.html).
 
 <a id="section-4"></a>
 
@@ -88,4 +88,4 @@
 
 ## Поддержка
 
-Все четыре пакета собраны как Content Directories; в Play Mode SDK загружены 25 ассетов. Проверка этого формата в Survival ещё не завершена. Полный игровой сценарий, собственные pickup/build prefab, AI и адресные замены остаются в работе.
+Проверены сборка и загрузка четырёх пакетов, регистрация трёх предметов, рецепта и погоды. Полный игровой сценарий, собственные pickup/build prefab, AI и адресные замены ещё не завершены.
