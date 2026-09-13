@@ -8,13 +8,13 @@
 
 ## Downloads
 
-| Download | Link | Use |
-|---|---|---|
-| Unity Hub | [Download from Unity](https://unity.com/download) | Install Hub if needed |
-| Required Editor | [Unity 6000.7.0a3](https://unity.com/releases/editor/alpha/6000.7.0a3) | Click Install to open Hub |
-| Windows x64 Editor | [Official installer](https://download.unity3d.com/download_unity/4e1564fc2cca/Windows64EditorInstaller/UnitySetup64-6000.7.0a3.exe) | If Hub installation does not open |
-| SDK project ZIP | [Download project](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-project-1.0.0.zip) | **Standard option:** extract and add to Hub |
-| Template TGZ | [Download Unity template](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz) | Native template archive |
+| Download | Link |
+| --- | --- |
+| Unity Hub | [Download from Unity](https://unity.com/download) |
+| Required Editor | [Unity 6000.7.0a3](https://unity.com/releases/editor/alpha/6000.7.0a3) |
+| Windows x64 Editor | [Official installer](https://download.unity3d.com/download_unity/4e1564fc2cca/Windows64EditorInstaller/UnitySetup64-6000.7.0a3.exe) |
+| SDK project ZIP | [Download project](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-project-1.0.0.zip) |
+| Template TGZ | [Download Unity template](https://github.com/mitay-walle/Expedition-Mod-SDK/releases/download/sdk-v1.0.0/expedition-mod-sdk-1.0.0.tgz) |
 
 <a id="section-2"></a>
 
@@ -69,4 +69,4 @@ The native packer omits ProjectVersion.txt. The ZIP above contains the same proj
 
 ![Mod Workspace: selection, build and installation](images/workspace.png)
 
-Outlined: **Mod**, **Validate / Build**, **game Mods folder**, **Install selected**. Continue with [asset authoring](EN-3.-AssetAuthoring) or [building and installing a sample](EN-4.-CreatingAMod).
+Continue with [asset authoring](EN-3.-AssetAuthoring) or [building and installing a sample](EN-4.-CreatingAMod).
